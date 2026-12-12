@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#101820;height:100%}
+  #stage{position:relative;width:900px;height:700px;background:#101820}
+  #mv{width:100%;height:100%;background:transparent;--poster-color:transparent}
+</style>
+<script type="module" src="/_lib/model-viewer.min.js?v=20261028b"></script>
+<script src="/_lib/fx/booster.js"></script>
+</head><body>
+<div id="stage">
+  <model-viewer id="mv" camera-orbit="90deg 78deg 100%" max-camera-orbit="auto auto 900%" disable-zoom interaction-prompt="none"></model-viewer>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+mv.setAttribute('src', 'fish/' + q.get('glb'));
+if (q.get('clip')) mv.setAttribute('animation-name', q.get('clip'));
+mv.addEventListener('load', () => {
+  mv.setAttribute('camera-orbit', (q.get('th')||'90') + 'deg ' + (q.get('ph')||'78') + 'deg ' + (q.get('rad') || '100') + '%');
+  setTimeout(() => { if (q.get('clip')) mv.play(); }, 200);
+  window.READY = true;
+});
+</script>
+</body></html>

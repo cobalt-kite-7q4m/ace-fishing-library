@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>连续游动样片 · 钓鱼发烧友图鉴</title>
+<style>
+  :root {color-scheme:dark; font:16px/1.55 system-ui,sans-serif; color:#e3f1ee; background:#101c22}
+  * {box-sizing:border-box}
+  body {margin:0}
+  a {color:#a9f1e2; text-underline-offset:.24em}
+  .sample-nav {display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; list-style:none; margin:0; padding:0}
+  .skip {position:absolute; left:.6rem; top:.6rem; padding:.5rem; background:#101c22; z-index:2; transform:translateY(-160%)}
+  .skip:focus {transform:none}
+  main {max-width:68rem; margin:auto; padding:clamp(.8rem,3vw,2rem)}
+  h1 {font-size:clamp(1.5rem,4vw,2.15rem); margin:.4rem 0 1rem}
+  .row {display:flex; align-items:center; flex-wrap:wrap; gap:.55rem 1rem; margin:.75rem 0}
+  label {font-weight:650}
+  select,button {font:inherit; color:#e3f1ee; background:#203542; border:1px solid #81a9ae; border-radius:.45rem; min-height:44px; padding:.35rem .72rem}
+  select {max-width:100%}
+  button:not(:disabled) {cursor:pointer}
+  button:not(:disabled):hover, button[aria-pressed="true"] {background:#395360}
+  :focus-visible {outline:3px solid #ffdb8f; outline-offset:3px}
+  fieldset {min-width:0; margin:.65rem 0; border:1px solid #81a9ae; border-radius:.55rem; padding:.25rem .65rem .7rem}
+  fieldset .row {margin:0}
+  legend {padding:0 .45rem}
+  .viewer {border-radius:.65rem; overflow:hidden; background:radial-gradient(ellipse at center,#2c5562,#13232c 75%); border:1px solid #81a9ae}
+  model-viewer {display:block; width:100%; height:clamp(245px,50vh,500px); --poster-color:transparent}
+  input[type=range] {min-height:44px; width:min(26rem,100%); margin:0; accent-color:#9de7da}
+  #phase {font-weight:650}
+  #status, #phase {margin:.5rem 0}
+  #time {font-variant-numeric:tabular-nums}
+  .timeline {display:grid; grid-template-columns:auto minmax(70px,1fr) auto; align-items:center; gap:.65rem; max-width:49rem}
+  a[hidden] {display:none}
+  @media (forced-colors:active) {
+    a, button, select, fieldset, .viewer {border-color:CanvasText}
+    :focus-visible {outline-color:Highlight}
+  }
+</style>
+<main id="main" tabindex="-1">
+  <a class="skip" href="#controls">跳到播放控制</a>
+  <nav aria-label="动作样片"><ul class="sample-nav">
+    <li><a href="../index.html">返回转向样片</a></li>
+    <li><a id="directionLink" href="direction.html">三维自由游动</a></li>
+  </ul></nav>
+  <h1>连续游动样片</h1>
+  <div class="row">
+    <label for="model">模型</label>
+    <select id="model" disabled></select>
+    <label for="clip">动作</label>
+    <select id="clip" disabled>
+      <option value="custom">自制样片</option>
+      <option value="native">原版游动</option>
+    </select>
+  </div>
+  <p id="status" role="status">正在加载样片…</p>
+  <div class="viewer">
+    <model-viewer id="fish" alt="鱼类骨骼动画" interaction-prompt="none"
+      animation-crossfade-duration="0" shadow-intensity="0" loading="eager"
+      field-of-view="33deg" min-field-of-view="33deg" max-field-of-view="33deg"
+      exposure="1.15"></model-viewer>
+  </div>
+  <p id="phase">第 0 秒</p>
+  <fieldset id="controls" tabindex="-1" disabled>
+    <legend>播放控制</legend>
+    <div class="row">
+      <button type="button" id="play">播放</button>
+      <button type="button" id="restart">从头播放</button>
+      <button type="button" id="slow" aria-pressed="false">半速</button>
+      <button type="button" id="side" aria-pressed="true">侧视</button>
+      <button type="button" id="top" aria-pressed="false">顶视</button>
+      <button type="button" id="near" aria-pressed="false">斜侧视</button>
+    </div>
+    <div class="timeline">
+      <label for="seek">进度</label>
+      <input id="seek" type="range" min="0" max="1000" step="1" value="0">
+      <span id="time">0.00 秒</span>
+    </div>
+  </fieldset>
+  <p><a id="download" hidden download>下载模型与动作 GLB</a></p>
+</main>
+<script type="module" src="preview.js?v=20261128e"></script>
+

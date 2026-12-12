@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原资源回归检查</title>
+<script type="module" src="_lib/model-viewer.min.js?v=20261028f"></script>
+<script src="_lib/fx/booster.js?v=20261028f"></script><script src="_lib/motion.js?v=20261029a"></script>
+<style>body{margin:0;background:#15212c;color:#fff;font:13px sans-serif}header{padding:8px;display:flex;gap:8px;flex-wrap:wrap}#stage{height:480px;position:relative;background:#15212c}model-viewer{width:100%;height:100%}pre{white-space:pre-wrap;font-size:11px;padding:8px;max-height:180px;overflow:auto}button,select{font:inherit;padding:5px}</style>
+<header><select id="fish" aria-label="模型"></select><select id="clip" aria-label="动作"></select><button id="play">播放</button><button id="front">侧面</button><button id="rear">背面</button><button id="bg">切换浅色背景</button></header>
+<div id="stage"><model-viewer id="mv" camera-controls camera-orbit="90deg 78deg 120%" max-camera-orbit="auto auto 900%" interaction-prompt="none"></model-viewer></div><pre id="report">加载中</pre>
+<script>
+const mv=document.getElementById('mv'),fish=document.getElementById('fish'),clip=document.getElementById('clip');
+let catalog;
+fetch('catalog.json?v=20261028f',{cache:'no-cache'}).then(r=>r.json()).then(rows=>{
+ catalog=rows;const names=['0261','0360','0660','0661','0689','0757','0778','0786','0787','0858','0428','0505','0002'];
+ for(const id of names){const r=rows.find(r=>r.name.toLowerCase().includes('_'+id+'_'));if(r)fish.add(new Option(r.cn+' '+r.name,r.name));}
+ const q=new URLSearchParams(location.search);if(q.get('fish'))fish.value=q.get('fish');fish.onchange();
+});
+fish.onchange=()=>{mv.setAttribute('src','fish/'+fish.value+'.glb?v=20261028f');report.textContent='加载中';};
+mv.addEventListener('load',()=>{clip.replaceChildren();for(const c of mv.availableAnimations)clip.add(new Option(c,c));mv.animationName=clip.value;mv.play();});
+document.getElementById('play').onclick=()=>{mv.animationName=clip.value;window.__ACMotion.play(mv,clip.value);};
+document.getElementById('front').onclick=()=>{mv.cameraOrbit='90deg 78deg 120%';mv.jumpCameraToGoal();};
+document.getElementById('rear').onclick=()=>{mv.cameraOrbit='180deg 78deg 120%';mv.jumpCameraToGoal();};
+document.getElementById('bg').onclick=()=>{const s=document.getElementById('stage');s.style.background=s.style.background?'':'#b9cad5';};
+setInterval(()=>{
+ const s=window.__FXS;if(!s||!s.mv||!mv.loaded)return;
+ const sym=Object.getOwnPropertySymbols(mv).find(s=>s.description==='scene'),scene=sym&&mv[sym];
+ if(!scene||!scene.model)return;
+ report.dataset.loaded=s.fish||'none';report.dataset.ready=String(Number(mv.dataset.fxDrawn)>0);
+ const emitters=s.emitters.map(e=>({name:e.def.go,alive:e.parts.length,blend:e.def.blend,
+   binding:scene?window.__FX.binding(scene.model,e.def.chain).matched+'/'+e.def.chain.length:null,
+   pending:e.def.pendingModules,finite:e.parts.every(p=>p.p.every(Number.isFinite)),
+   anchor:scene?window.__FX.resolve(scene.model,e.def.chain).slice(12,15):null}));
+ report.textContent=JSON.stringify({fish:fish.value,loaded:s.fish,backend:mv.dataset.fxBackend,drawn:mv.dataset.fxDrawn,
+   target:mv.dataset.motionTarget,status:mv.dataset.motionStatus,cameraTarget:mv.cameraTarget,
+   emitters},null,1);
+},500);
+</script>

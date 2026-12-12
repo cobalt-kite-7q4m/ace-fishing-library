@@ -1,0 +1,203 @@
+本地版扩展接口与接续说明
+2026-11-28
+
+本轮把可调整的数值、抽鱼实现和可选协议处理接入了现有后端。
+默认配置沿用原数值；配置作用于本地服务。安卓渔场、搏鱼和重启后的完整流程仍需验收。
+
+一、JSON 数值规则
+
+示例文件：config/local-rules.example.json
+加载与校验：src/ace_local/rules.py，Ruleset
+原始默认值及算法：src/ace_local/balance.py
+
+复制示例为自己的配置，修改 revision 和 values。启动本地服务时传入：
+    .venv/Scripts/python.exe scripts/ac_local_backend_server.py --folder artifacts/local-backend --rules-path config/local-rules.json
+
+通过已有安卓启动脚本使用配置：
+    .venv/Scripts/python.exe scripts/ac_start_local_client_trial.py --profile compat --rules-path config/local-rules.json
+这条命令要求对应安卓实例已经启动且控制连接可用。实例身份和隔离检查仍会执行。
+
+配置格式：
+    {"schema_version":1,"revision":"my-balance-v1","values":{"boss_chance":0.005}}
+
+values 可以只写需要修改的参数，其余采用默认值。正式发布的规则建议保存完整示例，便于复现。
+schema_version 当前为整数 1；revision 为 1～64 个字母、数字、下划线、点或连字符。
+未知键、重复 JSON 键、布尔值概率、非有限数、负概率和不合法体型曲线会被拒绝。
+
+已接入的 10 项 values 参数：
+1. star_weights：一至五星的五个正权重，默认 [42,30,18,8,2]。
+2. rare_chance_cap：四、五星池合计概率的加成上限，默认 0.40。
+   某渔场基础占比已高于上限时，沿用基础值。
+3. boss_chance：地图 Boss 的独立概率，默认 0.005。
+4. passive_display_cap：被动加成直接扩大显示体长的上限，默认 0.40。
+5. size_curve：大鱼加成与晋升概率的节点。
+   每个节点为 [加成比例,[至少IV,至少V,至少VI,至少VII,至少VIII,至少IX,X]]。
+   加成按比例填写，0.40 表示 40%。概率同样按比例填写。
+   节点加成严格递增；同节点高档概率不高于低档；随加成提高，各档概率不得下降。
+   起点为零加成、七个零概率。支持 2～64 个节点。
+6. oversize_price_cap：超长鱼价格逐步接近原表最高价的倍数，默认 1.5。
+7. oversize_price_half_gain：超长价格增益的半饱和位置，默认 0.50。
+8. experience_star_factors：一至五星经验乘数，默认 [0.78,0.94,1.14,1.40,1.70]。
+9. experience_hidden_factor：后续地图隐藏鱼经验乘数，默认 2.0。
+10. experience_boss_factor：后续地图 Boss 经验乘数，默认 1.6。
+
+revision 是版本标签，参与配置指纹计算。
+
+经验的怀基基、恐龙湾早期定标路径仍使用既有规则。词条池、保底和高星材料补给暂未开放到 JSON。
+修改这些机制时，在 Ruleset 中增加有默认值的字段、校验和实际消费路径，再补旧存档与热更新测试。
+
+二、抽鱼提供器
+
+入口：LocalBackend(..., regional_factory=你的工厂)
+默认提供器：src/ace_local/regions.py 的 RegionalFish。
+
+工厂使用关键字参数接收 regional_fish 配置、level_steps、level_starts 和已验证的 rules。
+存在 regional_fish 配置时，后端会构造提供器。热更新会保留工厂，并使用新规则重新构造。
+
+接入示例：
+    from ace_local.regions import RegionalFish
+    def make_region(**options):
+        return MyRegionalFish(**options)
+    game = LocalBackend(path, catalog, initial_secret, game_secret,
+                        config, regional_factory=make_region)
+
+建议继承 RegionalFish，按需要覆盖 descriptor 或具体选鱼方法。
+保留 fish、map_levels，以及 descriptor、flee_distance、wild_reward_bounds、summary 的现有契约。
+回包继续使用 fish_id、fish_len、fish_grade、fish_len_for_hp、fish_gold、fish_exp 等原字段。
+这条接口可用于新鱼池、季节分布、地区概率、奖励与 HP 输入研究。
+部分搏鱼行为由原版客户端本机计算，调整回包后需在安卓中验证实际效果。
+
+三、可选 API 注册表
+
+文件：src/ace_local/services.py
+对象：Service、Services、default_services
+回调签名：handler(request, backend) -> dict
+
+接入示例：
+    from ace_local.services import Service, default_services
+    def read_local_event(request, backend):
+        return {"result":{"code":100,"message":""},"res":{"enabled":False}}
+    registry = default_services((
+        Service("FishingReqLocalEventInfo", read_local_event,
+                "local event initialization", evidence="local-design"),
+    ))
+    game = LocalBackend(path, catalog, initial_secret, game_secret,
+                        config, services=registry)
+
+该示例展示服务端接入方式。实际功能需要与客户端已有请求和响应读取字段对应。
+注册名必须唯一。购买、收鱼、结算等显式交易分支先执行。
+可选注册表在旧模板回退之前执行，可用于逐步替换模板响应；first_data 等先行处理的入口仍优先。
+未知 API 继续返回明确的未实现错误。内置静态回复每次复制，调用方修改回复不会污染后续请求。
+
+默认保留六个基础初始化/确认接口：send_log、download_log、check_live、
+FishingReqCompBaseInfo、FishingReqFriendV4GetList、FishingReqAppGuardValidation。
+周期校验按原版 d__689.MoveNext（0x174e334）返回本地结果确认；该解析器不读取额外回应字段。
+当前好友初始化返回完整空列表，竞技基础信息返回正常初始化确认。
+多人玩法仍未启用。
+
+initialization.py 另外提供十四类显式的空初始状态：徽章、技能、广告用户信息、
+广告周任务奖励定义、深海裂缝基础信息及赛季增益、炼制、世界首领商店、道具收集，
+以及公会更新、礼包信息、每日任务、赛季鱼类图鉴、聊天服务器信息。
+这些回应不修改存档。技能注册容量本地设为 2；其余列表、奖励、计数、活动增益从空状态开始。
+技能列表位于 user_skill_info 内，容量和 used_powder 位于回应根层。
+crack_dungeon_reward_data 是对象，不是数组。各项客户端解析 RVA 随 Service.evidence 暴露。
+这些成长交易尚未实现，仍会明确报未实现；本轮只接通初始化。
+initialization 模块已纳入认证热更新顺序。后续补持久化状态时可逐个替换相应 Service。
+
+公会采用 uid=0 的无公会状态；多人战斗字典为空。真实货币礼包不列出报价。
+每日任务暂无任务，最大可接数为 0，生成和奖励待实现。
+赛季图鉴使用对象字典 {}，period_info 为 left_time=0、season_num=0；普通鱼种纪录独立保留。
+聊天成功读取器会无条件尝试连接，地址明确限定 127.0.0.1:0，不提供聊天服务，
+hold_time 和 refresh_time 本地设为 86400 秒，聊天室 URL 为空。
+
+快捷菜单教学通知不走静态 Service：progression.QUICK_MENU_EVENTS 列出五个已观察到的 ID。
+EventReward 对这些 ID 持久化完成，零金币、零经验、零物品奖励，不改变剧情任务。
+重发返回 insert_event=false；SyncDevice.event_list 可从本地存档恢复。
+这是缺少原版奖励定义时采用的单机选择。未知教学或活动 ID 仍明确报未实现。
+
+原版初始教学单独由 tutorial.py 管理。五个 Tut_Step_01～05 及客户端解析结构已核对；
+每课本地定义为 1,000 金币，共 5,000，不发现金。标题为“钓鱼教学 · 第N课”。
+完成第一课或跳过教学后，总经验至少为 20；只补足差额，后续进度不降低。
+原版 RefreshWorldMap 的 0x45c16e8～0x45c16f4 在经验不超过 19 时强制创建初始地图引导。
+这项下限用于单机教学衔接；旧的已完成零经验存档在后端加载时补足，并立即保存。
+步骤按顺序领取，重复领取零增量。SyncLive 返回完整教学列表，SyncDevice 恢复完成标记。
+原版跳过回调 0x2718ef4 发送 Tut_Step_complete；本地保存 tutorial:skipped，
+不补发未领取奖励。重发跳过或再领单课均为零增量。
+tutorial 模块纳入认证热更新；运行中的旧教学列表须在下一次同步后刷新。
+初始演示小丑鱼走没有 Fish2/LandingSuccess 的专用路径，实测报文是 M_0003_02 / ie_1005_05，
+fish_grade=5、fish_create_time=0、出售动作。精确匹配时只保存完成通知，奖励为零；
+不写普通抽鱼记录、鱼种纪录或水族馆。未知组合及首次完成时仍有普通竿正在进行，会被拒绝。
+该完成标记与教学奖励标记分开，方便以后替换完整教学奖励表和初始阶段。
+
+可见张力条输入工具 ac_local_fishing_ui_trial.py 的两个 VM profile 默认都连接独立本地服务。
+需要 --transport reference 才会读取旧原版参考运行；本轮只用 --transport local。
+它核对准确的原版 PID、本轮端口及服务健康信息，SDK 子进程不能替代已退出的游戏。
+
+自定义注册表对象会在热更新后保留。修改外部回调源码后，需要由调用方重建注册表。
+默认内置注册表会随模块热更新重建。
+公开异常放在 src/ace_local/errors.py。UnsupportedAPI 也可继续从 backend 导入；
+异常类型不随热更新重建，已有调用方可以稳定捕获。
+
+四、能力查询、热更新和恢复
+
+GET /local/capabilities
+请求头需要 X-Local-Control，值使用本轮服务生成的私有控制凭据。
+结果包含 schema_version、规则版本和指纹、可选服务清单、抽鱼工厂名及实现边界。
+控制凭据不要写进示例、日志或交付说明。
+
+POST /local/reload
+使用相同认证头，修改配置文件后调用。
+规则会在重载模块和替换后端之前完成校验。配置不合法返回 400，保留原后端与有效规则。
+热更新保留 DH 会话、自定义 API 注册表、抽鱼工厂和存档。
+游戏帧处理和重载共用生命周期锁，防止两次重载交错替换后端。
+
+参数变更影响下一竿。进行中的鱼保留抛竿时的体长、金币、经验和规则指纹。
+每次新规则生效，在本轮目录 rules-snapshots/<指纹>.json 保留完整快照。
+鱼获存档新增 rules_revision 与 rules_sha256；旧存档缺少这两个字段时按空值读取。
+旧鱼获的原始规则版本不会被反推填入。
+
+启动脚本把规则文件路径记入 trial.json 的 service_rules_path。
+本地服务自动恢复时继续使用这条路径；续接已有服务时保持原路径。
+需要更换路径时启动新一轮服务；同路径内容更新可使用认证热更新接口。
+
+五、后续改进的落点
+
+1. 原版安卓验收：先验证好友初始化，再进入渔场、抛竿、搏鱼、上岸、出售/入缸和重启读档。
+2. 体型、稀有度和金币经验手感：修改规则 JSON，用固定随机种子配对抽样，再做安卓实测。
+3. 词条、珍珠和高星材料：在 balance.py、equipment.py、shop.py 的现有入口继续拆出独立规则。
+4. 新鱼种与特殊行为：继承 RegionalFish，经工厂接入；保留原回包和存档契约。
+5. 新菜单与任务协议：按客户端读取字段新增显式 Service，记录依据，补加密 HTTP 测试。
+6. 资源版本与格式：扩展 ac_local_backend_server.py 的 ASSET_FAMILIES，继续采用版本与清单匹配的固定副本。
+7. 更大的存档结构变更：在 LocalProfile.load 前增加版本迁移步骤，保留迁移前副本和旧格式样本。
+
+这些后续任务中的词条 JSON 化、存档迁移框架和新增客户端界面尚未实现。
+本轮已实现并测试的是规则包、抽鱼工厂、可选 API 注册、能力查询、规则快照、热更新与恢复衔接。
+
+2026-11-28 原版说明完成通知与实机验收接口
+progression.DESCRIPTION_EVENTS 显式列出客户端元数据中的 EV_TUT_DESC01–09，与 QUICK_MENU_EVENTS 合并成 ONBOARDING_ACK_EVENTS，使用既有幂等 EventReward / claimed_events / SyncDevice 路径。当前本地选择为零奖励；未知标识继续拒绝。元数据 SHA 与精确列表存放 native-description-ack-ids-20261128.json，改规则时可按事件分别接入奖励表，勿用通配符接受任意 ID。
+ac_build_local_entry.py 可重建带签名预检/回读/回滚的原版世界地图 Ready 适配，ac_build_local_ui_observer.py 可重建只读对象身份与 NPC 输入诊断。ac_local_fishing_ui_trial.py 支持原始 RGBA、紫色鱼跃 HUD、左右箭头、完整短时触摸、失败终态与观察超时记录。它是实机验证工具；原版连续搏鱼的自动操作仍受截图延迟影响，不能用模拟结果代替原版上岸。
+当前原版普通闭环与资源/装备读档已通过，证据 native-ordinary-first-loop-20261128.json。直接收鱼页出售、马里亚纳和基础配装仍分别留验收入口。报价后鱼继续成长时，当前弹窗可能显示 24 而实际以 25 成交，后续可加入带时点的报价/结算接口统一显示。
+
+2026-11-28 库存、原生收线与体力回包
+规则 values.inventory_slots 默认 200，校验 25..10000；登录按真实库存保守兜底，容量在下一次 Login 生效，能力查询 inventory_rules_apply_to=next_login。配置指纹含容量。新档只发实体鱼饵，原版使用虚拟初始竿轮；旧档清理由独立离线迁移工具处理，有备份和归属校验。
+MENU_HELP_EVENTS 显式加入 EV_TUT_MYBAG_BADGE，原版已成功完成与持久化。ac_verify_local_catch.py 默认仅实例 1 compat，沿用 trial 中实际独立存档，验证当前离线服务、源码/构建/部署指纹，输入控制先于抛竿启动；20ms 读取原版状态和张力，换状态重新按下，结束及异常均释放。--arm-only 可等待手动抛竿。工具不修改游戏内存。
+普通收鱼直接出售已实测，第二条鱼增加 44 金币、48 经验并升至 2 级。升级后体力曾显示 0；结算与剧情回包现显式返回 energy/max_energy=15、add_energy=0、energy_left_time=0，使单机既有满体力规则恢复到原版 UI。服务回归已过，后续结算界面需再验收。
+
+单机说明清单现集中 MENU_HELP_EVENTS（40 条），均逐项核对原版长度索引字面量；ONBOARDING_ACK_EVENTS 另合并 9 条 DESC 和 5 条快捷菜单。共 54 条显式通知，未知 ID、动态前缀及多人模式不作回退。原奖励表定义优先，缺少定义才零奖励持久化确认。证据 singleplayer-help-policy-20261128.json、native-tutorial-literal-ids-20261128.json。EV_TUT_NAMED_1 与勋章标识已由原版成功消费。最新全量 328 项通过（112.91 秒）。
+
+原生试钓自动入口新增 --ready-screen-confirmed，须由操作者先目视确认原版渔场。钓鱼 FSM 可能在离开渔场后保留，空弹窗栈也可能是水族箱场景；活动场景只读识别留待扩展。--arm-only 等待手动新竿，--resume-cast 仅续接当前搏鱼中的同一竿，绑定 cast_id，不注入新抛竿。最新实际普通深海闭环、长线购买佩戴与重启、鱼缸出售见 native-mariana-first-loop-20261128.json。
+
+2026-11-28 原版左右甩竿、截图与同鱼续测
+ac_verify_local_catch.py 默认启用 --assist-jerks，原版左右箭头经图像识别确认后，先停止/等待20ms收线控制器并释放触摸，再复核状态10/11，执行350ms原版触屏拖动，之后按剩余时间重启控制器。可以传 --no-assist-jerks 留给手动操作。检测到上岸或失败等终态时，不用旧截图继续甩竿。
+--resume-cast 与 --arm-only 互斥，仅接受当前 fighting 鱼获；报告分别记录 new_cast_observed 与 resumed_same_cast。观察期限结束后释放输入，可再次核对原画面并续接同一鱼；不会为了超时重启游戏。
+截图采用4秒PNG优先、4秒原始RGBA回退；截图异常单独记录，不伪造游戏失败。原版13/14状态后额外等待最多10秒的真实上岸API。proof.json 保存方向、截图、操作结果、终态等待、同鱼归属及观察错误。已实际验证 cast11 左甩同鱼续钓、cast12 自动左甩和普通上岸、cast14 隐藏帝国鱼上岸入缸。全量349项通过（89.95秒）。力量技能自动输入仍待实现。
+
+2026-11-28 按实例隔离的日常监护入口
+ac_open_local_game.py 新增 --profile local|compat、--profile-path、--rules-path，后两项按原值传递给后台监护与服务启动。local默认仍是原实例2；compat只使用实例1、memu-instance.json、local-environment-compat与.cache/local-launcher-compat。互斥锁按实例分开，local沿用原互斥名称以兼容旧监护进程。停止、激活、ADB路由恢复与启动报告都核对对应实例。
+launch_options / configure_launcher / run_pointer 是配置入口。存档必须位于 artifacts/local-game 且是JSON，规则在接触模拟器前校验。兼容实例的跨实例路由拒绝、其他端口保留、旧默认行为和参数校验已有测试。恢复服务继续沿用 trial.json 已登记的存档、规则和端口。
+新增兼容模式CMD绑定深海独立测试档，不改动旧实例2入口。此次第一次整机冷启动已验证原版鱼缸与渔场；新日常入口的第二次冷启动遇到黑屏仍待解决。全量356项通过90.41秒不代表该次实机冷启动通过。
+
+2026-11-28 原生启动诊断接口
+ac_trace_local_startup_signal.py --pid PID --tid UnityMainTID --seconds 0.15，只接受实例1当前独立服务的原版主进程。依据本机Houdini SHA和既有已自测的perf采样器建立随机命名的短时事件，内核按目标TID过滤并再验证保留记录的PID/TID；支持0.05..1秒，结束删除本次事件。中断尾行与内核丢失记录单列，不能把采样超时当游戏失败。/proc/syscall字段参考 https://man7.org/linux/man-pages/man5/proc_pid_syscall.5.html 。
+ac_build_local_bridge_guard_trial.py生成显式实验helper，--verify-only检查源函数，--single-guard-trial仅改变一条指令，--restore要求试验后的完整签名并验证还原。当前试验未恢复初始化，未接入默认启动。其用途限于复现实验，不能作为稳定修复使用。
+本轮最初SIGABRT已由原版logcat/tombstone、ARM上下文、源库和动态导入交叉核对；下一步的宿主x86 ABRT采集可复用af-perf-exit-observer的--only-sigabrt模式，现有版本仅9个寄存器、2048字节栈、最长180秒。新线程按每秒发现，启动新进程后需在首个终止前附加。

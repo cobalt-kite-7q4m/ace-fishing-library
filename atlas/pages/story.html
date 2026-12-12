@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Ace Fishing · 故事</title>
+<style>
+:root{
+  --navy:#04070d;
+  --cyan:#6fe8ff;
+  --gold:#ffd34d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:radial-gradient(1200px 700px at 50% -10%,#123a5e 0%,#071827 45%,#03080f 100%);
+  color:#e8eef5;font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  display:flex;flex-direction:column;align-items:center;overflow:hidden;
+}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 顶部导航 ---------- */
+.topbar{width:min(1180px,96vw);padding:14px 4px 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .back{font-size:12.5px;color:#8fb6d6;border:1px solid #1e3d59;border-radius:8px;padding:5px 11px}
+.topbar .back:hover{color:#cfeaff;border-color:#2c5f88}
+.topbar h1{margin:0;font-size:15px;letter-spacing:.5px;color:#cfe6fa;font-weight:600}
+.regions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;max-width:760px;justify-content:flex-end}
+.regions button{
+  font:inherit;font-size:12px;cursor:pointer;color:#9dbdd8;background:#0d2033;
+  border:1px solid #1d3d59;border-radius:999px;padding:4px 11px;transition:.15s;
+}
+.regions button:hover{color:#dff0ff;border-color:#2f6a95}
+.regions button.on{background:linear-gradient(#3f9be0,#1e63a6);border-color:#7fc4f5;color:#fff}
+
+/* ---------- 章节页签 ---------- */
+.tabs{width:min(1180px,96vw);display:flex;gap:8px;padding:6px 4px 12px;flex-wrap:wrap}
+.tabs button{
+  font:inherit;font-size:13px;cursor:pointer;color:#a9c8e0;background:#0c1c2c;
+  border:1px solid #1b3853;border-radius:9px;padding:6px 14px;
+}
+.tabs button:hover{color:#e6f4ff}
+.tabs button.on{background:linear-gradient(#2f7fc4,#1b5793);color:#fff;border-color:#82c8f6}
+
+/* ---------- 游戏面板 ---------- */
+.stage{flex:1;min-height:0;width:100%;display:flex;justify-content:center;padding:0 4px 18px}
+.panel{
+  width:min(760px,94vw);height:100%;display:flex;flex-direction:column;
+  background:linear-gradient(#f7fbff,#e7f1fd 62%,#f4f9ff);
+  border:1px solid #cfe1f4;border-radius:26px;
+  box-shadow:0 26px 70px rgba(0,0,0,.62),inset 0 1px 0 #fff;
+  padding:16px 16px 14px;position:relative;overflow:hidden;
+}
+.panel::before{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.6)}
+.phead{padding:6px 12px 14px;position:relative;z-index:1;flex:0 0 auto}
+.phead h2{margin:0;font-size:27px;font-weight:800;color:#1b5f9e;letter-spacing:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phead .sub{margin:3px 0 0;font-size:12px;color:#7d9cba}
+
+/* ---------- 列表 ---------- */
+.list{flex:1;min-height:0;overflow-y:auto;background:#050a12;border:1px solid #24384c;
+  border-radius:14px;padding:14px 26px 14px 14px;scrollbar-width:thin;
+  scrollbar-color:#3f7fb4 #0a1220}
+.list::-webkit-scrollbar{width:14px}
+.list::-webkit-scrollbar-track{background:#0a1220;border-radius:8px}
+.list::-webkit-scrollbar-thumb{background:linear-gradient(#5aa7dd,#2f6ea3);border-radius:8px;
+  border:3px solid #0a1220}
+.row{
+  display:flex;align-items:center;gap:16px;height:70px;margin:0 0 12px;padding:0 18px;
+  border-radius:11px;border:1px solid #6fb6ea;cursor:pointer;position:relative;
+  background:linear-gradient(100deg,#2a6cb4 0%,#3d8ed6 45%,#2f7cc4 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.4);
+  transition:transform .12s,filter .12s;
+}
+.row:hover{filter:brightness(1.13);transform:translateX(2px)}
+.row .no{
+  width:46px;height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(#0b1a2a,#050d17);border:1px solid #8fc8ef;border-radius:6px;
+  font-size:21px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000;
+}
+.row .ttl{font-size:19px;font-weight:700;color:#fff;letter-spacing:.4px;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .st{font-size:15px;font-weight:700;color:#eaf6ff;text-shadow:0 1px 2px rgba(0,0,0,.5);
+  cursor:pointer;user-select:none;padding:4px 6px;border-radius:6px}
+.row .st:hover{background:rgba(255,255,255,.14)}
+.row .st.doing{color:#9ff0c8}
+.row.locked{background:linear-gradient(100deg,#0e2137,#14304c);border-color:#274a6b;cursor:pointer}
+.row.locked .ttl,.row.locked .st{color:#6c8aa6;text-shadow:none}
+.row.locked .no{color:#6c8aa6;border-color:#2b4d6d;background:#08121d}
+
+/* ---------- 详情 ---------- */
+.detail{flex:1;min-height:0;display:none;flex-direction:column;background:#020509;
+  border:1px solid #2a4257;border-radius:12px;padding:18px 20px 12px;overflow:hidden}
+body[data-view="detail"] .detail{display:flex}
+body[data-view="detail"] .list{display:none}
+
+.dreq{display:flex;align-items:baseline;gap:16px;padding:0 4px 12px;border-bottom:1px solid #1e3448}
+.dreq .t{font-size:19px;color:#eaf2fb;font-weight:600;flex:1}
+.dreq .c{font-size:18px;color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
+.dbody{flex:1;min-height:0;display:flex;gap:18px;padding-top:14px}
+.portrait{
+  flex:0 0 208px;display:flex;flex-direction:column;border:2px solid #6f9dc0;border-radius:12px;
+  background:#04080e;overflow:hidden;
+}
+.portrait .img{flex:1;min-height:0;background:#04080e center bottom/contain no-repeat}
+.portrait .nm{padding:9px 6px;text-align:center;font-size:15px;font-weight:700;color:#fff;
+  background:linear-gradient(#0d1b28,#060d15);border-top:1px solid #24425c}
+.dialog{flex:1;min-width:0;display:flex;flex-direction:column;padding:2px 4px 8px 0}
+/* 正文可滚，奖励条钉在底部，避免长对话把奖励挤出去 */
+.dlg-txt{flex:1;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;
+  scrollbar-color:#2c4f6c #04080f}
+.dlg-txt::-webkit-scrollbar{width:10px}
+.dlg-txt::-webkit-scrollbar-track{background:#04080f}
+.dlg-txt::-webkit-scrollbar-thumb{background:#2c4f6c;border-radius:6px}
+.dialog p{margin:0 0 14px;font-size:17px;line-height:1.85;color:#e9f1f8;white-space:pre-wrap;
+  word-break:break-word}
+.dialog b{font-weight:700}
+.dialog .done-hd{margin:20px 0 10px;font-size:11px;color:#5f7f99;letter-spacing:4px}
+.reward{flex:0 0 auto;margin-top:10px;padding-top:12px;border-top:1px solid #17293a}
+.reward .lb{font-size:15px;font-weight:700;color:#8fa7bb;margin-bottom:8px}
+.rw{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.rw .k{font-size:12.5px;color:#7f97ab;min-width:34px}
+.rw .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.rw.exp .v{color:#5fc8ff}
+.rw.gold .v{color:var(--gold)}
+.gem{width:20px;height:20px;background:linear-gradient(160deg,#9fe6ff,#2b8bd6);
+  clip-path:polygon(50% 0,100% 38%,72% 100%,28% 100%,0 38%);filter:drop-shadow(0 0 4px #37a7e8)}
+.coin{width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff3b0,#f7c132 55%,#b8871a);
+  border:1px solid #8a6410;filter:drop-shadow(0 0 4px rgba(247,193,50,.55))}
+
+/* ---------- 底部按钮条 ---------- */
+.pfoot{padding:14px 10px 4px;display:flex;justify-content:center;gap:16px;
+  position:relative;z-index:1;flex:0 0 auto}
+.pfoot.two{justify-content:space-between}
+.btn{
+  font:inherit;font-size:20px;font-weight:800;letter-spacing:2px;color:#fff;cursor:pointer;
+  min-width:170px;height:58px;border-radius:999px;border:2px solid #a8d8f8;
+  background:linear-gradient(#5ab2f0,#1f6fbe 55%,#0f4d8d);
+  box-shadow:0 5px 0 #0a3a6b,0 9px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.5);
+  text-shadow:0 2px 3px rgba(0,0,0,.45);transition:.12s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(3px);
+  box-shadow:0 2px 0 #0a3a6b,0 5px 12px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4)}
+.btn.big{min-width:360px;height:64px;font-size:23px}
+
+.empty{padding:40px;text-align:center;color:#5d7a92}
+@media (max-width:720px){
+  .portrait{flex-basis:128px}
+  .dreq .t{font-size:16px}
+  .dialog p{font-size:15px}
+  .btn{min-width:118px;font-size:17px;height:50px}
+  .btn.big{min-width:240px;height:54px;font-size:19px}
+  .phead h2{font-size:21px}
+  .row{height:60px}.row .ttl{font-size:16px}
+  .row .no{width:38px;height:38px;flex-basis:38px;font-size:17px}
+  .regions{max-width:100%}
+}
+</style>
+</head>
+<body data-view="list">
+
+<div class="topbar">
+  <a class="back" href="../index.html">← 鱼模型档案</a>
+  <h1>故事 · 主线任务</h1>
+  <div class="regions" id="regions"></div>
+</div>
+<div class="tabs" id="tabs"></div>
+
+<div class="stage">
+  <div class="panel">
+    <div class="phead">
+      <h2 id="ptitle">故事</h2>
+      <p class="sub" id="psub"></p>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="detail" id="detail"></div>
+    <div class="pfoot" id="pfoot"></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let DATA = null, ri = 0, ci = 0, cur = null;
+
+/* ---------- 进度（记在本机） ---------- */
+const KEY = 'acestory.progress';
+let PROG = {};
+try { PROG = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { PROG = {}; }
+const saveProg = () => { try { localStorage.setItem(KEY, JSON.stringify(PROG)); } catch (e) {} };
+const statusOf = id => PROG[id] || 'done';            // done / doing / lock
+const ST_TEXT = { done: '完成', doing: '进行中', lock: '已锁' };
+const ST_NEXT = { done: 'doing', doing: 'lock', lock: 'done' };
+
+/* ---------- [#rrggbb] → 彩色片段 ---------- */
+function rich(s) {
+  const out = [];
+  let color = null;
+  for (const part of String(s || '').split(/(\[#[0-9a-fA-F]{6}\])/)) {
+    if (!part) continue;
+    const m = part.match(/^\[#([0-9a-fA-F]{6})\]$/);
+    if (m) { color = m[1].toLowerCase(); continue; }
+    const esc = part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    out.push(color && color !== 'ffffff' ? `<b style="color:#${color}">${esc}</b>` : esc);
+  }
+  return out.join('');
+}
+
+const region = () => DATA.regions[ri];
+const chapter = () => region().chapters[ci];
+
+/* ---------- 顶部区域 / 章节 ---------- */
+function drawRegions() {
+  $('#regions').innerHTML = DATA.regions.map((r, i) =>
+    `<button data-i="${i}" class="${i === ri ? 'on' : ''}">${r.name}</button>`).join('');
+  $('#regions').querySelectorAll('button').forEach(b => {
+    b.onclick = () => { ri = +b.dataset.i; ci = 0; drawRegions(); drawTabs(); drawList(); };
+  });
+}
+function drawTabs() {
+  const chs = region().chapters;
+  if (ci >= chs.length) ci = 0;
+  $('#tabs').innerHTML = chs.map((c, i) =>
+    `<button data-i="${i}" class="${i === ci ? 'on' : ''}">${c.name}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b => {
+    b.onclick = () => { ci = +b.dataset.i; drawTabs(); drawList(); };
+  });
+}
+
+/* ---------- 列表 ---------- */
+function drawList() {
+  document.body.dataset.view = 'list';
+  cur = null;
+  const ch = chapter();
+  $('#ptitle').textContent = ch.name;
+  $('#psub').textContent = `${region().name} · 共 ${ch.quests.length} 个任务`
+    + '　（点右侧状态可切换 完成 / 进行中 / 已锁，进度记在本机）';
+
+  $('#list').innerHTML = ch.quests.map(q => {
+    const st = statusOf(q.id);
+    return `<div class="row ${st === 'lock' ? 'locked' : ''}" data-id="${q.id}">
+      <div class="no">${q.n}</div>
+      <div class="ttl">${q.title}</div>
+      <div class="st ${st === 'doing' ? 'doing' : ''}" data-st="${q.id}">${ST_TEXT[st]}</div>
+    </div>`;
+  }).join('') || '<div class="empty">这一章没有任务</div>';
+
+  $('#list').querySelectorAll('.row').forEach(el => {
+    el.querySelector('.st').onclick = ev => {
+      ev.stopPropagation();
+      const id = ev.currentTarget.dataset.st;
+      PROG[id] = ST_NEXT[statusOf(id)];
+      saveProg();
+      drawList();
+    };
+    el.onclick = () => openQuest(el.dataset.id);
+  });
+
+  $('#pfoot').className = 'pfoot';
+  $('#pfoot').innerHTML = '<button class="btn big" id="btnEnter">确认</button>';
+  $('#btnEnter').onclick = () => {
+    const q = ch.quests[0];
+    if (q) openQuest(q.id);
+  };
+}
+
+/* ---------- 详情 ---------- */
+function openQuest(id) {
+  const ch = chapter();
+  const q = ch.quests.find(x => x.id === id);
+  if (!q) return;
+  cur = q;
+  document.body.dataset.view = 'detail';
+
+  const st = statusOf(q.id);
+  const doneN = st === 'done' ? q.total
+    : (st === 'doing' ? Math.max(1, Math.min(q.total - 1, Math.floor(q.total / 2))) : 0);
+
+  $('#ptitle').textContent = q.title;
+  $('#psub').textContent =
+    `${region().name} · ${ch.name} · 第 ${q.n} / ${ch.quests.length} 个任务`;
+
+  const art = q.npcArt ? `../npc/${q.npcArt}` : '';
+  $('#detail').innerHTML = `
+    <div class="dreq"><div class="t">${q.req}</div>
+      <div class="c">(${doneN}/${q.total})</div></div>
+    <div class="dbody">
+      <div class="portrait">
+        <div class="img" style="${art ? `background-image:url('${art}')` : ''}"></div>
+        <div class="nm">${q.npcName}</div>
+      </div>
+      <div class="dialog">
+        <div class="dlg-txt" id="dlg">
+          <p>${rich(q.desc)}</p>
+          ${q.done ? `<div class="done-hd">完 成 后</div><p>${rich(q.done)}</p>` : ''}
+        </div>
+        <div class="reward">
+          <div class="lb">奖励</div>
+          <div class="rw exp"><span class="k">经验</span><span class="gem"></span>
+            <span class="v">+${Number(q.exp).toLocaleString()}</span></div>
+          <div class="rw gold"><span class="k">金币</span><span class="coin"></span>
+            <span class="v">+${Number(q.gold).toLocaleString()}</span></div>
+        </div>
+      </div>
+    </div>`;
+  $('#dlg').scrollTop = 0;
+
+  $('#pfoot').className = 'pfoot two';
+  $('#pfoot').innerHTML = '<button class="btn" id="btnSkip">跳过</button>'
+    + '<button class="btn" id="btnOk">确认</button>';
+  $('#btnOk').onclick = drawList;
+  $('#btnSkip').onclick = () => {
+    const i = ch.quests.findIndex(x => x.id === q.id);
+    const nx = ch.quests[i + 1];
+    if (nx) openQuest(nx.id); else drawList();
+  };
+}
+
+/* ---------- 键盘 ---------- */
+document.addEventListener('keydown', e => {
+  if (document.body.dataset.view === 'detail' && e.key === 'Escape') drawList();
+  if (document.body.dataset.view !== 'detail' || !cur) return;
+  const qs = chapter().quests;
+  const i = qs.findIndex(x => x.id === cur.id);
+  if (e.key === 'ArrowRight' && qs[i + 1]) openQuest(qs[i + 1].id);
+  if (e.key === 'ArrowLeft' && qs[i - 1]) openQuest(qs[i - 1].id);
+});
+
+/* ---------- 启动 ---------- */
+fetch('../story.json').then(r => r.json()).then(d => {
+  DATA = d;
+  let found = false;
+  d.regions.forEach((r, i) => r.chapters.forEach((c, j) => {
+    if (!found && c.name === '菲律宾海') { ri = i; ci = j; found = true; }
+  }));
+  $('#pfoot').innerHTML = '';
+  drawRegions(); drawTabs(); drawList();
+}).catch(err => {
+  $('#list').innerHTML = '<div class="empty">story.json 读取失败：' + err + '</div>';
+});
+</script>
+</body>
+</html>

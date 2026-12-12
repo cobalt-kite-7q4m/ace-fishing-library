@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.zip
+*.glb
+*.unity3d
+.env
+.venv/
+*.private.*
+artifacts/

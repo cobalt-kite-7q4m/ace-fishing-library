@@ -1,0 +1,20 @@
+{
+  "api": "fish2",
+  "map_id": "M_0001_02",
+  "level": 1,
+  "night": false,
+  "casting_count": 0,
+  "casting_mission": false,
+  "casting_mission_perfect": false,
+  "contest_id": "",
+  "contest_rule_id": "",
+  "contest_fish_id": "",
+  "socket_exp": 0,
+  "socket_gold": 0,
+  "socket_big": 0,
+  "socket_rare": 0,
+  "equip_rod_uid": 4422022841,
+  "equip_reel_uid": 4422044400,
+  "equip_line_uid": -2,
+  "equip_lure_uid": 4422043946
+}

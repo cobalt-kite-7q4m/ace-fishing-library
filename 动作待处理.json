@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "feb_fi_0115_01",
+    "name": "三眼比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0113_01",
+    "name": "大西洋比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0115_02",
+    "name": "眼睛比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0115_03",
+    "name": "孔雀比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0391_01",
+    "name": "狂暴的独角鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0498_01",
+    "name": "狂暴的北方塞鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0764_01",
+    "name": "狂暴的天王星水手",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0114_01",
+    "name": "夏季比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0114_02",
+    "name": "海湾比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0164_01",
+    "name": "细斑比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0114_03",
+    "name": "巨型比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0384_01",
+    "name": "斑马海鳝",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0016_01",
+    "name": "龙鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0169_01",
+    "name": "亚河豚",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0218_01",
+    "name": "铰链大嘴鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0220_01",
+    "name": "南美肺鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0228_01",
+    "name": "黑鬼鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0223_01",
+    "name": "黑色龙鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0397_01",
+    "name": "火花鳗鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0398_01",
+    "name": "白色幽灵",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0233_01",
+    "name": "亚洲泥鳅",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0243_01",
+    "name": "老虎鳗鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0257_01",
+    "name": "澳洲大肺鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0404_01",
+    "name": "长江海豚",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0267_01",
+    "name": "黄色海马",
+    "style": "pending",
+    "reason": "upright",
+    "detail": "需按竖直体轴与鳍节奏另做"
+  },
+  {
+    "id": "feb_fi_0275_01",
+    "name": "鳎目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0270_01",
+    "name": "鸢鲼",
+    "style": "paired_fins",
+    "reason": "paired_fins",
+    "detail": "需核对翼鳍与独立体轴"
+  },
+  {
+    "id": "feb_fi_0284_01",
+    "name": "网纹海鳝",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0285_01",
+    "name": "花斑鸢鲼",
+    "style": "paired_fins",
+    "reason": "paired_fins",
+    "detail": "需核对翼鳍与独立体轴"
+  },
+  {
+    "id": "feb_fi_0306_01",
+    "name": "银鲨",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0318_01",
+    "name": "北方泥鳅",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0312_01",
+    "name": "绿河豚",
+    "style": "fish",
+    "reason": "loop",
+    "detail": "single-pass turn; continuous source cycle requires an individually verified seam"
+  },
+  {
+    "id": "feb_fi_0322_01",
+    "name": "多鳍鱼(塞内加尔)",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0313_01",
+    "name": "非洲刺鳗鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0433_01",
+    "name": "非洲斑点刀鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0332_01",
+    "name": "棘鳅",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0337_01",
+    "name": "西伯利亚石泥鳅",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0341_01",
+    "name": "维多利亚肺鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0441_01",
+    "name": "白化非洲肺鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0455_01",
+    "name": "蛇鳚鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0456_01",
+    "name": "尖刺大西洋魟鱼",
+    "style": "paired_fins",
+    "reason": "paired_fins",
+    "detail": "需核对翼鳍与独立体轴"
+  },
+  {
+    "id": "feb_fi_0458_01",
+    "name": "大西洋比目鱼",
+    "style": "flatfish",
+    "reason": "flatfish",
+    "detail": "需按贴底姿态与侧卧体轴另做"
+  },
+  {
+    "id": "feb_fi_0459_01",
+    "name": "白鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0460_01",
+    "name": "虎鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0490_01",
+    "name": "犁头鳐",
+    "style": "paired_fins",
+    "reason": "paired_fins",
+    "detail": "需核对翼鳍与独立体轴"
+  },
+  {
+    "id": "feb_fi_0491_01",
+    "name": "皇带鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0463_01",
+    "name": "挪威大菱鲆",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0468_01",
+    "name": "宽咽鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0470_01",
+    "name": "北极孔鳐",
+    "style": "paired_fins",
+    "reason": "paired_fins",
+    "detail": "需核对翼鳍与独立体轴"
+  },
+  {
+    "id": "feb_fi_0472_01",
+    "name": "七鳃鳗",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0474_01",
+    "name": "柯氏喙鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0494_01",
+    "name": "白喙斑纹海豚",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0477_01",
+    "name": "欧洲鲽鱼",
+    "style": "pending",
+    "reason": "missing_swim",
+    "detail": "缺可用的原游动片段"
+  },
+  {
+    "id": "feb_fi_0483_01",
+    "name": "海龙鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0487_01",
+    "name": "长肢领航鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0488_01",
+    "name": "小须鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0497_01",
+    "name": "瓶鼻鲸",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0518_01",
+    "name": "大眼鱼龙",
+    "style": "fish",
+    "tailRange": [
+      30.40568,
+      14.94378
+    ],
+    "nativeSha256": "3422b309ef8617b14cda2227406275c50073300376b902705ec33699bf3abda6",
+    "reason": "marine_reptile",
+    "detail": "Ophthalmosaurus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0521_01",
+    "name": "帆锯鳐",
+    "style": "paired_fins",
+    "reason": "paired_fins",
+    "detail": "需核对翼鳍与独立体轴"
+  },
+  {
+    "id": "feb_fi_0523_01",
+    "name": "皮卡虫",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0528_01",
+    "name": "混鱼龙",
+    "style": "fish",
+    "tailRange": [
+      27.15648,
+      11.51467
+    ],
+    "nativeSha256": "3b133b54e4a2c90fac5d31c40fb7ef392d16499ca7624e811c6cf877002c24a5",
+    "reason": "marine_reptile",
+    "detail": "Mixosaurus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0532_01",
+    "name": "大洋龙",
+    "style": "fish",
+    "tailRange": [
+      33.81882,
+      7.46651
+    ],
+    "nativeSha256": "9f12e16dae15df0ccec0fb7b6fcb6ce9147130f4563745965e1331e38bd01740",
+    "reason": "marine_reptile",
+    "detail": "Halisaurus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0535_01",
+    "name": "泰曼鱼龙",
+    "style": "fish",
+    "tailRange": [
+      49.89981,
+      15.83595
+    ],
+    "nativeSha256": "5ae70d2d03dbb4932c6e57e6ea7741f062b5e8853b3e35dca4b155f3a5028d76",
+    "reason": "marine_reptile",
+    "detail": "temnodontosaurus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0536_01",
+    "name": "杯椎鱼龙",
+    "style": "fish",
+    "tailRange": [
+      30.7032,
+      6.041
+    ],
+    "nativeSha256": "e4ce0223da61ca371d459c97d1f41ffbe56b4cace10927b578c2422b9157ec52",
+    "reason": "marine_reptile",
+    "detail": "Cymbospondylus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0554_01",
+    "name": "奇虾",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0555_01",
+    "name": "地蜥鳄鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0556_01",
+    "name": "麦尔维尔鲸",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0538_01",
+    "name": "变种斯普里格虫",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0540_01",
+    "name": "牙形虫",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0543_01",
+    "name": "黔鱼龙",
+    "style": "fish",
+    "tailRange": [
+      27.63033,
+      11.70619
+    ],
+    "nativeSha256": "5f2ffd80f2eb11d8ff18f9bef4118ca6cbbc572c689788d8f3db3869a4417c8d",
+    "reason": "marine_reptile",
+    "detail": "Qianichthyosaurus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0546_01",
+    "name": "罗德侯鲸",
+    "style": "fish",
+    "tailRange": [
+      57.27755,
+      11.27473
+    ],
+    "nativeSha256": "0a7aba42f9b11d91f854d624f7cab6ac21ea80c692e65d59ea825d207b55b9e8",
+    "reason": "cetacean",
+    "detail": "Rodhocetus 原网格，鲸类需独立适配"
+  },
+  {
+    "id": "feb_fi_0548_01",
+    "name": "秀尼鱼龙",
+    "style": "fish",
+    "tailRange": [
+      30.90097,
+      7.09246
+    ],
+    "nativeSha256": "c12e46bd3915828216a6f48ba40b3f435daa6be1e5abbb9103ce79fbd15e7cdc",
+    "reason": "marine_reptile",
+    "detail": "Shonisaurus 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0549_01",
+    "name": "巨沧龙",
+    "style": "fish",
+    "tailRange": [
+      66.73808,
+      11.46047
+    ],
+    "nativeSha256": "34daa13fbc190ed93130d803ef2a6a16ad3e88ad8dac9de8b7a29dcd9c1d05f0",
+    "reason": "marine_reptile",
+    "detail": "Giant Mosasaur 原网格，海生爬行动物需独立适配"
+  },
+  {
+    "id": "feb_fi_0550_01",
+    "name": "巨上龙",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0557_01",
+    "name": "达克龙鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0558_01",
+    "name": "上龙鱼",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_Fi_0579_01",
+    "name": "俄瑞斯忒斯",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0582_01",
+    "name": "奥德修斯",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0614_01",
+    "name": "安菲特律特",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0596_01",
+    "name": "列奥尼达斯",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0610_01",
+    "name": "普罗米修斯",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0618_01",
+    "name": "魔鬼鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0620_01",
+    "name": "波塞冬",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0644_01",
+    "name": "蝴蝶",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0661_01",
+    "name": "德斯特罗",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_Fi_0681_01",
+    "name": "哨兵",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0664_01",
+    "name": "小海龙",
+    "style": "pending",
+    "reason": "upright",
+    "detail": "需按竖直体轴与鳍节奏另做"
+  },
+  {
+    "id": "feb_Fi_0673_01",
+    "name": "闪耀菲纳利",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0674_01",
+    "name": "黄金标枪",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0682_01",
+    "name": "黑暗莱格西",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0708_01",
+    "name": "斑马鱼",
+    "style": "pending",
+    "reason": "upright",
+    "detail": "需按竖直体轴与鳍节奏另做"
+  },
+  {
+    "id": "feb_fi_0710_01",
+    "name": "蟹鱼",
+    "style": "fish",
+    "tailRange": [
+      29.43254,
+      7.56075
+    ],
+    "nativeSha256": "ada756fb3d3fd0ace22dae606eafad7f076c0453baf8a7e10243365b6c96eb9f",
+    "reason": "limbs",
+    "detail": "Crab Fish 原骨架含成对 Leg 骨链，需核对游姿与肢体协同"
+  },
+  {
+    "id": "feb_fi_0765_01",
+    "name": "公敌",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0734_01",
+    "name": "帕拉斯",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0739_01",
+    "name": "黑狗鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0741_01",
+    "name": "精灵鲸鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0744_01",
+    "name": "狮子头鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0768_01",
+    "name": "虾鱼",
+    "style": "fish",
+    "tailRange": [
+      101.7133,
+      56.92074
+    ],
+    "nativeSha256": "27fa7bec570323d778bfe7865c9fcb5698d8dfc3753ccd8e7119548d0b8b9195",
+    "reason": "multiaxis",
+    "detail": "源尾轴的俯仰行程超过 50°，需独立核对多轴游姿"
+  },
+  {
+    "id": "feb_fi_0728_01",
+    "name": "山羊鱼",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0730_01",
+    "name": "神龙鱼",
+    "style": "fish",
+    "tailRange": [
+      61.66845,
+      9.85864
+    ],
+    "nativeSha256": "7674416bd9cbb6131d5319d1b103a5ecc9687bc48ef79314921a74f7dec29aeb",
+    "reason": "limbs",
+    "detail": "Dragon Fish 原骨架含成对 Leg 骨链，需核对游姿与肢体协同"
+  },
+  {
+    "id": "feb_fi_0806_01",
+    "name": "蛙肺鱼",
+    "style": "fish",
+    "tailRange": [
+      65.89317,
+      40.23243
+    ],
+    "nativeSha256": "e637db6013212975c9da5a4f3bf5816ef394f781d252babeae9df5fe026ab00a",
+    "reason": "limbs",
+    "detail": "Dafdae Lungfish 原骨架含成对 Leg 骨链，需核对游姿与肢体协同"
+  },
+  {
+    "id": "feb_fi_0826_01",
+    "name": "王冠海鳝",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0827_01",
+    "name": "卡塔夫塞文",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0831_01",
+    "name": "杰尼亚通肺鱼",
+    "style": "fish",
+    "tailRange": [
+      45.01209,
+      26.41736
+    ],
+    "nativeSha256": "df18d30a6caf62e98ec1416d318bf9f5f4a29410cd68ae47fcd6371c07fa91fe",
+    "reason": "limbs",
+    "detail": "Jania Lungfish 原骨架含成对 Leg 骨链，需核对游姿与肢体协同"
+  },
+  {
+    "id": "feb_fi_0409_01",
+    "name": "河怪“格雷得”",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0506_01",
+    "name": "血色复仇者“威那托勒”",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0507_01",
+    "name": "银河系“麦勒吉斯”",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0623_01",
+    "name": "清澈之水“忒堤斯”",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0689_01",
+    "name": "监视者“最终试验“",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0761_01",
+    "name": "“红色心脏”狮心",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0842_01",
+    "name": "\"神的眼泪\"快乐泪水",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0500_01",
+    "name": "亚马逊河鱼神",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_Fi_0626_01",
+    "name": "亚特兰蒂斯鱼神",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0508_01",
+    "name": "酷寒的主人\"佩隆\"",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0565_01",
+    "name": "红色风暴“暴风雨”",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0844_01",
+    "name": "\"被遗忘的国王\" 愤怒之牙",
+    "style": "neutral",
+    "reason": "neutral",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_fi_0173_01",
+    "name": "鲁道夫驯鹿",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0701_01",
+    "name": "黄金鲸鱼",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0691_01",
+    "name": "血天使",
+    "style": "pending",
+    "reason": "motion",
+    "detail": "游线与身体朝向未通过核验"
+  },
+  {
+    "id": "feb_Fi_0694_01",
+    "name": "虎江豚",
+    "style": "cetacean",
+    "reason": "cetacean",
+    "detail": "此游姿需独立标定"
+  },
+  {
+    "id": "feb_Fi_0697_01",
+    "name": "邪恶之眼",
+    "style": "pending",
+    "reason": "motion",
+    "detail": "游线与身体朝向未通过核验"
+  },
+  {
+    "id": "feb_fi_0787_01",
+    "name": "涅克韦特鱼",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0858_01",
+    "name": "不朽的水龙比亚坦",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0786_01",
+    "name": "丹迪利安",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0261_01",
+    "name": "幽灵鮟鱇",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0265_01",
+    "name": "红海龟",
+    "style": "pending",
+    "reason": "other_locomotion",
+    "detail": "需核对四肢、腕足或独立推进部位"
+  },
+  {
+    "id": "feb_fi_0360_01",
+    "name": "万圣节鮟鱇",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0361_01",
+    "name": "南瓜幽灵",
+    "style": "pending",
+    "reason": "motion",
+    "detail": "游线与身体朝向未通过核验"
+  },
+  {
+    "id": "feb_fi_0423_01",
+    "name": "粉色蝾螈",
+    "style": "long_body",
+    "reason": "long_body",
+    "detail": "需按长体骨链单独标定"
+  },
+  {
+    "id": "feb_fi_0428_01",
+    "name": "黑色蝾螈",
+    "style": "pending",
+    "reason": "other_locomotion",
+    "detail": "需核对四肢、腕足或独立推进部位"
+  },
+  {
+    "id": "feb_fi_0757_01",
+    "name": "亡灵万圣节鮟鱇",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0778_01",
+    "name": "九尾鱼",
+    "style": "pending",
+    "reason": "fx",
+    "detail": "需在含原挂点和粒子的环境里检验"
+  },
+  {
+    "id": "feb_fi_0780_01",
+    "name": "罐头",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0781_01",
+    "name": "洋酒瓶",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0782_01",
+    "name": "玩具熊",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0783_01",
+    "name": "旅行箱",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0784_01",
+    "name": "水壶",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0785_01",
+    "name": "球",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  },
+  {
+    "id": "feb_fi_0860_01",
+    "name": "美食匠人鱿鱼",
+    "style": "pending",
+    "reason": "other_locomotion",
+    "detail": "需核对四肢、腕足或独立推进部位"
+  },
+  {
+    "id": "feb_fi_1001_01",
+    "name": "珍珠贝壳",
+    "style": "pending",
+    "reason": "non_fish",
+    "detail": "原目录中的其他对象"
+  }
+]

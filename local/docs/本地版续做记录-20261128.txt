@@ -1,0 +1,187 @@
+《钓鱼发烧友》10.3.1 本地版，2026-11-28 续做记录
+
+长期目标处于 active。验收仍包括原版安卓渔场、搏鱼、出售和入缸、断网冷启动及界面读档。多人和官方联网修改继续暂缓。原版游戏实际可玩性尚未验收。
+
+本轮已完成的代码和验证
+
+1. 修正启动入口的成功判断。此前 URL 和本地入口写入成功时，外层工具可以报告成功，但内部启动核验已经失败。现在要求启动子进程成功退出、同一个原游戏 PID 存活、本轮 result.json 的实例、PID、写入核验和存活标记全部吻合。SDK 后台进程不能替代原游戏进程。观察超时保留原核验子进程，先检查再续接。
+
+2. 每轮启动在自己的 native-startup 目录保存 pending.json 和 result.json。恢复客户端时不能拿另一轮成功报告通过检查。pending.json 的 waiting 标记目前不会在结束时更新；已有 result.json 时以它为准。
+
+3. /proc/PID/maps 改由 ADB exec-out 原始流读取，保留长度和格式校验。原版成功启动这一轮实测两次为 0.828 秒、3.125 秒；第二次在启动后 33.906 秒核对并写入 32 字节 Java 临时策略。内存映射原文只保留在 private 诊断文件中。原安装包未重打包。
+
+4. 本地服务续接的进程核验改用 psutil，检查准确的 Python 脚本参数、运行目录和存档路径。原 PowerShell/CIM 查询曾超时 20 秒，直接查询本轮实测约 0.098 秒。pyproject.toml 新增 psutil>=7,<8；当前虚拟环境安装 7.2.2，下载的官方 PyPI wheel 已核对 SHA-256。接口依据：https://psutil.readthedocs.io/stable/#psutil.Process.cmdline 。
+
+5. 新增 FishingReqAppGuardValidation 本地周期确认。原版 d__689.MoveNext，RVA 0x174e334，回应仅检查结果码，采用 result.code=100、message=""、res={}。state_value 和 unique_client_id 是请求字段，不是回应字段。本地加密 HTTP 回归通过，原版收到修复后回应尚未验证。未注册的其他 API 继续明确报未实现。
+
+测试：增加原游戏死亡、后台 PID 替代、报告与实例/PID 不符、内存映射流、真实主机子进程、错误目录/存档及查询拒绝等覆盖。全量 251 项通过，110.48 秒；此后增加周期确认，相关 40 项通过，31.45 秒。
+
+原版实际运行证据
+
+成功启动轮次：artifacts/acefishing-source-review/latest-10.3.1/lab-runtime-capture-20261029/local-environment-compat/run-20261127T185947746226Z
+原游戏 PID：10121；实例：1，AceFishing-Compat。
+同轮 native-startup/result.json 记录原版启动与临时写入核验通过。
+environment-startup/20261127T195003Z/result.json 保存两次扫描的速度与匹配结果。
+好友初始化后实际发出了多项后续请求。因此好友同步的协议进度已经前移。
+当前截图曾停在 Google Play 的离线页面，尚未取得原版渔场画面；原版启动通过与实际玩法验收分别记录。
+
+这轮日志出现过 13 类未实现接口，周期校验已在代码和 HTTP 层补齐，其余 12 类待处理。日志不能单独证明其中哪一个是唯一阻塞点。
+
+待处理接口和已定位的读包入口
+
+FishingReqGuildUpdate：多人暂缓，尚未在本轮定位完整回应解析。
+FishingReqSymbolGetInfo：请求协程 0x1749468；SymbolInfo.Parse 0x2090ac8，SetEventInfo 0x20919e0。
+FishingReqUserSkillGetInfo：请求协程 0x17525f8；UserSkillManager.ParseUserSkillInfo 0x4c60254。
+FishingReqUserInfoAD：请求协程 0x193661c；ParseAdvertisingInfo 0x24a6fac。
+FishingReqWeeklyMissionRewardDataAD：请求协程 0x1935fa4；ParseWeeklyMissionData 0x24a7c48。
+FishingReqGetPackageInfo：请求协程 0x1546d3c；含多类商店、礼包和货币字段，尚未补回应。
+FishingReqDeepSeaCrackInfo：请求协程 0x21157d4；DeepSeaInfo.Parse 0x4671c40。
+FishingReqDeepSeaCrackSeasonBuffList：请求协程 0x1f45900；读取 season_buff_list 后调用 DeepSeaInfo.ParseSeasonEffect 0x4678128，后者尚需继续分析。
+FishingReqRefineryUserInfoAll：请求协程 0x407a534；ParseCustomBoosterInfo 0x4457dd8。
+FishingReqDailyQuestList：请求协程 0x45e8944；QuestManager.ParseDailyQuestAll 0x406dae0。
+FishingReqWorldBossShopInfo：请求协程 0x45e5524；ParseWorldBossShopInfo 0x3d00c70。多人功能暂缓。
+FishingReqItemCollectInfo：请求协程 0x45eec08；ParseCollectionInfo 0x4c8fb60。
+
+分析文件位于 current-version-metadata-index：local-startup-readers-20261128.json、local-startup-payload-parsers-20261128.json、local-optional-startup-readers-20261128.json、local-optional-startup-payload-parsers-20261128.json 及对应 annotated-地址.asm.txt。
+这些来自现有静态分析工具及原版导出资料，不标为 REA 运行结果。字面量清单混有请求与回应字段；新增 Service 前须检查成功回应之后的解析路径、嵌套和默认值。
+artifacts/local-game/startup-interface-gaps-20261128.json 保存接口缺口和验证边界。后续可据此逐项补服务，继续复用 services.py 注册接口；涉及成长或库存的功能接入持久化交易，不能只填成功结果码。
+
+模拟器与设置记录
+
+仅使用任务专属实例 1；物理手机及实例 2、其他任务实例未操作。
+调试连接曾离线。仅重启本任务 ADB 服务端口 5039 后恢复，未重启安卓 adbd、未更换认证。随后完整读回 IPv4、IPv6 隔离，原游戏未运行时再续接服务。
+本轮本地服务无官方上游，规则版本 local-balance-v1。规则 JSON、抽鱼工厂、服务注册、快照和热更新接口继续保留。
+原版运行后虚拟机于 UTC 2026-11-27 19:59:44 正常进入 POWERING_OFF/OFF/TERMINATED。日志未确认发起方，不能归因于游戏崩溃。
+随后测试 MEmuManage headless 启动。六分钟内未观察到 Android 完成启动，未采用该方式。启动前 controlvm 断网命令因机器已关闭而失败；本次启动后立即断开网线，但这段启动初期未抓取外网流量，不能排除当时有外部请求。以后关机状态必须用 modifyvm 设置网线并读回，前置步骤失败时停止启动。
+后台试验已关机，最终状态 poweroff、网线 off。此前本地服务已通过带控制凭据的停止接口结束，并确认 server-finished.json 存在。
+未修改模拟器 CPU、内存、磁盘或渲染器设置。
+
+下一步
+
+使用已成功启动过的 MEmu 正常启动路线，核对主机 UUID、客体标记、断网状态和原进程。继续补当前初始化需要的单机回应，记录默认值与缺失内容。逐步验收原版渔场、首竿、出售/入缸和重启界面读档；随后做马里亚纳和数值平衡。持续更新 docs/本地版长期目标.md，不重复导入素材，不创建新的安卓实例。
+
+同日第二轮补充（以下为更晚状态）
+
+已在 initialization.py 和 Service 注册表增加九类单机空初始状态：SymbolGetInfo、UserSkillGetInfo、UserInfoAD、WeeklyMissionRewardDataAD、DeepSeaCrackInfo、DeepSeaCrackSeasonBuffList、RefineryUserInfoAll、WorldBossShopInfo、ItemCollectInfo。均保留完整 FishingReq 前缀。客户端字段类型和嵌套取自上列原版解析器；静态字面量清单不单独当作回应结构。
+本地定义技能注册容量为 2，对应现有配装的两个技能槽；容量与 used_powder 放在根层，三类技能列表放在 user_skill_info 内。徽章、炼制和收集库存为空；相关成长交易未接通。广告无可领奖任务。世界首领商店在多人暂缓期间不提供交易。深海裂缝初始化无排行榜奖励、无开放楼层、无赛季增益，其奖励表必须为对象 {}。这部分不改变普通马里亚纳鱼池。以上默认选择用于单机初始状态，未声称等于官方发放值。
+九类查询已通过加密 HTTP、热更新和查询不改存档的检查。加入后全量 251 项通过，65.48 秒。成长、礼包、每日任务和公会回应仍需分别推进；这批回应尚未在原版当前新启动中调用验收。
+
+正常启动任务 c2675a95-9444-4783-a680-33a0417c4249 已报告 success，但 Android 未完成启动。不能以任务 success 代替 Android 就绪。控制台观测到 Zygote 周期性重启、无 system_server，崩溃栈为 DevicePolicyManagerService 生命周期阶段 480，LockTaskController.updateLockTaskPackages 调用 ActivityStackSupervisor.topRunningActivityLocked 后遇到空 ActivityStack。DisplayManagerService 同期将主屏登记为 0x0，SurfaceFlinger 的窗口为 1x1；宿主机配置读回却是 1280x800、DPI 240。当前 MEmu 窗口停在 99%，未启动钓鱼客户端。
+原始 Android 9 对照代码：https://github.com/aosp-mirror/platform_frameworks_base/blob/android-9.0.0_r61/services/core/java/com/android/server/am/LockTaskController.java 。本地系统崩溃是直接运行记录；主屏为何为零仍未最终确定。
+
+控制网络修复：客体监听 TCP 21505，旧 MVD 转发指向 21501。已备份实例配置到 artifacts/local-game/compat-before-control-forward-20261128.private.memu，并将本实例 MVD 转发从 MVD,tcp,127.0.0.1,21511,10.0.2.15,21501 改为 MVD,tcp,127.0.0.1,21511,10.0.2.15,21505。ADB 转发未改。
+开启网线前，已从控制台核对任务客体标记摘要，并建立、读回 IPv4/IPv6 隔离链及 OUTPUT 首条入口。兼容实例的 IPv4 额外只允许 TCP 源端口 21505 向 10.0.2.2/32 的本机 NAT 控制回应；IPv6 和实例 2 不添加此例外。随后 MEmu execcmd 准确返回 AC_MVD_OK，证明该诊断通道可用。ADB 5039 仍显示此客体 offline。
+这项本机控制例外已同步到 ac_isolate_local_client.py、ac_restore_local_control.py，拒绝未知作用域；相关 23 项回归通过。需要外网隔离的是游戏通信，不能切断模拟器自身必要的本机控制。
+重新下发相同的 1280、800、240 分项配置成功并读回一致。单个带空格的参数格式被 MEmu 拒绝，未生效。随后仅重启本实例 SurfaceFlinger，PID 5233 变为 26463，但画布仍为 1x1。向本实例显示器 0 下发相同尺寸的视频模式提示，也未修复。以上实验未改 CPU、内存、磁盘或渲染器，未重装系统。
+最新状态为同一专属实例运行、外网出站受上述规则限制、Android 仍未就绪。本地游戏服务尚未重新启动。不要重复派发启动任务，先继续诊断显示参数或推进剩余初始化协议。
+
+上述初始化与控制隔离改动最终全量 252 项测试通过，96.37 秒。最新缺口清单保留原轮次 13 类错误记录，并另标当前源码已注册状态；剩余未注册为 FishingReqGuildUpdate、FishingReqGetPackageInfo、FishingReqDailyQuestList。当前修复后的原版新调用验证仍为 false。
+
+同日后续：以下状态覆盖前文的显示故障和剩余三项缺口
+
+公会、礼包、每日任务三项已按原版解析器补齐空状态，十二项初始化全部注册。全量 252 项在 55.71 秒通过。
+公会 uid=0，排行与公会战字典为空。礼包 limited_inapp_package 为对象，其中没有 bonus_package，跳过现金礼包分支。日常 basic_info、refresh_info 为对象，map_all_quests 为列表，容量暂为零。相应成长功能仍待实现。
+
+旧显示故障通过重新干净启动任务实例后恢复。OpenGL 对照在 igxelpgicd64.dll 触发 0xc0000005，已恢复并读回 DirectX=1，不再重复此对照。仅结束已核对路径、命令行、创建时间及实例归属的卡死内核与孤立播放器；其他实例未动。新启动任务 909b8e61-085f-40fe-999e-8edb451bcccf 已实测 sys.boot_completed=1。Android 物理画布 1280x800，原有竖屏覆盖为 720x1280。隔离及 ADB 5039 / 127.0.0.1:21513 已恢复并读回。
+
+当前本地服务运行目录 run-20261127T223916961602Z，端口 39555，无官方上游，独立存档 compat-validation-profile.json。原版主进程 3967，SDK 4042/4043 不替代主进程。原入口写入、兼容修复和同轮 native-startup/result.json 均核验成功。
+首次网关监听因 PhpManager 尚未建立而退出；实际窗口焦点是 Google Play 商店 ANR，mResumedActivity 单独检查漏过了该覆盖窗口。在同一游戏进程重新挂网关监听后，只关闭 com.android.vending 并把既有 Activity 置前，未重启游戏。新网关日志 local-gateway-focus-retry-39555.jsonl 已确认 lease_applied/readback_verified。原版完成 DH、first_data、Login、SyncLive、各项初始化和 MainTitleEnter，实际显示新手教学。
+启动器现同时检查 resumed Activity 与实际窗口焦点。商店 ANR 自动处理仅限实例 1 AceFishing-Compat、游戏为 focusedApp、currentFocus 为准确的商店 ANR；其他应用、其他实例不处理。网关就绪等待期间每五秒检查一次，不因观察超时自动重启。
+
+原版又发出 SeasonFishBookInfo、ChatServerInfo 和 EventReward(EV_TUT_QM_FIRST)。赛季图鉴解析器 0x1aa56d4 迭代对象字典；已补空字典与零赛季。热更新后，同一原版进程实际消费图鉴回应并进入教学。聊天解析器 0x18f36e0 会无条件调用连接，单机把地址限制为 127.0.0.1:0，刷新/保持间隔本地设为 86400 秒，无聊天服务。该回应尚待后续客户端新调用核验。
+快捷菜单事件无导入奖励表定义。依原版留存的五个 EV_TUT_QM_* 标记，单机设计为完成通知，持久化且零奖励，不改变剧情。重发和重启测试已覆盖；未知 ID 不放宽。相关十五项服务与剧情测试通过（10.09 秒）。当前教学对话可见，首竿、结算、入缸和重启后安卓界面仍待验收。
+
+上述图鉴、聊天、快捷菜单及启动焦点改动，全量 258 项测试通过（96.43 秒）。原版现已显示本地昵称 ACE_LOCAL_1031 的主界面和卷线轮教学说明，并实际调用进场的 FeverV2Sync、WorldBossRefresh、GetFriendMainPearl。
+
+同一原版进程已实际抛出教学鱼、显示张力条，并经原生触控收线钓起 14.01 厘米小丑鱼。截图 tutorial-first-catch-20261128.png。教学阶段不发 Fish2 或 LandingSuccess，直接发送 FishReward2：M_0003_02、ie_1005_05、grade 5、creation time 0。原普通结算校验因无落地鱼而拒绝。已新增精确限定的教学确认，零奖励且不写普通鱼获；原版重试成功后进入下一课技能说明。此结果证明教学战斗及其专用结算，尚未证明后端普通抽鱼与钓获。
+原生触控实测使用 /dev/input/event6，User Input 范围 X=1280、Y=800；当前 viewport logicalFrame 720x1280，physicalFrame [415,0,865,800]。卷线轮中心对应客体触控 [640,661]。短 swipe 未产生同样持续按住效果，sendevent 的按下/抬起可使卷线轮变绿并收线。所有控制块在 finally 释放触点。
+
+新增 tutorial.py：完整五课定义、每课 1,000 金币、零现金零经验、按顺序及幂等领取。完成保存在 notification_markers，SyncLive 和 SyncDevice 均恢复。此前空列表使奖励页显示原占位 Reward Title 1234567；这项新定义需下一次同步才会刷新已有客户端缓存。新版 TutorialReward 解析器 0x4b9d1e8、ParseRewardData 0x209e2b4、ProcCommonReward 0x4b51d78 均已追踪。
+定向测试发现过 backend 局部变量 tutorial 遮蔽模块名，已改为 tutorial_receipt。修复后十二项教学与热更新测试通过（9.84 秒）；修复前已载入旧模块的全量进程已中止，不能算通过。新的全量回归正在运行。
+
+修复后最终全量 274 项测试通过（76.66 秒）。准备做一次受控客户端重启，重新同步完整教学定义；这是为验证新初始化内容和读档，不是观察超时后的自动重启。
+
+受控重启成功：新运行 run-20261127T231818350520Z，原版 PID 16628，本地端口 44342。入口、网关、原版启动核验均通过；原版 DH、Login、SyncLive、十四类可选初始化、MainTitleEnter 后重新显示主界面，这一轮启动日志没有 local_error。聊天回应也已被原版实际读取。存档保留原先的教学鱼完成标记，普通鱼获仍为零。
+已按原版跳过回调 0x2718ef4 支持 TutorialReward(Tut_Step_complete)。跳过会持久化 tutorial:skipped，放弃未领取的教学奖励，后续重复领取不补发。十三项教学与热更新定向测试通过（6.75 秒）。原版点击跳过后成功收到回应并显示前往怀基基的实战说明；未修改或伪造普通抛竿数据。
+
+跳过路线全量 275 项测试通过（64.33 秒）。原版随后调用 WorldMapEnter 并显示夏威夷地图与怀基基入口，但点击尚未成功进场。只读 UI 观察器已扩展 WorldMapUI 四个字段，元数据与 Awake 静态实例路径分别核验，源码和二进制指纹保存在 worldmap-ui-observer-source-audit-20261128.json。实测全局锁 0、无弹窗、地图初始化完成、页面状态 0；原生持续触摸时 valid_input 可变为 1。
+曾怀疑 only_target_active=1 且目标字典为空会挡点击；原版 TargetCheck 0x3aca40c 明确在字典为空时返回 true，已排除这项解释，没有清空该标志或修改 UI 内存。
+
+进一步定位到强制地图引导条件：WorldMapUI.RefreshWorldMap 0x45c16e8 比较总经验 19，超过 19 才跳过初始 GuideObject。当前本地教学原先给零经验，跳过后仍触发该分支。修订单机衔接为第一课完成或显式跳过后总经验下限 20，只补差额；金币设计保持每课 1,000，跳过不补金币。已完成的旧零经验教学档在后端构造时补足并落盘。地图点击能否恢复仍须在新同步后实测，不能把发现引导条件当作已修复按钮。
+
+经验衔接最终全量 279 项测试通过（46.10 秒）。新的受控原版启动 run-20261127T233728465801Z，主进程 23068，本地端口 15142；同轮原版启动核验通过，旧档实际补足为 20 经验，普通鱼获数仍为零。现在继续从标题页进入，单独核验普通地图点击。
+
+当前现场（保持进程，下一轮先读现状，不要重复启动）
+
+原版实际完成本地登录和启动同步，主界面显示 1 级、27% 经验，对应独立存档 20 经验。再次进入世界地图后，原先强制箭头已消失，只读 worldmap_guide_mode 从 1 变为 0；这项验证了经验衔接，但怀基基和返回按钮仍未响应。不能把引导消失记为普通钓鱼修复。
+保留的运行目录：artifacts/acefishing-source-review/latest-10.3.1/lab-runtime-capture-20261029/local-environment-compat/run-20261127T233728465801Z。原版 PID 23068，SDK 23280/23281 不替代主进程。端口 15142，无官方上游，独立存档 compat-validation-profile.json。启动脚本已正常退出成功，后台服务及游戏保留。
+
+已增加只读 POINTER_INFO 观察。元数据字段包含装箱头 16 字节，内联数组读取减去 16；UIManager.DispatchHelper 的 event、targetObj 偏移另由原版读码交叉检查。实测屏幕点击 [400,745] 对应 Unity 底部原点坐标 [400,535]，坐标转换正确。输入相机仍存活，并与 WorldMapUI.m_camUI 是同一对象。射线 origin=[6.250002861,-16.40625,-499.7000122]、direction=[0,0,1]，layerMask=4352，rayDepth=Infinity；不是射线距离不足或引用已销毁相机。
+命中的 collider instance ID 为 4294956284（有符号 -11012），而 POINTER_INFO.targetObj 为空。这把问题缩小到命中对象未解析为 IUIObject 的路径；尚未取得该碰撞体所属对象的可靠名称。UIManager 全局 lock_count=0、blockInput=0、弹窗栈空；未清空 only-target 标志，未修改碰撞体或任何 UI 内存。
+观察器源码 scripts/ac_read_local_ui.c 已重新编译到 D:/GameRip/acefishing/build/android-probes/af-read-local-ui，部署仅到任务实例 1。最新原始状态 worldmap-pointer-state-20261128.json；观察器源码和构建指纹见 worldmap-ui-observer-source-audit-20261128.json。主进程和输入坐标取自实测，没有通过直接调用菜单方法跳过原版操作。
+
+后续线索：UIManager.DispatchHelper 0x3acd2f0 会先取命中对象上的 IUIObject，再调用 TargetCheck；其为空目标分支需要对照。WorldMapUI.m_imgTouchLock 是偏移 0x20 的覆盖精灵，尚未证明它就是命中碰撞体。SpriteRoot/SpriteBase 没有现成缓存 collider 字段；ControlBase 有 customCollider。UnityEngine.Object 的 GetInstanceID RVA 0x4af8dd4、GetOffsetOfInstanceIDInCPlusPlusObject 0x4af8f08、FindObjectFromInstanceID 0x4af9e34，可用于继续追对象身份，当前尚未执行这些游戏内方法。不要凭猜测改 C++ 对象偏移。
+
+本轮新增静态分析报告位于 current-version-metadata-index：local-tutorial-reward-consumers-20261128.json、local-tutorial-skip-request-20261128.json、local-worldmap-entry-consumers-20261128.json、local-empty-tutorial-target-gate-20261128.json、local-worldmap-input-dispatch-20261128.json、local-worldmap-ui-state-20261128.json、local-worldmap-input-guards-20261128.json、local-worldmap-device-input-20261128.json、local-worldmap-guide-activation-20261128.json、local-worldmap-dispatch-target-20261128.json。
+
+
+地图输入修复与普通流程验证（2026-11-28T01:08:01.794Z）
+已通过 Unity 原版对象哈希表及托管/原生反向引用证明，原地图点击被 WorldMapUI.m_imgTouchLock 的 BoxCollider 截获。只在 Ready 回调调用原版 AutoSpriteControlBase.Hide(true)，签名校验、写入回读和失败回滚已接入启动助手；原 APK 未改。run-20261128T002256688692Z、PID 3511 的原版启动、地图弹窗、怀基基准备界面及普通 Fish2 已实测。五个普通抽鱼均未上岸，已有原版失败结算、返回、左右拽钓提示和伤害变化，不能记为普通钓获成功。
+自动测试改为安卓原生完整 DOWN/MOVE/UP 短时输入，避免截图延迟延长按住；采样支持 Android 原始 RGBA 的 12/16 字节头。移除会漏识别紫色鱼跃状态的颜色门槛，新增原版左右箭头识别。保留失败回包与观察超时，异常时释放触摸并记录，未自动重启游戏。25 项 UI 工具定向测试通过；五组实测画面裁片及 SHA 来源在 tests/fixtures/local-fishing。现阶段反馈仍受约 1–3 秒采样间隔影响，基础竿轮手感和普通成功结算待验收。
+原版首次进商店实际发送 FishingReqEventReward(EV_TUT_DESC01)，原服务将其报为未实现。已补显式零奖励持久化确认；四份导入 data*_plain.txt 未发现该奖励定义。未放开其他未知 DESC 事件。16 项成长及热更新测试通过，原会话热更新成功；原版重新领取尚待本轮重启核对。
+本轮最终全量 300 项通过（79.92 秒）。独立测试档通过鉴权本地控制接口设置 1,000,000 金币和 10,000 现金，发放 Ro_0031_01 / Re_0031_01，各耐久 90、UID 4 / 5，原表六星及各 14,010 基础力量。这是界面读档和结算测试配装，不是默认新档平衡。见 native-gear-test-supply-20261128.json。已保留存档并关闭 PID 3511 与端口 57081 的服务，正在受控新启，验证资源读回和换装。下一轮先读 latest-run 与原进程，勿重复启动。
+
+受控新启 run-20261128T010725204330Z，原版主 PID 16938，端口 48364，启动及地图适配再次通过。主界面实际显示 1,000,000 金币 / 10,000 现金；背包原版详情显示泰坦鱼竿、泰坦卷线轮各 14,010 伤害、90/90 耐久，均已通过原版佩戴按钮装上，后端持久化 UID 4 / 5。商店 EV_TUT_DESC01 成功回应，claimed_events 已保存，本轮未观察到 local_error。新一轮地图入口点击有效，只读原始观测 worldmap-ready-adapter-restart-20261128.json 读回 hidden=1 且命中对象不再是覆盖层。普通上岸仍待验证；背包当前容量显示 6/0，后续应核对容量字段与客户端自带默认装备的合并。
+
+普通首鱼实测成功：第 7 竿 Fi_0090_01 梭鱼，I 型、1 星、21.08 厘米。原版 FishLandingSuccess 后领取 Q01001，实际增加 63 金币与 2 经验；再用原版放入水族箱按钮发送 FishReward2(action=1)，增加 21 经验、鱼获数变为 1，鱼缸 UID 9000000000000。水族箱列表和详情原版实际显示 1/10、21.08 厘米、怀基基、成长上限 37 金币及成长计时，并正常渲染鱼模型。原版战斗记录含 hp=91、jerk_count=1、reeling_count=5。使用六星测试装备，不替代基础装备平衡验收。
+收鱼说明完成还触发 EV_TUT_DESC07，已据完整客户端元数据统一列出 DESC01–09，均按零奖励完成标记处理，未知 DESC10 仍拒绝。来源指纹与列表在 native-description-ack-ids-20261128.json。24 项成长/热更新定向及最终全量 308 项通过（83.75 秒）。正在做鱼获与佩戴重启核验，当前首鱼请保留到读档完成；之后可通过水族箱出售。
+
+首个普通闭环阶段验收通过：run-20261128T012203743459Z，原版 PID 22623，端口 50450，无上游，游戏保留在背包。重启后原版鱼缸仍显示 1/10、同一条 21.08 厘米梭鱼和游动模型；通过原版水族箱出售按钮及确认弹窗后，SellAquaFish2 成功，金币从 1,000,063 变为 1,000,088，鱼缸变为 0/10，经验 43、累计鱼获 1 保持。确认弹窗当时缓存价格 24，实际成长价已为 25，后续统一报价显示与成交时点。
+重启后背包再次显示泰坦鱼竿、泰坦卷线轮已装备和各 90/90 耐久，原版商店介绍未再次弹出。此轮完成原版抛竿、拽钓、上岸、入缸、返回、水族箱详情、游戏进程新启后的读档、鱼缸出售。证据汇总 native-ordinary-first-loop-20261128.json。未把三次游戏进程新启算作三次模拟器整机冷启动。
+后续顺序：核对背包容量 6/0 与客户端默认装备重复合并；完成原版直接出售分支与更多普通鱼/失败重试；马里亚纳及隐藏鱼实机闭环；基础配装和成长曲线、词条/珍珠与两套配装验收；整机断网冷启动与本地服务恢复、一键启动交付。下轮先核对当前 PID 与 latest-run，勿再重复地图覆盖层排查或手机导入。
+
+库存及原版勋章说明验收通过：run-20261128T014920079094Z，PID 30835，端口 18191。旧默认竿轮 UID 1/2 已离线备份迁移，只移除未改动副本；原六星 UID 4/5、鱼饵 UID 3、余额与鱼获保留。原版装备 4/200，珍珠/勋章各 0/200。EV_TUT_MYBAG_BADGE 按零奖励持久化确认，原版 02:09:23 UTC 重试成功，无通信错误。325 项全量回归通过（99.48 秒）。继续普通收鱼直接出售及马里亚纳，独立新档默认虚拟竿轮原版验收也保留。
+
+第二条普通鱼完成直接出售：原版同一条 5.44 厘米三眼比目鱼，cast 8，经第四次重新挑战上岸，原版直接出售 action=2，增加 44 金币、48 经验，累计鱼获 2，原版等级 2。存档金币 1,000,132，经验 91。固定时长触摸在上钩/搏鱼重建控件时丢失；原版状态与张力每 20ms 读取并按状态重新按下的输入工具成功，游戏内存只读，不改伤害/HP。源码 ac_local_reel_trial.c 与复用入口 ac_verify_local_catch.py 已更新到实例 1 / 动态独立存档 / 校验构建及部署指纹。直接出售后发现体力显示 0/15；鱼获与剧情奖励现显式补能量 15、max_energy 15、剩余时间 0，44 项相关回归通过，原版新结算效果待验证。
+
+深海副本已启动：run-20261128T022754283955Z，PID 10522，端口 16013，原版登录显示等级 43、经验起点 0%、体力 15/15 和原测试余额。进入马里亚纳地图，三处为挑战者深渊 31、菲律宾海 37、太平洋 43。原版 EV_TUT_NAMED_1 已正常确认。按元数据长度索引提取 97 条 EV_TUT 字面量，避免直接扫描连续字节造成拼接假标识；其中 40 条装备/珍珠/配装/成长说明加入明确零奖励回退，奖励原表优先，动态前缀和多人模式未加入。EV_TUT_ENG_10 原先报未实现，现已服务回归并热更新，原版重试仍待下次提示。相关 53 项测试通过。
+
+深渊首竿已实际 Fish2：M_0003_01、Fi_0161_01，实机名为饱受折磨的岩鱼，26.10 厘米。此前把任务目标太平洋刺鲉当作鱼名，已更正。首次任务窗口挡住过抛竿，工具现增加原生弹窗、NPC 和全局锁预检；32 项 UI 工具测试通过。实际对局的向右拽钓被记录 jc=1，HP=21,224、rc=16、tc=2，最后因 MaxLineLength 失败，未记为上岸。原默认线长度表值 100，UI 上限 143 米；正在原版商店核验更长鱼线，避免重复相同弱线试钓。
+
+原版免费商店购买并佩戴长线成功：Li_0036_01 陨铁合金 1.5 号鱼线，UID 6、20 根，原版详情 3,576 米/0.89%，金币未扣，实际对局上限 3,619 米。商店滑动惯性导致最终选择此线，最初查看的 Li_0031_01 未购买。见 native-mariana-line-purchase-20261128.json。
+深海首鱼最终上岸并入缸：cast 9，Fi_0161_01 饱受折磨的岩鱼、二星 I 型、26.10 厘米、重试 1 次；用更长鱼线和原版向右拽钓后完成最后收线。原版 FishLandingSuccess 03:04:47 UTC，FishReward2(action=1) 03:05:51 UTC，经验增加 7,769 到 6,038,830，累计鱼获 3，鱼缸 UID 9000000000001，金币保持 1,000,132。原版水族箱显示与新进程读档仍需后续验收，鱼请保留。证据 native-mariana-first-loop-20261128.json。
+
+深海鱼水族箱实机显示通过：原版 1/10，同一条二星 I 型、26.10 厘米岩鱼，模型正常游动；详情捕获地点为挑战者深渊，成长每 10 分钟 82 金币，截图时现价 865/上限 1,298，剩余 52:48。先前 806 为钓获基础售价，鱼缸现价随成长增加。已受控停止 PID 10522 与本轮独立服务，保存鱼获，正在相同副本新启以核验读档及长线佩戴。源普通档保持不变。
+
+深海存档已受控新启：run-20261128T031358885641Z，PID 24475，端口 47412，独立 profile 路径未变；原版实际 Login/SyncLive/MainTitleEnter 后显示 43 级/1% 与原余额。此前未确认的 EV_TUT_ENG_10 此次 03:17:08 UTC 原版重试成功、claimed_events 已保存，通信错误已消除。服务读档仍为经验 6,038,830、累计 3 鱼、鱼缸 UID 9000000000001、已佩戴线 UID 6/20 根；原版界面鱼缸与长线复核正在进行。
+
+本轮深海完整闭环验收完成：新进程原版仍显示同鱼、1/10 和模型；背包长线 20 根已装备、竿轮 90/90。重启验证后通过原版鱼缸出售，03:45:42 UTC 实际增加 1,132 金币到 1,001,264，经验 6,038,830、累计鱼获 3 保持，鱼缸 0/10。确认报价 1,129 与实时成交 1,132 的时点差留待后续核对。当前 PID 24475、端口 47412，游戏保留在空水族箱，无搏鱼中的鱼。下一步隐藏鱼饵及隐藏鱼。完整交接：本地版阶段验收-20261128.md。
+
+隐藏鱼与实机工具续验（2026-11-28T04:39:55.868Z）
+原版购买/佩戴Ba_3001_01隐藏饵20个成功；cast10–13四条普通鱼均上岸直接出售。cast11原同鱼续测完成左甩竿，cast12自动左甩上岸，cast14自然抽到Hf_0373_01帝国鱼，五星I型26.85厘米，原版显示隐藏标记。入缸实际增加30,031经验，金币不变，累计8条鱼；鱼缸UID9000000000002，原版列表1/10、同名同体长与游动模型已实测。隐藏饵/长线各20已装备；深海档金币1,005,540、经验6,106,888。
+试钓入口增加PNG4秒优先/原始图像4秒回退、同鱼--resume-cast、停止释放后左右甩竿、原版上岸动画额外等真实API最多10秒。无游戏内存写入、无伪造上岸。全量349项通过89.95秒。旧的“不支持续钓”说明已更新。
+本钓场隐藏鱼本地概率桂鱼25%、帝国鱼25%、大独角鱼5%、普通45%，鱼池/模型核对原表，官方概率单位未确认。证据native-mariana-hidden-bait-20261128.json。
+已受控停止PID24475与端口47412，随后实例1完整关机并再次开机，开始三次整机冷启动验收，保留隐藏鱼不出售。当前启动脚本仍在运行，先核对latest-run与报告，不重复拉起。过程见native-cold-boot-audit-20261128.json。
+
+隐藏鱼成长另已核对客户端原表：Hf_0373_01的m48=10分钟、m49=576周期、I型m51=1金币，原版详情显示1金币/10分钟、约4天成熟与本地实现一致；不是服务临时补的经验/售价公式。本轮保留该客户端规则，未来可单独提供平衡覆盖。
+
+兼容入口与冷启动终态（2026-11-28T05:05:26.997Z）
+ac_open_local_game.py新增profile/存档/规则配置，保留local旧默认；compat独立状态、互斥、运行目录、UUID、客机标记和路由恢复。新增两份兼容模式CMD，绑定当前深海验收档。13项相关及全量356项通过90.41秒。
+第一次整机冷启动完整通过：boot_id 7b8521f8-dd76-4c15-9fb9-1329f551958b，run043959/PID3196，原版鱼缸读回隐藏鱼及模型，进入挑战者深渊，隐藏饵/长线各20保留。
+第二次开机boot_id 46d22c72-6e0e-4e27-8289-b6b77d593e23；监护入口run045429/PID2853黑屏且gateway manager预检失败。延后300秒暖机run045915/PID5755同样失败。经受控关闭监护后，先前成功的直接命令对照run050157/PID7990/端口30394也失败。当前保留最后原进程与服务，不自动重开。两次失败监护均正常停止，当前没有后台监护重试。
+Unity建立了ES3.0上下文，缺少PhpManager初始化；不能直接归因显卡。DirectX=1，C可用10.49GiB、主机空闲内存约6.26GiB。debuggerd被自有追踪线程阻挡，错误记录已留。第一次成功冷启动的前台字段同样false，该字段不足以解释成功与失败。当前停止重复启动，转向Unity/IL2CPP执行点定位；三次冷启动和服务中断恢复未完成。完整阶段文件、current-compat-session与native-cold-boot-audit已更新。
+
+原始SIGABRT诊断与单点对照（2026-11-28T06:52:18.932Z）
+原PID7990/UnityMain8383保留现场，通过/proc和现有SHA已验证perf探针观察Houdini自发SIGSEGV，0.15秒保留167样本、报告丢失81；内核探针已确认删除。ARM寄存器PC0、LR指向匿名安全组件0x13da88的BLR X8返回处，X8为0。沿ARM ucontext追溯到更早SIGABRT，原版tombstone_02和logcat明确有stack corruption detected (-fstack-protector)，ARM首帧libcompatible+86d38。库实际代码与输入SHA81ebc2...一致，邻近86d34通过PLT/GOT指向__stack_chk_fail；该边界PC是否代表前一分支实际执行仍未证明。
+存在可写ARM映像和只读整文件别名，两者不能混作唯一模块。新增显式试验helper先验完整84字节签名；源函数只读预检通过。原7990和服务受控关闭后，在新26977启动对照，只把86d20的a1000054改1f2003d5共4字节并回读，仍同点ABRT/黑屏；已验证还原原指令。该项没有进入默认启动。26977后来实际结束，服务56488已受控关闭；存档SHA与试验基线完全一致，仍43级、XP6106888、金币1005540、鱼获8、帝国鱼入缸。
+新增ac_trace_local_startup_signal.py只读寄存器/短时内核探针，严格核对实例/进程/线程/独立服务/库和探针指纹，校验并删除自己的事件，记录中断尾行和丢失计数；10项定向检查通过2.22秒。临时CPU-clock新编译探针未使用，其源文件已移除，复用既有自测探针；未新增REA MCP Evidence。
+后续从现有ac_perf_exit_observer.c/af-perf-exit-observer的SIGABRT滤波、宿主x86寄存器与2048字节栈观察入手，在首个ABRT前布置，判断Houdini/双架构边界与原始调用；不要再次基于同一ARM边界地址直接跳分支。记录startup-original-abort-analysis-20261128.json、bridge-stack-guard-trial-20261128.json和阶段文件已更新，目标仍active。
+
+2026-11-28 首次原生终止与地址布局对照续做
+原流程PID1821捕获首个SIGABRT宿主x86寄存器/栈，并用同进程Unity tombstone补齐映射。原流程PID7685在libc.__stack_chk_fail入口得到一条17寄存器记录；比较值不等，当前X19+0x28与X8为零，FFI栈位置不能直接等同源函数栈槽。临时内核事件与观察器均已清理。
+新增ac_trial_local_bridge_leaf.py，32组Unicorn执行对照证明原getter与ADD X0,X0,#8;RET的ABI可见结果一致。加载前八字节试改后的PID13517转为libcompatible+0x86020空指针访问0xb，未恢复启动。完整提取库已恢复SHA81ebc2db13893210e0d6b562c1ac375f8115c70e467e230054ca3ad8805f4d80，APK未改。
+同进程tombstone显示IL2CPP高位0x7ff70b2a601c目标的低32位与实际兼容库故障PC0xb2a6020相差一条指令；地址别名是待验证假设，不能确定是Houdini或保护桥处理错误。完整分析mixed-address-startup-analysis-20261128.json。
+包级LD_PRELOAD构造器可在控制与实际包装进程预留0x09000000到0x10000000的PROT_NONE虚拟空间；没有MAP_FIXED、覆盖既有映射或改写游戏代码。包装路线在AppGuardFrontApplication.attachBaseContext出现JNI实现缺失，随后报告崩溃时报Bad file descriptor。早期进程名过渡解释不充分，已在审计补正；不能用这项试验判断地址布局假设成立与否。包装属性已清空，勿默认推广。
+最新run-20261128T081608825907Z、PID22576、端口51834均已结束。本地服务初始化曾超过90秒，沿用同一PID4928并通过--resume-service续接，没有重复服务。已实际复核没有游戏进程、原提取库SHA一致、包装器属性为空、内核uprobe列表为空、server-finished存在。深海43级存档SHA与本轮前完全一致，原有帝国鱼UID9000000000002及配装保留。
+ac_prepare_local_address_trial.py的撤回动作已独立于停游戏/检查原库；失败包装器重启循环时仍可清除本任务的属性，拒绝撤除他人的属性。对应3项回归通过6.48秒。此前全量356项和信号诊断10项仍各自保留，不混算。本轮没有新增可玩或冷启动通过次数，仍1/3。
+后续保留正常Zygote启动，先只读跟踪原生libc mmap/mmap64+0x81d10的大文件入口/返回及FD所属文件，核对IL2CPP高地址产生路径，再决定范围受限的映射适配。不要再逐个抹除校验，不继续已失败的包装初始化路线。D盘最近仅约0.39GiB可用，大文件工作前核对可再生成的本项目临时材料；导入素材、原库、存档不得清理。目标继续active。

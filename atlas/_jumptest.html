@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#101820;height:100%}
+  #mv{width:900px;height:700px;background:#101820;--poster-color:transparent}
+</style>
+<script type="module" src="/_lib/model-viewer.min.js"></script>
+</head><body>
+<model-viewer id="mv" camera-orbit="90deg 78deg 100%" max-camera-orbit="auto auto 900%" disable-zoom interaction-prompt="none"></model-viewer>
+<script>
+const q = new URLSearchParams(location.search);
+mv.setAttribute('src', 'fish/' + q.get('glb'));
+mv.setAttribute('animation-name', q.get('clip') || 'ani_jump');
+mv.addEventListener('load', () => {
+  mv.setAttribute('camera-orbit', '90deg 78deg ' + (q.get('rad') || '100') + '%');
+  setTimeout(() => mv.play(), 200);
+  window.READY = true;
+});
+</script>
+</body></html>

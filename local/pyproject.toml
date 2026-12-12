@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acefishing-lab"
+version = "0.1.0"
+description = "Local Android observation and automation foundations for Ace Fishing research"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2,<3", "opencv-python-headless>=4.10,<5", "psutil>=7,<8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+ace-lab = "ace_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

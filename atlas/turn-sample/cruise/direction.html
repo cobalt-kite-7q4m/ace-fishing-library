@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>三维自由游动 · 钓鱼发烧友图鉴</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;color:#e3f1ee;background:#101c22}
+*{box-sizing:border-box}body{margin:0}main{max-width:70rem;margin:auto;padding:clamp(.8rem,3vw,2rem)}
+a{color:#a9f1e2;text-underline-offset:.22em}.skip{position:absolute;top:.5rem;left:.5rem;z-index:2;background:#142d35;padding:.5rem;transform:translateY(-160%)}.skip:focus{transform:none}
+h1{margin:.4rem 0 .65rem;font-size:clamp(1.6rem,4vw,2.2rem)}p{margin:.55rem 0}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem}
+input[type=search],select,button{font:inherit;color:#e3f1ee;background:#203542;border:1px solid #81a9ae;border-radius:.45rem;min-height:44px;padding:.35rem .75rem;max-width:100%}
+button:not(:disabled),select:not(:disabled){cursor:pointer}button:hover,select:hover{background:#344e59}
+:focus-visible{outline:3px solid #ffdb8f;outline-offset:3px}label{font-weight:650}
+#search{width:min(18rem,100%)} #model{min-width:9rem;max-width:min(23rem,100%)} #matches{font-size:.92rem;color:#cce6df}
+#stage{margin:.75rem 0 .35rem;border:1px solid #81a9ae;border-radius:.6rem;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#315764 0,#193540 57%,#10252f 100%)}
+#canvas{display:block;width:100%;height:clamp(255px,49vh,520px)}
+#status{font-size:.94rem;color:#cce6df}.readout{font-variant-numeric:tabular-nums;color:#e3f1ee}
+fieldset{min-width:0;border:1px solid #81a9ae;border-radius:.6rem;margin:.8rem 0 0;padding:.4rem .8rem .8rem}legend{padding:0 .35rem}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.3rem}
+.slider{display:grid;grid-template-columns:auto 1fr 3.5rem;align-items:center;gap:.5rem}
+.slider input{width:100%;min-width:0;min-height:44px;margin:0;accent-color:#92e9d7}
+.slider output{text-align:right;font-variant-numeric:tabular-nums}
+#explain{font-size:.91rem;color:#bed8d2}
+button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px;font-weight:700}
+@media(max-width:650px){.sliders{grid-template-columns:1fr}.slider{gap:.45rem}.row{gap:.4rem .5rem}}
+@media(forced-colors:active){select,button,fieldset,#stage{border-color:CanvasText}:focus-visible{outline-color:Highlight}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#controls">跳到游动控制</a>
+<main>
+<nav aria-label="样片导航"><a id="back" href="index.html">‹ 连续游动样片</a></nav>
+<h1>三维自由游动</h1>
+<div class="row">
+  <label for="search">搜索模型</label><input id="search" type="search" placeholder="鱼名或模型编号" disabled>
+  <label for="model">模型</label><select id="model" disabled></select>
+  <label for="view">观察角度</label>
+  <select id="view"><option value="oblique">斜侧视</option><option value="side">侧视</option><option value="top">顶视</option></select>
+</div>
+<p id="matches" role="status"></p>
+<p id="status" role="status">正在加载模型…</p>
+<div id="stage"><canvas id="canvas" role="img" aria-label="鱼类三维游动预览" aria-describedby="explain physics"></canvas></div>
+<p id="explain">方位与仰角决定游向，侧倾绕鱼头到鱼尾的纵轴调整姿态。正侧倾使鱼背向自身右侧倾斜。箭头指向目标，曲线记录游迹。</p>
+<p class="readout" id="physics">等待模型就绪</p>
+<fieldset id="controls" tabindex="-1" disabled>
+<legend>游向与姿态</legend>
+<div class="sliders">
+  <div class="slider"><label for="yaw">方位</label><input id="yaw" type="range" min="-180" max="180" step="1" value="0"><output for="yaw" id="yawValue" aria-live="off">0°</output></div>
+  <div class="slider"><label for="pitch">仰角</label><input id="pitch" type="range" min="-90" max="90" step="1" value="0"><output for="pitch" id="pitchValue" aria-live="off">0°</output></div>
+  <div class="slider"><label for="roll">侧倾</label><input id="roll" type="range" min="-180" max="180" step="1" value="0"><output for="roll" id="rollValue" aria-live="off">0°</output></div>
+</div>
+<div class="row">
+  <button id="play" type="button">开始游动</button>
+  <button id="natural" type="button" aria-pressed="false">自主游动</button>
+  <label for="behaviorMode">自主行为</label>
+  <select id="behaviorMode"><option value="natural">平静巡游</option><option value="pursuit">追击</option><option value="escape">逃逸</option></select>
+  <button id="cruise" type="button" aria-pressed="false">立体巡游</button>
+  <button id="climb" type="button">右前方斜上游</button>
+  <button id="dive" type="button">左前方斜下游</button>
+  <button id="rollLeft" type="button">向左滚一圈</button>
+  <button id="rollRight" type="button">向右滚一圈</button>
+  <button id="reverse" type="button">掉头</button>
+  <button id="level" type="button">平游</button>
+  <button id="up" type="button">竖直上浮</button>
+  <button id="down" type="button">竖直下潜</button>
+  <button id="reset" type="button">复位</button>
+</div>
+</fieldset>
+</main>
+<script type="module" src="./direction.js?v=behaviors1"></script>
+</body></html>

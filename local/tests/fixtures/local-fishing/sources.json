@@ -1,0 +1,52 @@
+{
+  "jump-purple": {
+    "source": "artifacts\\acefishing-source-review\\latest-10.3.1\\lab-runtime-capture-20261029\\local-environment-compat\\run-20261128T002256688692Z\\fishing-ui-004729\\frame-005.private.png",
+    "source_sha256": "b81be5e479e794d93b27e22f4d0ff79349851d36d496adb98e5c7c5783fec038",
+    "crop": [
+      0,
+      0,
+      720,
+      180
+    ]
+  },
+  "battle-red": {
+    "source": "artifacts\\acefishing-source-review\\latest-10.3.1\\lab-runtime-capture-20261029\\local-environment-compat\\run-20261128T002256688692Z\\fishing-ui-002640\\frame-002.private.png",
+    "source_sha256": "4971459e4c1f9f60f20d472e7dfc858198677b85f976abb7653056021a76bd69",
+    "crop": [
+      0,
+      0,
+      720,
+      180
+    ]
+  },
+  "preparation": {
+    "source": "artifacts\\local-game\\ordinary-retry-preparation-20261128.png",
+    "source_sha256": "92567acfed634456f17d2a8e1f9d198da76e1c9e2555a99e00f3573ed93b9114",
+    "crop": [
+      0,
+      0,
+      720,
+      180
+    ]
+  },
+  "jerk-left": {
+    "source": "artifacts\\acefishing-source-review\\latest-10.3.1\\lab-runtime-capture-20261029\\local-environment-compat\\run-20261128T002256688692Z\\fishing-ui-004729\\frame-005.private.png",
+    "source_sha256": "b81be5e479e794d93b27e22f4d0ff79349851d36d496adb98e5c7c5783fec038",
+    "crop": [
+      0,
+      0,
+      720,
+      640
+    ]
+  },
+  "jerk-right": {
+    "source": "artifacts\\acefishing-source-review\\latest-10.3.1\\lab-runtime-capture-20261029\\local-environment-compat\\run-20261128T002256688692Z\\fishing-ui-005617\\frame-009.private.png",
+    "source_sha256": "600bdc6f606e39142169cd6ef2ee261fd33a39f3ccda05f47567758968fd7a67",
+    "crop": [
+      0,
+      0,
+      720,
+      640
+    ]
+  }
+}

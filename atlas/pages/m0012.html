@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>利莫里亚大陆 · Ace Fishing 鱼模型档案</title>
+<script type="module" src="../_lib/model-viewer.min.js?v=20261028f"></script>
+<script src="../_lib/fx/booster.js?v=20261028f"></script>
+<script src="../_lib/motion.js?v=20261029a"></script>
+<script src="../_lib/size-ranks.js?v=20261028c"></script>
+<style>
+:root{
+  --bg:#0d1014; --panel:#141922; --panel2:#1b222c; --line:#252f3b;
+  --tx:#e8eef5; --tx2:#8794a3; --tx3:#5d6875;
+  --accent:#4cc2ff; --accent2:#f7b955; --ok:#4ade80;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
+  font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 总览页 ---------- */
+.hero{padding:26px 32px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:22px;letter-spacing:.5px}
+.hero .sub{margin:6px 0 0;color:var(--tx2);font-size:12.5px}
+.hero .kpis{display:flex;gap:26px}
+.hero .kpi{text-align:right}
+.hero .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.hero .kpi span{font-size:11px;color:var(--tx3)}
+.wrap{height:calc(100% - 92px);overflow-y:auto;padding:22px 32px 40px}
+/* 印章说明条 */
+.stampbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px 14px;margin-bottom:16px}
+.stampbox h2{margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:.3px}
+.stampbox p{margin:0 0 12px;font-size:12px;line-height:1.75;color:var(--tx2)}
+.stampbox p code{font:11.5px ui-monospace,Consolas,monospace;color:#d9b45c;
+  background:#1d2733;padding:1px 5px;border-radius:4px}
+.slist{display:flex;flex-wrap:wrap;gap:18px}
+.slist figure{margin:0;display:flex;align-items:center;gap:9px}
+.slist img{width:54px;height:54px;object-fit:contain;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+.slist figcaption{font-size:11.5px;color:var(--tx2);line-height:1.5}
+.slist figcaption b{display:block;font-size:12px;color:var(--tx);letter-spacing:.4px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.mcard{display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:15px 16px 13px;transition:.15s;position:relative;overflow:hidden}
+.mcard:hover{border-color:#33506b;background:var(--panel2);transform:translateY(-2px)}
+.mcard .no{font:600 11px ui-monospace,Consolas,monospace;color:var(--tx3);letter-spacing:1px}
+.mcard h3{margin:8px 0 3px;font-size:17px;font-weight:600}
+.mcard .areas{font-size:11.5px;color:var(--tx3);line-height:1.45;min-height:32px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mcard .nums{display:flex;gap:14px;margin-top:11px;font-size:11px;color:var(--tx2);
+  font-variant-numeric:tabular-nums}
+.mcard .nums b{color:var(--tx);font-size:13px}
+.bar{display:flex;height:5px;margin-top:11px;border-radius:3px;overflow:hidden;background:#1a222c}
+.bar i{height:100%}
+.mcard .lk{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.mcard .lk span{font-size:10.5px;padding:2px 7px;border-radius:20px;background:#1d2733;color:var(--tx2)}
+.mcard .arrow{position:absolute;right:14px;top:14px;color:var(--tx3);font-size:15px;
+  transition:.15s}
+.mcard:hover .arrow{color:var(--accent);transform:translateX(3px)}
+
+/* ---------- 详情页 ---------- */
+#app{display:flex;height:100%}
+aside{width:330px;flex:0 0 330px;display:flex;flex-direction:column;
+  background:var(--panel);border-right:1px solid var(--line)}
+.brand{padding:13px 16px 11px;border-bottom:1px solid var(--line)}
+.brand .top{display:flex;align-items:center;gap:8px}
+.brand .back{font-size:12px;color:var(--tx2);padding:3px 9px;border-radius:6px;
+  border:1px solid var(--line);white-space:nowrap;transition:.12s}
+.brand .back:hover{color:var(--accent);border-color:#31465c}
+.brand h1{margin:0;font-size:15px;font-weight:600;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .areas{margin:7px 0 0;font-size:11.5px;color:var(--tx3);line-height:1.5;
+  max-height:30px;overflow:hidden}
+.brand .count{margin:4px 0 0;font-size:11px;color:var(--tx2)}
+.search{padding:9px 12px 8px;border-bottom:1px solid var(--line);position:relative}
+.search input{width:100%;padding:7px 28px 7px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--tx);font-size:13px;outline:none;transition:.12s}
+.search input:focus{border-color:var(--accent)}
+.search .clr{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  color:var(--tx3);cursor:pointer;font-size:15px;line-height:1;display:none}
+.search .clr:hover{color:var(--tx)}
+.chips{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);
+  overflow-x:auto;flex:0 0 auto}
+.chips::-webkit-scrollbar{height:0}
+.chips button{flex:0 0 auto;padding:4px 10px;border-radius:20px;border:1px solid var(--line);
+  background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer;white-space:nowrap;
+  transition:.12s}
+.chips button:hover{color:var(--tx)}
+.chips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+.chipsep{flex:0 0 1px;align-self:stretch;margin:2px 3px;background:var(--line)}
+.chips button.star{letter-spacing:1px}
+.chips button.star.on{background:#3a2f13;color:#d9b45c;border-color:#7a6327}
+#list{flex:1;overflow-y:auto;padding:5px;overscroll-behavior:contain}
+.item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  cursor:pointer;border:1px solid transparent}
+.item:hover{background:var(--panel2)}
+.item.on{background:#12324a;border-color:#2a5f83}
+.item .txt{min-width:0;flex:1}
+.item .nm{font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .id2{font:10.5px ui-monospace,Consolas,monospace;color:var(--tx3);margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .rt{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.item .tag{flex:0 0 auto;font-size:10.5px;padding:2px 7px;border-radius:20px;
+  background:#1d2733;color:var(--tx2);white-space:nowrap}
+.item .tag.常规{color:#8fd0ff}
+.item .tag.隐藏鱼{color:#a5e8b0}
+.item .tag.狂暴{color:#ff9d7a}
+.item .tag.深海裂缝,.item .tag.裂缝Boss{color:#7cc7ff}
+.item .tag.鱼神{color:var(--accent2)}
+.item .tag.地图实例{color:#6b7787}
+.item .sub{flex:0 0 auto;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+/* 印章：游戏里钓上鱼时盖的章（InGameLang01Material 图集），ac_stamps.py 切出来的 */
+.item .stamp{flex:0 0 auto;width:31px;height:31px;object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.more{padding:12px;text-align:center;color:var(--tx3);font-size:12px}
+.empty{padding:26px 16px;color:var(--tx2);font-size:13px;text-align:center;line-height:1.6}
+
+main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+#stage{flex:1;position:relative;background:
+  radial-gradient(72% 62% at 50% 34%,#1a2330 0%,#0d1014 72%)}
+#mv{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.motion-status{position:absolute;left:20px;right:20px;top:45%;z-index:4;text-align:center;pointer-events:none;font-size:13px;color:#a5b8ce}
+.motion-status[hidden]{display:none}
+#clips button:disabled,.ctl button:disabled{opacity:.4;cursor:wait}
+
+.hud{position:absolute;left:18px;top:58px;pointer-events:none;width:calc(100% - 36px);max-width:calc(100% - 36px)}
+.hud .name{font-size:21px;font-weight:600;letter-spacing:.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* HUD 左上角的大印章 */
+.hud .top{display:flex;align-items:flex-start;gap:11px}
+.hud .top>div:last-child{flex:1;min-width:0}
+.asset-status{margin-top:8px;color:#e5b768;font-size:12px;line-height:1.6}
+.asset-status[hidden]{display:none}
+.hud .stamp{width:76px;height:76px;object-fit:contain;flex:0 0 auto;margin-top:-6px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.hud .stamp[hidden]{display:none}
+.stamp-group{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.item .stamp-group{flex-direction:column}
+.item .stamp-group:empty{display:none}
+.item .stamp-group .stamp{width:29px;height:29px}
+.hud .stamp-group .stamp{width:58px;height:58px;margin:0}
+#hStamp[hidden]{display:none}
+@media(max-width:640px){.hud .stamp-group .stamp{width:43px;height:43px}}
+
+.hud .mesh{margin-top:3px;font:11.5px ui-monospace,Consolas,monospace;color:var(--tx2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .ko{margin-top:2px;font-size:13px;color:#d9b45c;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 主渔场：一条鱼只写一个，比 rows 里的 maps 列表直接 */
+.hud .area{margin-top:4px;font-size:12.5px;color:var(--accent);letter-spacing:.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .area::before{content:"渔场 · ";color:var(--tx3)}
+.hud .area:empty{display:none}
+.hud .kinds{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.hud .kinds span{font-size:10.5px;padding:2px 8px;border-radius:20px;
+  background:rgba(76,194,255,.13);color:var(--accent)}
+/* 星级：游戏内 FishData.m8，1~5，Boss 恒 5 */
+.st{color:#d9b45c;letter-spacing:1px;font-size:10.5px;white-space:nowrap}
+.hud .st{display:block;margin-top:6px;font-size:13px;letter-spacing:2px}
+.item .nm .st{margin-left:6px}
+.ctl{position:absolute;right:16px;top:15px;display:flex;gap:6px}
+.ctl button{padding:6px 11px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer;transition:.12s}
+.ctl button:hover{color:var(--tx);border-color:#31465c}
+.ctl button.on{color:var(--accent);border-color:#2f6c92;background:rgba(18,50,74,.9)}
+#clips{position:absolute;left:16px;bottom:54px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 32px)}
+#clips button{padding:5px 12px;border-radius:20px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer;transition:.12s}
+#clips button:hover{color:var(--tx)}
+#clips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+.nav{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+.nav button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer}
+.nav button:hover{color:var(--accent)}
+#stats{display:flex;flex:0 0 auto;border-top:1px solid var(--line);background:var(--panel)}
+#stats div{flex:1;padding:8px 12px;border-right:1px solid var(--line);
+  font-size:10.5px;color:var(--tx3);min-width:0}
+#stats div:last-child{border-right:0}
+/* 按内容长度分配宽度，免得产地/包名被截成一串省略号 */
+#stats div:nth-child(5){flex:.72}
+#stats div:nth-child(6){flex:.72}
+#stats div:nth-child(7){flex:1.6}
+#stats div:nth-child(8){flex:1.15}
+#stats b{display:block;color:var(--tx);font-size:14px;font-weight:600;margin-top:1px;
+  font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stats b.lnk{color:var(--accent);cursor:pointer;text-decoration:underline dotted;
+  text-underline-offset:2px}
+#stats b.lnk:hover{color:#7dd3fc}
+
+/* 出现明细浮层：同一条鱼在游戏里被复用了多少次、分别在哪 */
+.pop{position:absolute;right:16px;bottom:50px;width:440px;max-height:54%;display:none;
+  background:rgba(16,21,28,.97);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.55);z-index:6}
+.pop.on{display:block}
+.pop .ph{padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;
+  display:flex;align-items:center;gap:7px;color:var(--tx2)}
+.pop .ph b{color:var(--tx);font-size:13.5px}
+.pop .ph button{margin-left:auto;background:none;border:0;color:var(--tx3);
+  font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.pop .ph button:hover{color:var(--tx)}
+.pop .pl{overflow-y:auto;max-height:calc(100% - 40px);padding:4px}
+.pop .pr{display:flex;gap:8px;padding:4px 8px;font-size:11.5px;border-radius:6px}
+.pop .pr:hover{background:var(--panel2)}
+.pop .pf{font:11px ui-monospace,Consolas,monospace;color:var(--accent);
+  flex:0 0 96px;overflow:hidden;text-overflow:ellipsis}
+.pop .pk{color:var(--tx2);flex:0 0 56px}
+.pop .pa{color:var(--tx3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop .pn{color:var(--tx2);flex:0 1 auto;max-width:44%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.tip{position:absolute;left:18px;bottom:14px;font-size:11px;color:var(--tx3);pointer-events:none}
+
+/* 网格模式 */
+#grid{display:none;flex:1;overflow-y:auto;padding:16px;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  /* 行高必须 max-content：默认 auto 在这里被算成容器高度均分的残值（实测 69px），
+     卡片（164px）会纵向压到相邻行上 */
+  grid-auto-rows:max-content;
+  gap:13px;align-content:start}
+#grid.on{display:grid}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;cursor:pointer;transition:.12s;
+  /* grid 项默认 align-self:stretch，配合 overflow:hidden 会把卡片高度压成行高，
+     里面的 132px 缩略图整块被裁掉 —— 必须 start 让它按内容撑开 */
+  align-self:start}
+.card:hover{border-color:#33506b}
+.card .shot{height:132px;background:#10151c;position:relative}
+.card .shot model-viewer{width:100%;height:100%;--poster-color:transparent}
+.card .cap{padding:7px 9px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.card .cap .id{font:11.5px ui-monospace,Consolas,monospace;color:var(--tx);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .cap span{color:var(--tx3);font-size:10.5px;flex:0 0 auto}
+
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#2a3542;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#3a4756}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="brand">
+      <div class="top">
+        <a class="back" href="../index.html">← 总览</a>
+        <h1 title="常规 深海裂缝 狂暴 野生鱼 隐藏鱼">利莫里亚大陆</h1>
+      </div>
+      <div class="areas">利莫里亚大陆 · 玛雅森林 · 利莫里亚 · 因帕伊斯</div>
+      <div class="count"><span id="lc">0</span> · 本图 56 种</div>
+    </div>
+    <div class="search">
+      <input id="q" placeholder="搜索：中文名 / 编号 / 网格名" autocomplete="off">
+      <span class="clr" id="clr">&times;</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <div id="stage">
+      <model-viewer id="mv" camera-controls animation-crossfade-duration="0" interaction-prompt="none"
+        camera-orbit="90deg 78deg auto" shadow-intensity="0.75" exposure="1.05"
+        max-camera-orbit="auto auto 900%"
+        environment-image="neutral" touch-action="pan-y" auto-rotate-delay="0"></model-viewer>
+      <div class="motion-status" id="motionStatus" role="status">模型加载中…</div>
+      <div class="hud">
+        <div class="top">
+          <div class="stamp-group" id="hStamp" hidden></div>
+          <div style="min-width:0">
+            <div class="name" id="hName">—</div>
+            <div class="ko" id="hKo"></div>
+            <div class="area" id="hArea"></div>
+            <div class="mesh" id="hMesh"></div>
+          </div>
+        </div>
+        <div class="kinds" id="hKinds"></div>
+        <div id="hStars"></div>
+        <div class="asset-status" id="assetStatus" hidden></div>
+      </div>
+      <div class="ctl">
+        <button id="bRotate">环绕</button>
+        <button id="bReset">复位</button>
+        <button id="tabGrid">网格</button>
+      </div>
+      <div id="clips"></div>
+      <div class="nav"><button onclick="location.href='m0011.html'">← 亚特兰蒂斯</button><button onclick="location.href='m0013.html'">缪大陆 →</button></div>
+      <div class="pop" id="pop"></div>
+    </div>
+    <div id="grid"></div>
+    <div id="stats">
+      <div>顶点<b id="sVert">—</b></div>
+      <div>三角面<b id="sTri">—</b></div>
+      <div>骨骼<b id="sBone">—</b></div>
+      <div>动画<b id="sClip">—</b></div>
+      <div>出现<b id="sFreq">—</b></div>
+      <div>同型<b id="sSib">—</b></div>
+      <div>产地<b id="sArea">—</b></div>
+      <div>来源包<b id="sSrc">—</b></div>
+      <div>贴图<b id="sTex" style="font-size:12px">—</b></div>
+    </div>
+  </main>
+</div>
+<script id="rows" type="application/json">[{"name":"feb_Fi_0685_01","cn":"狂暴的悲伤幻想","ko":"","kind":"狂暴","mesh":"Gloomy Fantasy","verts":2726,"tris":3680,"bones":22,"clips":3,"tex":"Tex_0685","bundle":"tex_0685","src":"tex_0685.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":2,"maps":["M_0012"],"home":"利莫里亚大陆","homeMap":"M_0012","kinds":["狂暴"],"boss":false,"stamp":"secret","app":[["Df_1215","狂暴","利莫里亚大陆","狂暴的悲伤幻想"],["Df_1265","狂暴","利莫里亚大陆","狂暴的悲伤幻想"]],"sib":[],"areas":["利莫里亚大陆"],"cam":{"ani_jump":2.33}},{"name":"feb_Fi_0686_01","cn":"狂暴的麦加格雷特鲨","ko":"","kind":"狂暴","mesh":"Mecha Great Shark","verts":1884,"tris":2468,"bones":8,"clips":3,"tex":"Tex_0686","bundle":"tex_0686","src":"tex_0686.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":2,"maps":["M_0012"],"home":"利莫里亚大陆","homeMap":"M_0012","kinds":["狂暴"],"boss":false,"stamp":"secret","app":[["Df_1216","狂暴","利莫里亚大陆","狂暴的麦加格雷特鲨"],["Df_1266","狂暴","利莫里亚大陆","狂暴的麦加格雷特鲨"]],"sib":[],"areas":["利莫里亚大陆"],"cam":{"ani_jump":2.47}},{"name":"feb_Fi_0634_01","cn":"阿玛达","ko":"아르마다","kind":"常规","mesh":"Armada","verts":1553,"tris":2288,"bones":9,"clips":3,"tex":"Tex_0634_0645","bundle":"tex_0634_0645","src":"tex_0634_0645.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0634_01","常规","玛雅森林","阿玛达"],["Cn_0634_01","深海裂缝","","裂缝的阿玛达"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.2}},{"name":"feb_Fi_0635_01","cn":"苏鲁纳","ko":"수루나","kind":"常规","mesh":"Suruna","verts":1666,"tris":2224,"bones":15,"clips":3,"tex":"Tex_0635","bundle":"tex_0635","src":"tex_0635.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":1,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0635_01","常规","玛雅森林","苏鲁纳"],["Df_1201","狂暴","利莫里亚大陆","狂暴的苏鲁纳"],["Cn_0635_01","深海裂缝","","裂缝的苏鲁纳"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":2.33}},{"name":"feb_Fi_0636_01","cn":"飞行荷兰","ko":"플라잉 더치","kind":"常规","mesh":"FlyingDutch","verts":1204,"tris":1738,"bones":13,"clips":3,"tex":"Tex_0636_0637","bundle":"tex_0636_0637","src":"tex_0636_0637.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":1,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0636_01","常规","玛雅森林","飞行荷兰"],["Cn_0636_01","深海裂缝","","裂缝的飞行荷兰"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.21}},{"name":"feb_Fi_0637_01","cn":"阿格尼","ko":"아그니","kind":"常规","mesh":"Agni","verts":2004,"tris":2704,"bones":11,"clips":3,"tex":"Tex_0636_0637","bundle":"tex_0636_0637","src":"tex_0636_0637.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0637_01","常规","玛雅森林","阿格尼"],["Df_1203","狂暴","利莫里亚大陆","狂暴的阿格尼"],["Cn_0637_01","深海裂缝","","裂缝的阿格尼"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":2.17}},{"name":"feb_Fi_0638_01","cn":"雷电","ko":"썬더 볼트","kind":"常规","mesh":"Thunderbolt","verts":1182,"tris":1818,"bones":15,"clips":3,"tex":"Tex_0638_0639","bundle":"tex_0638_0639","src":"tex_0638_0639.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":2,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0638_01","常规","玛雅森林","雷电"],["Cn_0638_01","深海裂缝","","裂缝的雷电"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.16}},{"name":"feb_Fi_0639_01","cn":"标枪","ko":"스피어","kind":"常规","mesh":"Spear","verts":3450,"tris":3346,"bones":7,"clips":3,"tex":"Tex_0638_0639","bundle":"tex_0638_0639","src":"tex_0638_0639.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0639_01","常规","玛雅森林","标枪"],["Df_1205","狂暴","利莫里亚大陆","狂暴的标枪"],["Cn_0639_01","深海裂缝","","裂缝的标枪"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":1.75}},{"name":"feb_Fi_0640_01","cn":"天启","ko":"아포칼립스","kind":"常规","mesh":"Apocalypse","verts":1792,"tris":2282,"bones":7,"clips":3,"tex":"Tex_0640_0641","bundle":"tex_0640_0641","src":"tex_0640_0641.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":3,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0640_01","常规","玛雅森林","天启"],["Cn_0640_01","深海裂缝","","裂缝的天启"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":1.89}},{"name":"feb_Fi_0641_01","cn":"西格马","ko":"시그마","kind":"常规","mesh":"Sigma","verts":1404,"tris":1984,"bones":15,"clips":3,"tex":"Tex_0640_0641","bundle":"tex_0640_0641","src":"tex_0640_0641.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":3,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0641_01","常规","玛雅森林","西格马"],["Df_1207","狂暴","利莫里亚大陆","狂暴的西格马"],["Cn_0641_01","深海裂缝","","裂缝的西格马"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":2.5}},{"name":"feb_Fi_0642_01","cn":"瓦伦","ko":"발렌","kind":"常规","mesh":"Baleine","verts":2566,"tris":3502,"bones":11,"clips":3,"tex":"Tex_0642_0643","bundle":"tex_0642_0643","src":"tex_0642_0643.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":3,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0642_01","常规","玛雅森林","瓦伦"],["Cn_0642_01","深海裂缝","","裂缝的瓦伦"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.15}},{"name":"feb_Fi_0643_01","cn":"戈迪亚","ko":"고르디아","kind":"常规","mesh":"Gordia","verts":1632,"tris":2238,"bones":13,"clips":3,"tex":"Tex_0642_0643","bundle":"tex_0642_0643","src":"tex_0642_0643.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0643_01","常规","玛雅森林","戈迪亚"],["Df_1209","狂暴","利莫里亚大陆","狂暴的戈迪亚"],["Cn_0643_01","深海裂缝","","裂缝的戈迪亚"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":2.15}},{"name":"feb_Fi_0644_01","cn":"蝴蝶","ko":"버터 플라이","kind":"常规","mesh":"Butterfly","verts":1242,"tris":1724,"bones":13,"clips":3,"tex":"Tex_0644","bundle":"tex_0644","src":"tex_0644.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":4,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0644_01","常规","玛雅森林","蝴蝶"],["Cn_0644_01","深海裂缝","","裂缝的蝴蝶"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.07}},{"name":"feb_Fi_0645_01","cn":"翡翠四溅","ko":"에메랄드 스플레시","kind":"常规","mesh":"Emerald Splash","verts":2077,"tris":2832,"bones":15,"clips":3,"tex":"Tex_0634_0645","bundle":"tex_0634_0645","src":"tex_0634_0645.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0645_01","常规","玛雅森林","翡翠四溅"],["Df_1211","狂暴","利莫里亚大陆","狂暴的翡翠四溅"],["Cn_0645_01","深海裂缝","","裂缝的翡翠四溅"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":2.43}},{"name":"feb_Fi_0646_01","cn":"仙后","ko":"페어리 퀸","kind":"常规","mesh":"Faerie Queene","verts":2406,"tris":3442,"bones":17,"clips":3,"tex":"Tex_0646_0647","bundle":"tex_0646_0647","src":"tex_0646_0647.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":2,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0646_01","常规","玛雅森林","仙后"],["Cn_0646_01","深海裂缝","","裂缝的仙后"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.68}},{"name":"feb_Fi_0647_01","cn":"克利须那","ko":"크리슈나","kind":"常规","mesh":"Krishna","verts":3682,"tris":3898,"bones":17,"clips":3,"tex":"Tex_0646_0647","bundle":"tex_0646_0647","src":"tex_0646_0647.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":3,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":true,"stamp":"boss","app":[["Fi_0647_01","常规","玛雅森林","克利须那"],["Df_1213","狂暴","利莫里亚大陆","狂暴的克利须那"],["Cn_0647_01","深海裂缝","","裂缝的克利须那"]],"sib":[],"areas":["玛雅森林","利莫里亚大陆"],"cam":{"ani_jump":2.44}},{"name":"feb_Fi_0676_01","cn":"波塔凯杜斯","ko":"포타케두스","kind":"隐藏鱼","mesh":"Potercedus","verts":1472,"tris":1856,"bones":15,"clips":3,"tex":"Tex_0676","bundle":"tex_0676","src":"tex_0676.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0676_01","隐藏鱼","玛雅森林","波塔凯杜斯"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.39}},{"name":"feb_Fi_0677_01","cn":"鹈鹕鱼","ko":"펠리컨 피쉬","kind":"隐藏鱼","mesh":"Pelecanus Fish","verts":2017,"tris":3012,"bones":13,"clips":3,"tex":"Tex_0677","bundle":"tex_0677","src":"tex_0677.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0677_01","隐藏鱼","玛雅森林","鹈鹕鱼"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.06}},{"name":"feb_Fi_0678_01","cn":"食人鱼","ko":"맨 이터","kind":"隐藏鱼","mesh":"Maneater","verts":2010,"tris":2950,"bones":11,"clips":3,"tex":"Tex_0678","bundle":"tex_0678","src":"tex_0678.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"玛雅森林","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0678_01","隐藏鱼","玛雅森林","食人鱼"]],"sib":[],"areas":["玛雅森林"],"cam":{"ani_jump":2.27}},{"name":"feb_Fi_0648_01","cn":"机器鱼","ko":"로봇 피쉬","kind":"常规","mesh":"RobotFish","verts":1814,"tris":2006,"bones":10,"clips":3,"tex":"Tex_0648_0649","bundle":"tex_0648_0649","src":"tex_0648_0649.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":1,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0648_01","常规","利莫里亚","机器鱼"],["Cn_0648_01","深海裂缝","","裂缝的机器鱼"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.14}},{"name":"feb_Fi_0649_01","cn":"裂蜂","ko":"크랙 비","kind":"常规","mesh":"CrackBee","verts":1354,"tris":1962,"bones":15,"clips":3,"tex":"Tex_0648_0649","bundle":"tex_0648_0649","src":"tex_0648_0649.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0649_01","常规","利莫里亚","裂蜂"],["Df_1251","狂暴","利莫里亚大陆","狂暴的裂蜂"],["Cn_0649_01","深海裂缝","","裂缝的裂蜂"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":2.07}},{"name":"feb_Fi_0650_01","cn":"独特黄金","ko":"스폐셜 골드","kind":"常规","mesh":"SpecialGold","verts":1512,"tris":2236,"bones":12,"clips":3,"tex":"Tex_0650_0651","bundle":"tex_0650_0651","src":"tex_0650_0651.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0650_01","常规","利莫里亚","独特黄金"],["Cn_0650_01","深海裂缝","","裂缝的独特黄金"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.24}},{"name":"feb_Fi_0651_01","cn":"银色滑冰鞋","ko":"스케이트 실버","kind":"常规","mesh":"Skate Silver","verts":1612,"tris":2452,"bones":17,"clips":3,"tex":"Tex_0650_0651","bundle":"tex_0650_0651","src":"tex_0650_0651.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0651_01","常规","利莫里亚","银色滑冰鞋"],["Df_1253","狂暴","利莫里亚大陆","狂暴的银色滑冰鞋"],["Cn_0651_01","深海裂缝","","裂缝的银色滑冰鞋"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":2.42}},{"name":"feb_Fi_0652_01","cn":"蓝胡子","ko":"푸른 수염","kind":"常规","mesh":"Blue Beard","verts":1889,"tris":2534,"bones":16,"clips":3,"tex":"Tex_0652_0653","bundle":"tex_0652_0653","src":"tex_0652_0653.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":2,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0652_01","常规","利莫里亚","蓝胡子"],["Cn_0652_01","深海裂缝","","裂缝的蓝胡子"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.07}},{"name":"feb_Fi_0653_01","cn":"红色脉冲","ko":"레드 임벌스","kind":"常规","mesh":"RedImpulse","verts":3250,"tris":2124,"bones":7,"clips":3,"tex":"Tex_0652_0653","bundle":"tex_0652_0653","src":"tex_0652_0653.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0653_01","常规","利莫里亚","红色脉冲"],["Df_1255","狂暴","利莫里亚大陆","狂暴的红色脉冲"],["Cn_0653_01","深海裂缝","","裂缝的红色脉冲"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":1.61}},{"name":"feb_Fi_0654_01","cn":"极度暴怒","ko":"익스트림 퓨리","kind":"常规","mesh":"Extreme Fury","verts":2022,"tris":2748,"bones":11,"clips":3,"tex":"Tex_0654_0655","bundle":"tex_0654_0655","src":"tex_0654_0655.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":3,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0654_01","常规","利莫里亚","极度暴怒"],["Cn_0654_01","深海裂缝","","裂缝的极度暴怒"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.11}},{"name":"feb_Fi_0655_01","cn":"金属蛇鱼","ko":"메탈 스네이크 피쉬","kind":"常规","mesh":"Metal Snake fish","verts":4184,"tris":4776,"bones":9,"clips":3,"tex":"Tex_0654_0655","bundle":"tex_0654_0655","src":"tex_0654_0655.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":3,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0655_01","常规","利莫里亚","金属蛇鱼"],["Df_1257","狂暴","利莫里亚大陆","狂暴的金属蛇鱼"],["Cn_0655_01","深海裂缝","","裂缝的金属蛇鱼"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":2.16}},{"name":"feb_Fi_0656_01","cn":"金属卷腹","ko":"메탈 크런치","kind":"常规","mesh":"MetalCrunch","verts":1176,"tris":1800,"bones":6,"clips":3,"tex":"Tex_0656_0657","bundle":"tex_0656_0657","src":"tex_0656_0657.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":3,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0656_01","常规","利莫里亚","金属卷腹"],["Cn_0656_01","深海裂缝","","裂缝的金属卷腹"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":1.74}},{"name":"feb_Fi_0657_01","cn":"粉红女王","ko":"핑크 퀸","kind":"常规","mesh":"Pink Queen","verts":2205,"tris":3088,"bones":14,"clips":3,"tex":"Tex_0656_0657","bundle":"tex_0656_0657","src":"tex_0656_0657.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0657_01","常规","利莫里亚","粉红女王"],["Df_1259","狂暴","利莫里亚大陆","狂暴的粉红女王"],["Cn_0657_01","深海裂缝","","裂缝的粉红女王"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":2.08}},{"name":"feb_Fi_0658_01","cn":"彩色毒药","ko":"컬러 포이즌","kind":"常规","mesh":"Colorpoison","verts":2029,"tris":2644,"bones":21,"clips":3,"tex":"Tex_0658_0659","bundle":"tex_0658_0659","src":"tex_0658_0659.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":4,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0658_01","常规","利莫里亚","彩色毒药"],["Cn_0658_01","深海裂缝","","裂缝的彩色毒药"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.19}},{"name":"feb_Fi_0659_01","cn":"棕色卡利夫","ko":"브라운 칼리버","kind":"常规","mesh":"Brown Calibur","verts":1359,"tris":1998,"bones":12,"clips":3,"tex":"Tex_0658_0659","bundle":"tex_0658_0659","src":"tex_0658_0659.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0659_01","常规","利莫里亚","棕色卡利夫"],["Df_1261","狂暴","利莫里亚大陆","狂暴的棕色卡利夫"],["Cn_0659_01","深海裂缝","","裂缝的棕色卡利夫"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":2.17}},{"name":"feb_Fi_0660_01","cn":"笑脸","ko":"스마일리","kind":"常规","mesh":"Smiley","verts":1723,"tris":2450,"bones":11,"clips":3,"tex":"Tex_0660_0661","bundle":"tex_0660_0661","src":"tex_0660_0661.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":5,"n":2,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0660_01","常规","利莫里亚","笑脸"],["Cn_0660_01","深海裂缝","","裂缝的笑脸"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.29}},{"name":"feb_Fi_0661_01","cn":"德斯特罗","ko":"데스트로","kind":"常规","mesh":"Deathtro","verts":2486,"tris":2890,"bones":2,"clips":3,"tex":"Tex_0660_0661","bundle":"tex_0660_0661","src":"tex_0660_0661.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":3,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":true,"stamp":"boss","app":[["Fi_0661_01","常规","利莫里亚","德斯特罗"],["Df_1263","狂暴","利莫里亚大陆","狂暴的德斯特罗"],["Cn_0661_01","深海裂缝","","裂缝的德斯特罗"]],"sib":[],"areas":["利莫里亚","利莫里亚大陆"],"cam":{"ani_jump":1.53}},{"name":"feb_Fi_0679_01","cn":"长尾鱼","ko":"롱테일 피쉬","kind":"隐藏鱼","mesh":"Longtail Fish","verts":1290,"tris":1930,"bones":14,"clips":3,"tex":"Tex_0679","bundle":"tex_0679","src":"tex_0679.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0679_01","隐藏鱼","利莫里亚","长尾鱼"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.65}},{"name":"feb_Fi_0680_01","cn":"粉红朋克","ko":"핑크펑크","kind":"隐藏鱼","mesh":"Pink Funk","verts":1679,"tris":2530,"bones":11,"clips":3,"tex":"Tex_0680","bundle":"tex_0680","src":"tex_0680.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0680_01","隐藏鱼","利莫里亚","粉红朋克"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":2.47}},{"name":"feb_Fi_0681_01","cn":"哨兵","ko":"센티널","kind":"隐藏鱼","mesh":"Sentinel","verts":1912,"tris":2998,"bones":7,"clips":3,"tex":"Tex_0681","bundle":"tex_0681","src":"tex_0681.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"利莫里亚","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0681_01","隐藏鱼","利莫里亚","哨兵"]],"sib":[],"areas":["利莫里亚"],"cam":{"ani_jump":1.65}},{"name":"feb_Fi_0662_01","cn":"红色心灵","ko":"레드 스프릿","kind":"常规","mesh":"RedSprit","verts":1942,"tris":2746,"bones":10,"clips":3,"tex":"Tex_0662_0663","bundle":"tex_0662_0663","src":"tex_0662_0663.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0662_01","常规","因帕伊斯","红色心灵"],["Df_1252","狂暴","利莫里亚大陆","狂暴的红色心灵"],["Cn_0662_01","深海裂缝","","裂缝的红色心灵"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.26}},{"name":"feb_Fi_0663_01","cn":"斯卡梦","ko":"스카 슬림버","kind":"常规","mesh":"ScarSlumber","verts":1528,"tris":2196,"bones":11,"clips":3,"tex":"Tex_0662_0663","bundle":"tex_0662_0663","src":"tex_0662_0663.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":1,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0663_01","常规","因帕伊斯","斯卡梦"],["Df_1202","狂暴","利莫里亚大陆","狂暴的斯卡梦"],["Cn_0663_01","深海裂缝","","裂缝的斯卡梦"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.54}},{"name":"feb_Fi_0664_01","cn":"小海龙","ko":"리틀 씨 드래곤","kind":"常规","mesh":"Little Sea Dragon","verts":1088,"tris":1522,"bones":11,"clips":3,"tex":"Tex_0664_0665","bundle":"tex_0664_0665","src":"tex_0664_0665.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":1,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0664_01","常规","因帕伊斯","小海龙"],["Df_1254","狂暴","利莫里亚大陆","狂暴的小海龙"],["Cn_0664_01","深海裂缝","","裂缝的小海龙"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.35}},{"name":"feb_Fi_0665_01","cn":"蓝眼睛","ko":"블루 아이즈","kind":"常规","mesh":"BlueEyes","verts":1590,"tris":1974,"bones":16,"clips":3,"tex":"Tex_0664_0665","bundle":"tex_0664_0665","src":"tex_0664_0665.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0665_01","常规","因帕伊斯","蓝眼睛"],["Df_1204","狂暴","利莫里亚大陆","狂暴的蓝眼睛"],["Cn_0665_01","深海裂缝","","裂缝的蓝眼睛"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.33}},{"name":"feb_Fi_0666_01","cn":"大眼仔","ko":"빅 아이","kind":"常规","mesh":"Big Eye","verts":1122,"tris":1634,"bones":5,"clips":3,"tex":"Tex_0666_0668","bundle":"tex_0666_0668","src":"tex_0666_0668.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0666_01","常规","因帕伊斯","大眼仔"],["Df_1256","狂暴","利莫里亚大陆","狂暴的大眼仔"],["Cn_0666_01","深海裂缝","","裂缝的大眼仔"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":1.71}},{"name":"feb_Fi_0667_01","cn":"童话鱼","ko":"페어리 테일","kind":"常规","mesh":"Fairytale","verts":1938,"tris":2606,"bones":16,"clips":3,"tex":"Tex_0667_0669","bundle":"tex_0667_0669","src":"tex_0667_0669.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":2,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0667_01","常规","因帕伊斯","童话鱼"],["Df_1206","狂暴","利莫里亚大陆","狂暴的童话鱼"],["Cn_0667_01","深海裂缝","","裂缝的童话鱼"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.11}},{"name":"feb_Fi_0668_01","cn":"银色布莱特","ko":"실버 브라이트","kind":"常规","mesh":"Silver Bright","verts":1570,"tris":1994,"bones":15,"clips":3,"tex":"Tex_0666_0668","bundle":"tex_0666_0668","src":"tex_0666_0668.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":3,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0668_01","常规","因帕伊斯","银色布莱特"],["Df_1258","狂暴","利莫里亚大陆","狂暴的银色布莱特"],["Cn_0668_01","深海裂缝","","裂缝的银色布莱特"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.01}},{"name":"feb_Fi_0669_01","cn":"极光鱼","ko":"오로라 피쉬","kind":"常规","mesh":"Aurora Fish","verts":2482,"tris":3088,"bones":9,"clips":3,"tex":"Tex_0667_0669","bundle":"tex_0667_0669","src":"tex_0667_0669.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":3,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0669_01","常规","因帕伊斯","极光鱼"],["Df_1208","狂暴","利莫里亚大陆","狂暴的极光鱼"],["Cn_0669_01","深海裂缝","","裂缝的极光鱼"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.15}},{"name":"feb_Fi_0670_01","cn":"春之歌","ko":"스프링 송","kind":"常规","mesh":"Spring Song","verts":1510,"tris":2272,"bones":16,"clips":3,"tex":"Tex_0670_0671","bundle":"tex_0670_0671","src":"tex_0670_0671.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":3,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"","app":[["Fi_0670_01","常规","因帕伊斯","春之歌"],["Df_1260","狂暴","利莫里亚大陆","狂暴的春之歌"],["Cn_0670_01","深海裂缝","","裂缝的春之歌"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.2}},{"name":"feb_Fi_0671_01","cn":"飞行制裁者","ko":"플라잉 퍼니셔","kind":"常规","mesh":"Flying Punisher","verts":2714,"tris":1864,"bones":11,"clips":3,"tex":"Tex_0670_0671","bundle":"tex_0670_0671","src":"tex_0670_0671.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0671_01","常规","因帕伊斯","飞行制裁者"],["Df_1210","狂暴","利莫里亚大陆","狂暴的飞行制裁者"],["Cn_0671_01","深海裂缝","","裂缝的飞行制裁者"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.38}},{"name":"feb_Fi_0672_01","cn":"白色骷髅","ko":"화이트 스컬","kind":"常规","mesh":"White Skul","verts":1752,"tris":2340,"bones":11,"clips":3,"tex":"Tex_0672_0673","bundle":"tex_0672_0673","src":"tex_0672_0673.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0672_01","常规","因帕伊斯","白色骷髅"],["Df_1262","狂暴","利莫里亚大陆","狂暴的白色骷髅"],["Cn_0672_01","深海裂缝","","裂缝的白色骷髅"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.47}},{"name":"feb_Fi_0673_01","cn":"闪耀菲纳利","ko":"라이징 피날레","kind":"常规","mesh":"Rising Finale","verts":1260,"tris":1838,"bones":12,"clips":3,"tex":"Tex_0672_0673","bundle":"tex_0672_0673","src":"tex_0672_0673.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":4,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0673_01","常规","因帕伊斯","闪耀菲纳利"],["Df_1212","狂暴","利莫里亚大陆","狂暴的闪耀菲纳利"],["Cn_0673_01","深海裂缝","","裂缝的闪耀菲纳利"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.48}},{"name":"feb_Fi_0674_01","cn":"黄金标枪","ko":"골든 스피어","kind":"常规","mesh":"Golden Spear","verts":2460,"tris":2308,"bones":10,"clips":3,"tex":"Tex_0674","bundle":"tex_0674","src":"tex_0674.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":false,"stamp":"special","app":[["Fi_0674_01","常规","因帕伊斯","黄金标枪"],["Df_1264","狂暴","利莫里亚大陆","狂暴的黄金标枪"],["Cn_0674_01","深海裂缝","","裂缝的黄金标枪"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.08}},{"name":"feb_Fi_0675_01","cn":"堕落天使","ko":"폴른 엔젤","kind":"常规","mesh":"Fallen angel","verts":1114,"tris":1604,"bones":10,"clips":3,"tex":"Tex_0675","bundle":"tex_0675","src":"tex_0675.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":3,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["常规","狂暴","深海裂缝"],"boss":true,"stamp":"boss","app":[["Fi_0675_01","常规","因帕伊斯","堕落天使"],["Df_1214","狂暴","利莫里亚大陆","狂暴的堕落天使"],["Cn_0675_01","深海裂缝","","裂缝的堕落天使"]],"sib":[],"areas":["因帕伊斯","利莫里亚大陆"],"cam":{"ani_jump":2.13}},{"name":"feb_Fi_0682_01","cn":"黑暗莱格西","ko":"","kind":"隐藏鱼","mesh":"Black Legacy","verts":2005,"tris":3040,"bones":13,"clips":3,"tex":"Tex_0682","bundle":"tex_0682","src":"tex_0682.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0682_01","隐藏鱼","因帕伊斯","黑暗莱格西"]],"sib":[],"areas":["因帕伊斯"],"cam":{"ani_jump":2.26}},{"name":"feb_Fi_0683_01","cn":"月光鲨","ko":"","kind":"隐藏鱼","mesh":"Moonlight Shark","verts":2846,"tris":3926,"bones":11,"clips":3,"tex":"Tex_0683","bundle":"tex_0683","src":"tex_0683.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0683_01","隐藏鱼","因帕伊斯","月光鲨"]],"sib":[],"areas":["因帕伊斯"],"cam":{"ani_jump":2.16}},{"name":"feb_Fi_0684_01","cn":"恶魔之灵","ko":"","kind":"隐藏鱼","mesh":"Evil Soul","verts":1700,"tris":2376,"bones":11,"clips":3,"tex":"Tex_0684","bundle":"tex_0684","src":"tex_0684.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":1,"maps":["M_0012"],"home":"因帕伊斯","homeMap":"M_0012","kinds":["隐藏鱼"],"boss":false,"stamp":"hidden","app":[["Hf_0684_01","隐藏鱼","因帕伊斯","恶魔之灵"]],"sib":[],"areas":["因帕伊斯"],"cam":{"ani_jump":2.18}},{"name":"feb_Fi_0688_01","cn":"灿烂的荣耀“星尘仙女”","ko":"","kind":"野生鱼","mesh":"StarDust Faerie","verts":2392,"tris":3048,"bones":17,"clips":3,"tex":"Tex_0688","bundle":"tex_0688","src":"tex_0688.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":1,"maps":["M_0012"],"home":"利莫里亚大陆","homeMap":"M_0012","kinds":["野生鱼"],"boss":false,"stamp":"wild","app":[["Nf_0688_01","野生鱼","利莫里亚大陆","灿烂的荣耀“星尘仙女”"]],"sib":[],"areas":["利莫里亚大陆"],"cam":{"ani_jump":2.5}},{"name":"feb_Fi_0689_01","cn":"监视者“最终试验“","ko":"","kind":"野生鱼","mesh":"Final Deathtro","verts":2464,"tris":2810,"bones":2,"clips":3,"tex":"Tex_0689","bundle":"tex_0689","src":"tex_0689.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":1,"n":1,"maps":["M_0012"],"home":"利莫里亚大陆","homeMap":"M_0012","kinds":["野生鱼"],"boss":false,"stamp":"wild","app":[["Nf_0689_01","野生鱼","利莫里亚大陆","监视者“最终试验“"]],"sib":[],"areas":["利莫里亚大陆"],"cam":{"ani_jump":1.54}},{"name":"feb_Fi_0690_01","cn":"大海的堕落天使黑暗天使","ko":"","kind":"野生鱼","mesh":"Dark Angel","verts":2559,"tris":3670,"bones":12,"clips":3,"tex":"Tex_0690","bundle":"tex_0690","src":"tex_0690.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":2,"n":1,"maps":["M_0012"],"home":"利莫里亚大陆","homeMap":"M_0012","kinds":["野生鱼"],"boss":false,"stamp":"wild","app":[["Nf_0690_01","野生鱼","利莫里亚大陆","大海的堕落天使黑暗天使"]],"sib":[],"areas":["利莫里亚大陆"],"cam":{"ani_jump":2.48}}]</script>
+<script>const SLUG = "m0012";
+const GLBVER = "1793176805";
+
+const SECRET_BOSSES = new Set(["feb_Fi_0622_01", "feb_Fi_0686_01", "feb_fi_0392_01", "feb_fi_0394_01", "feb_fi_0406_01", "feb_fi_0408_01", "feb_fi_0412_01", "feb_fi_0430_01", "feb_fi_0446_01", "feb_fi_0499_01", "feb_fi_0561_01", "feb_fi_0764_01"]);
+const ROWS = JSON.parse(document.getElementById('rows').textContent);
+const mv = document.getElementById('mv');
+const listEl = document.getElementById('list');
+const gridEl = document.getElementById('grid');
+const clipsEl = document.getElementById('clips');
+
+let kind = '', view = 'single', cur = null, curClip = null;
+let star = 0;                  // 星级筛选，0 = 不限
+let shown = 0;                 // 已渲染到第几条
+const STEP = 60;               // 每批渲染条数
+
+// 搜索索引一次性建好：一条鱼的所有编号/别名/产地都并进去，
+// 免得每次敲键都重拼 5~14 段字符串
+ROWS.forEach(r => {
+  let h = r.name + ' ' + (r.cn || '') + ' ' + (r.mesh || '') + ' ' + r.bones
+          + ' ' + r.kinds.join(' ');
+  for (let i = 0; i < r.app.length; i++){
+    const a = r.app[i];
+    h += ' ' + a[0] + ' ' + a[3] + ' ' + a[2];
+  }
+  r._h = h.toLowerCase();
+});
+
+const fmt = n => n.toLocaleString('en-US');
+const esc = s => String(s == null ? '' : s);
+// m8 星级：1~5，0 表示该行没填（极少）
+const starHtml = n => n ? '<span class="st" title="游戏内星级 ' + n + '">'
+                              + '★'.repeat(n) + '</span>' : '';
+function setTxt(id, v){
+  const e = document.getElementById(id);
+  e.textContent = v || '—';
+  e.title = v || '';
+}
+
+function filtered(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const out = [];
+  for (let i = 0; i < ROWS.length; i++){
+    const r = ROWS[i];
+    // 一条鱼可能同时属于多个玩法（常规 + 深海裂缝 + 黄金鱼），按「包含」筛而不是相等
+    if (kind && r.kinds.indexOf(kind) === -1) continue;
+    if (star && r.star !== star) continue;
+    if (q && r._h.indexOf(q) === -1) continue;
+    out.push(r);
+  }
+  return out;
+}
+
+function makeItem(r){
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.dataset.name = r.name;
+  const nm = r.cn ? r.cn : r.name;
+  // 第二行：主渔场 + 游戏内编号。有明确渔场的鱼种，玩家最想先看到「在哪钓」；
+  // 活动期满图刷的那 60 条没有唯一渔场（catalog 里 home 为空），就回落到模型名。
+  const id2 = [r.home || r.name, r.app[0][0]].filter(Boolean).join('  ·  ');
+  // 右侧副标：被多次引用时优先显示次数（骨骼数在底部参数栏也有）
+  const rt2 = r.n > 1 ? ('×' + r.n) : (r.bones + '骨');
+  // 正在按某个玩法筛时，标签跟着显示那个玩法，否则显示主分类
+  const tagk = kind || r.kind;
+  d.title = nm + ' —— 出现 ' + r.n + ' 次，涉及 ' + r.kinds.length + ' 种玩法：' + r.kinds.join('、');
+  // 印章（钓到鱼时盖的章）：有就放在最左边
+  const stamp = '<span class="stamp-group">' + stampImages(r, true) + '</span>';
+  d.innerHTML = stamp
+    + '<div class="txt"><div class="nm">' + esc(nm) + starHtml(r.star) + '</div>'
+    + (id2 ? '<div class="id2">' + esc(id2) + '</div>' : '') + '</div>'
+    + '<div class="rt"><span class="tag ' + esc(tagk) + '">' + esc(tagk) + '</span>'
+    + '<span class="sub">' + esc(rt2) + '</span></div>';
+  d.onclick = () => select(r);
+  return d;
+}
+
+/* 分批渲染：首屏 60 条，滚到底再补 60 条 */
+function resetList(){
+  const rows = filtered();
+  listEl.innerHTML = '';
+  if (!rows.length){
+    listEl.innerHTML = '<div class="empty">没有匹配的条目<br>换个关键词，或清空筛选</div>';
+    document.getElementById('lc').textContent = '0 / ' + ROWS.length;
+    return;
+  }
+  const n = Math.min(STEP, rows.length);
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) frag.appendChild(makeItem(rows[i]));
+  listEl.appendChild(frag);
+  shown = n;
+  if (rows.length > n){
+    const m = document.createElement('div');
+    m.className = 'more'; m.id = 'more';
+    m.textContent = '滚动加载更多（' + n + ' / ' + rows.length + '）';
+    listEl.appendChild(m);
+  }
+  document.getElementById('lc').textContent = n + ' / ' + rows.length;
+  markCur();
+}
+
+listEl.addEventListener('scroll', () => {
+  if (listEl.scrollTop + listEl.clientHeight < listEl.scrollHeight - 160) return;
+  const rows = filtered();
+  if (shown >= rows.length) return;
+  const n = Math.min(STEP, rows.length - shown);
+  const more = document.getElementById('more');
+  const frag = document.createDocumentFragment();
+  for (let i = shown; i < shown + n; i++) frag.appendChild(makeItem(rows[i]));
+  if (more) more.remove();
+  listEl.appendChild(frag);
+  shown += n;
+  if (shown < rows.length){
+    const m = document.createElement('div');
+    m.className = 'more'; m.id = 'more';
+    m.textContent = '滚动加载更多（' + shown + ' / ' + rows.length + '）';
+    listEl.appendChild(m);
+  }
+  document.getElementById('lc').textContent = shown + ' / ' + rows.length;
+  markCur();
+});
+
+/* 只切 class，不重建 DOM —— 这是原来最卡的地方 */
+function markCur(){
+  const ns = listEl.children;
+  for (let i = 0; i < ns.length; i++){
+    const e = ns[i];
+    if (e.classList.contains('item'))
+      e.classList.toggle('on', !!cur && e.dataset.name === cur.name);
+  }
+}
+
+/* 同型跳转：目标不在当前列表里时，先把搜索框设成它的名字 */
+function jumpTo(r){
+  select(r);
+  let el = listEl.querySelector('.item[data-name="' + r.name + '"]');
+  if (!el){
+    document.getElementById('q').value = r.name;
+    resetList();
+    el = listEl.querySelector('.item[data-name="' + r.name + '"]');
+  }
+  if (el) el.scrollIntoView({block: 'nearest'});
+}
+
+/* 镜头倍数：catalog 里存了每段动画需要的放大系数（cam），默认 1。
+   模型自带的根位移有多大就拉多远，免得一播鱼就飞出画面。
+   半径用百分比，100% = model-viewer 自动取景，跟模型的绝对尺寸无关。 */
+function clipRadius(r, clip){
+  const base = (r && r.r) ? r.r : 1;
+  // 跳跃类动画现在带垂直弧线（见 _restore_jump_arc.py），会顶到画框上沿，
+  // 播放时把镜头拉远一点；catalog 里有精确值就用精确值。
+  let m = (r && r.cam && r.cam[clip]) ? r.cam[clip] : (/jump|splash/i.test(clip) ? 1.5 : 1);
+  return base * m;
+}
+function setCamRadius(mult){
+  const cur = (mv.getAttribute('camera-orbit') || '90deg 78deg auto').trim().split(/\s+/);
+  const theta = cur[0] || '90deg';
+  const phi = cur[1] || '78deg';
+  mv.setAttribute('camera-orbit', theta + ' ' + phi + ' ' + Math.round(mult * 100) + '%');
+}
+
+function stampImages(r, directory = false){
+  // Directory/viewer policy requested by the user; original landing flags remain independent.
+  const keys = r.stamp ? [r.stamp] : (r.star >= 4 ? ['special'] : []);
+  if (r.stamp === 'secret' && SECRET_BOSSES.has(r.name)) keys.push('boss');
+  const labels = {boss:'BOSS', hidden:'HIDDEN', wild:'WILD', worldfish:'WORLD FISH', secret:'SECRET', special:'SPECIAL FISH · 四星及以上'};
+  return keys.map(key => '<img class="stamp" src="../_lib/stamp/' + key + '.png" alt="' + labels[key] + '" title="' + labels[key] + '">').join('');
+}
+
+function syncMotionUI(){
+  const ready = mv.dataset.motionReady === 'true' && cur && mv.dataset.motionFish === cur.name;
+  for (const b of clipsEl.children){
+    b.disabled = !ready || !mv.availableAnimations.includes(b.dataset.clip);
+    b.classList.toggle('on', !!ready && b.dataset.clip === mv.dataset.motionClip);
+  }
+  document.getElementById('bReset').disabled = !ready;
+  const notice = document.getElementById('motionStatus');
+  if (notice){
+    const error = mv.dataset.motionStatus === 'error';
+    notice.hidden = !!ready && !error;
+    notice.textContent = error ? '模型加载失败，请重新选择' : '模型加载中…';
+  }
+}
+mv.addEventListener('ac-motion-change', syncMotionUI);
+
+function select(r){
+  if (window.__ACSizeRanks) window.__ACSizeRanks.select(r);
+  cur = r; curClip = null;
+  document.getElementById('hName').textContent = r.cn || r.name;
+  // 韩文原名（来自 FishCardData 卡片表，字表只有简中，这是唯一的原文来源）
+  const hko = document.getElementById('hKo');
+  if (hko) hko.textContent = r.ko || '';
+  // 印章：BOSS / HIDDEN / WILD / WORLD FISH / SECRET / SPECIAL FISH
+  const hs = document.getElementById('hStamp');
+  if (hs){
+    hs.innerHTML = stampImages(r);
+    hs.hidden = !hs.childElementCount;
+  }
+  document.getElementById('hMesh').textContent = [r.name, r.mesh].filter(Boolean).join('  ·  ');
+  // 主渔场（单条）。活动期满图刷的鱼没有唯一渔场，这里留空，CSS 会整行隐藏。
+  const ha = document.getElementById('hArea');
+  if (ha) ha.textContent = r.home || '';
+  // 一条鱼可能挂多种玩法，全列出来
+  const kk = document.getElementById('hKinds');
+  kk.innerHTML = r.kinds.map(k => '<span>' + esc(k) + '</span>').join('');
+  document.getElementById('hStars').innerHTML = starHtml(r.star);
+  const assetStatus = document.getElementById('assetStatus');
+  assetStatus.hidden = r.name.toLowerCase() !== 'feb_fi_0428_01';
+  assetStatus.textContent = assetStatus.hidden ? '' : '源包将黑色蝾螈指向了鲨鱼贴图；网页与源图一致，正确皮肤尚未取得。';
+  document.getElementById('sVert').textContent = fmt(r.verts);
+  document.getElementById('sTri').textContent = fmt(r.tris);
+  document.getElementById('sBone').textContent = r.bones;
+  document.getElementById('sClip').textContent = r.clips;
+  // 出现次数：点开可以看它到底散在哪些编号/地图/玩法里
+  const sf = document.getElementById('sFreq');
+  // 产地可能跨好几个渔场，只显示前两个 + 总数，全量在「出现」浮层里。
+  // 2026-10-27 修：以前直接摊平 app 里的地区，把「蜃景」「地图实例」的场地也算成产地，
+  // 于是鸢鲼（悉尼的海鲼）会挂上张家界。只用 catalog 里算好的 areas（只收五个真产地池）。
+  const areas = (r.areas && r.areas.length)
+    ? r.areas
+    : Array.from(new Set(r.app.filter(a => a[1] === '常规' || a[1] === '隐藏鱼' ||
+        a[1] === '狂暴' || a[1] === '野生鱼' || a[1] === '月长石').map(a => a[2]).filter(Boolean)));
+  sf.textContent = r.n > 1 ? (r.n + ' 次') : '1 次';
+  sf.className = r.n > 1 ? 'lnk' : '';
+  sf.title = r.n > 1 ? '点击查看 ' + r.n + ' 次出现的明细' : '';
+  setTxt('sArea', areas.length > 2
+    ? areas.slice(0, 2).join(' / ') + ' 等 ' + areas.length + ' 处'
+    : areas.join(' / '));
+  // 贴图名/包名很长，加 title 让人能悬停看到全称
+  setTxt('sTex', r.tex); setTxt('sSrc', r.src);
+  // 同型：共用同一个网格的鱼，点击看这一组
+  const ss = document.getElementById('sSib');
+  const ns = r.sib ? r.sib.length : 0;
+  ss.textContent = ns ? (ns + 1) + ' 条' : '—';
+  ss.className = ns ? 'lnk' : '';
+  ss.title = ns ? '和它共用一个网格的还有 ' + ns + ' 条' : '';
+
+  const source = '../fish/' + encodeURIComponent(r.name) + '.glb?v=' + GLBVER;
+  const orbit = '90deg 78deg ' + (r.r ? Math.round(r.r * 100) + '%' : '100%');
+  if (window.__ACMotion) window.__ACMotion.select(mv, source, {orbit});
+  else { mv.setAttribute('camera-orbit', orbit); mv.setAttribute('src', source); }
+  syncMotionUI();
+
+  clipsEl.innerHTML = '';
+  (r.cliptags || []).forEach((c, i) => {
+    const b = document.createElement('button');
+    b.textContent = c;
+    b.disabled = true; b.dataset.clip = c;
+    b.onclick = () => {
+      if (cur !== r || b.disabled) return;
+      curClip = c;
+      if (window.__ACMotion) window.__ACMotion.play(mv, c);
+      else { mv.setAttribute('animation-name', c); mv.play(); }
+    };
+    clipsEl.appendChild(b);
+  });
+
+  markCur();                                   // 只切 class
+  if (view === 'grid') setView('single');
+}
+
+/* 出现明细浮层：同一条鱼在游戏里被复用了多少次、分别在哪 */
+document.getElementById('sFreq').onclick = () => {
+  if (!cur || cur.n <= 1) return;
+  const pop = document.getElementById('pop');
+  pop.innerHTML = '<div class="ph"><b>' + esc(cur.cn || cur.name) + '</b>'
+    + ' 共出现 ' + cur.n + ' 次<button id="pclose">&times;</button></div>'
+    + '<div class="pl">' + cur.app.map(a =>
+        '<div class="pr"><span class="pf">' + esc(a[0]) + '</span>'
+        + '<span class="pk">' + esc(a[1]) + '</span>'
+        + '<span class="pa">' + esc(a[2] || '—') + '</span>'
+        + (a[3] && a[3] !== cur.cn ? '<span class="pn">' + esc(a[3]) + '</span>' : '')
+        + '</div>').join('') + '</div>';
+  pop.classList.add('on');
+  document.getElementById('pclose').onclick = () => pop.classList.remove('on');
+};
+
+/* 同型浮层：共用同一个网格的其它鱼。美术按「科」建网格、按「种」换贴图，
+   所以这一组通常就是一个科；点一下直接切到那条鱼（不在本册就跳页带上搜索词）。 */
+document.getElementById('sSib').onclick = () => {
+  if (!cur || !cur.sib || !cur.sib.length) return;
+  const pop = document.getElementById('pop');
+  const rows = cur.sib.map(s => '<div class="pr sib" data-n="' + esc(s[0]) + '" data-s="' + esc(s[3]) + '">'
+      + '<span class="pf">' + esc(s[0]) + '</span>'
+      + '<span class="pa">' + esc(s[1] || '—') + '</span>'
+      + '<span class="pn">' + '★'.repeat(s[2] || 0) + (s[3] && s[3] !== SLUG ? '  ' + esc(s[3]) : '') + '</span>'
+      + '</div>').join('');
+  pop.innerHTML = '<div class="ph"><b>' + esc(cur.mesh) + '</b>'
+    + ' 这个网格画了 ' + (cur.sib.length + 1) + ' 条鱼<button id="pclose">&times;</button></div>'
+    + '<div class="pl">' + rows + '</div>';
+  pop.classList.add('on');
+  document.getElementById('pclose').onclick = () => pop.classList.remove('on');
+  [].forEach.call(pop.querySelectorAll('.sib'), el => {
+    el.style.cursor = 'pointer';
+    el.onclick = () => {
+      const nm = el.dataset.n, sl = el.dataset.s;
+      if (sl === SLUG || !sl) {
+        const t = ROWS.filter(x => x.name === nm)[0];
+        if (t) { pop.classList.remove('on'); jumpTo(t); }
+      } else {
+        location.href = sl + '.html?q=' + encodeURIComponent(nm);
+      }
+    };
+  });
+};
+let tid = 0;
+const qEl = document.getElementById('q');
+qEl.oninput = () => {
+  document.getElementById('clr').style.display = qEl.value ? '' : 'none';
+  clearTimeout(tid);
+  tid = setTimeout(resetList, 160);
+};
+document.getElementById('clr').onclick = () => {
+  qEl.value = ''; qEl.dispatchEvent(new Event('input')); qEl.focus();
+};
+
+/* 分类 chips：按「包含该分类」计数，一条鱼可落入多个 chip
+   右半边是星级筛选（游戏内 m8），玩法和星级互斥，选一个就清另一个 */
+(function buildChips(){
+  const box = document.getElementById('chips');
+  const cnt = {};
+  ROWS.forEach(r => r.kinds.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }));
+  const order = Object.keys(cnt).sort((a, b) =>
+    (a === '地图实例') - (b === '地图实例') || cnt[b] - cnt[a]);
+  const all = document.createElement('button');
+  all.className = 'kbtn on'; all.dataset.kind = '';
+  all.textContent = '全部 ' + ROWS.length;
+  all.onclick = () => pickKind(all);
+  box.appendChild(all);
+  order.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'kbtn'; b.dataset.kind = k;
+    b.textContent = k + ' ' + cnt[k];
+    b.title = '含「' + k + '」玩法的模型 ' + cnt[k] + ' 个（一条鱼可能同时属于多种玩法）';
+    b.onclick = () => pickKind(b);
+    box.appendChild(b);
+  });
+
+  const sep = document.createElement('span');
+  sep.className = 'chipsep';
+  box.appendChild(sep);
+
+  const scnt = {};
+  ROWS.forEach(r => { if (r.star) scnt[r.star] = (scnt[r.star] || 0) + 1; });
+  [1, 2, 3, 4, 5].forEach(n => {
+    if (!scnt[n]) return;
+    const b = document.createElement('button');
+    b.className = 'kbtn star'; b.dataset.star = n;
+    b.textContent = '★'.repeat(n) + ' ' + scnt[n];
+    b.title = n + ' 星的模型 ' + scnt[n] + ' 个（Boss 恒 5 星）';
+    b.onclick = () => pickStar(b);
+    box.appendChild(b);
+  });
+
+  function pickKind(btn){ kind = btn.dataset.kind; star = 0; apply(); }
+  function pickStar(btn){ star = Number(btn.dataset.star); kind = ''; apply(); }
+  function apply(){
+    [].forEach.call(box.children, x => {
+      if (x.dataset.star) x.classList.toggle('on', Number(x.dataset.star) === star);
+      else if (x.dataset.kind !== undefined)
+        x.classList.toggle('on', (x.dataset.kind || '') === kind && !star);
+    });
+    resetList();
+    const rows = filtered();
+    if (rows.length) select(rows[0]);
+  }
+})();
+
+document.getElementById('bRotate').onclick = e => {
+  const on = mv.hasAttribute('auto-rotate');
+  if (on) mv.removeAttribute('auto-rotate'); else mv.setAttribute('auto-rotate', '');
+  e.target.classList.toggle('on', !on);
+};
+document.getElementById('bReset').onclick = () => {
+  if (window.__ACMotion) window.__ACMotion.reset(mv);
+};
+
+/* 网格模式：卡片 + 3D 都懒加载
+   root 不能传 gridEl —— 建 io 的时候它还是 display:none，
+   观察器会一直判定所有卡片不可见，缩略图永远建不出来。用视口最稳。 */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const box = en.target.querySelector('.shot');
+    if (box.firstChild) return;
+    const g = document.createElement('model-viewer');
+    g.setAttribute('src', '../fish/' + encodeURIComponent(en.target.dataset.name) + '.glb?v=' + GLBVER);
+    g.setAttribute('disable-zoom', ''); g.setAttribute('interaction-prompt', 'none');
+    g.setAttribute('shadow-intensity', '0.5'); g.setAttribute('exposure', '1.05');
+    g.setAttribute('environment-image', 'neutral');
+    g.setAttribute('camera-orbit', '90deg 78deg ' + en.target.dataset.r);
+    box.appendChild(g);
+  });
+}, { rootMargin: '320px' });
+
+let gShown = 0;
+function buildGrid(more){
+  const rows = filtered();
+  if (!more){ gridEl.innerHTML = ''; gShown = 0; }
+  const n = Math.min(48, rows.length - gShown);
+  const frag = document.createDocumentFragment();
+  const cards = [];              // appendChild(frag) 之后 frag.children 就空了，得先留一份引用
+  for (let i = gShown; i < gShown + n; i++){
+    const r = rows[i];
+    const c = document.createElement('div');
+    c.className = 'card'; c.dataset.name = r.name; c.dataset.r = r.r || 'auto';
+    c.innerHTML = '<div class="shot"></div><div class="cap"><span class="id">'
+      + esc(r.cn || r.name) + '</span><span>' + (r.n > 1 ? '×' + r.n : r.bones + '骨')
+      + '</span></div>';
+    c.onclick = () => select(r);
+    frag.appendChild(c);
+    cards.push(c);
+  }
+  gridEl.appendChild(frag);
+  cards.forEach(c => io.observe(c));
+  gShown += n;
+}
+gridEl.addEventListener('scroll', () => {
+  if (gridEl.scrollTop + gridEl.clientHeight < gridEl.scrollHeight - 300) return;
+  if (gShown < filtered().length) buildGrid(true);
+});
+
+function setView(v){
+  view = v;
+  document.getElementById('stage').style.display = v === 'single' ? '' : 'none';
+  const on = v === 'grid';
+  gridEl.classList.toggle('on', on);
+  document.getElementById('tabGrid').classList.toggle('on', on);
+  if (on) buildGrid(false);
+}
+document.getElementById('tabGrid').onclick = () => setView(view === 'grid' ? 'single' : 'grid');
+
+/* 键盘上下翻 */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const rows = filtered();
+  if (!rows.length) return;
+  let i = 0;
+  if (cur) for (let j = 0; j < rows.length; j++) if (rows[j].name === cur.name){ i = j; break; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+    e.preventDefault(); select(rows[(i + 1) % rows.length]);
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+    e.preventDefault(); select(rows[(i - 1 + rows.length) % rows.length]);
+  }
+});
+
+resetList();
+
+/* 从别的分册跳过来时带 ?q=名字，直接把搜索结果摆好并选中第一条 */
+const q0 = new URLSearchParams(location.search).get('q');
+if (q0){
+  document.getElementById('q').value = q0;
+  document.getElementById('clr').style.display = '';
+  resetList();
+  const first = filtered()[0];
+  if (first) select(first);
+} else {
+  const f0 = ROWS[0];
+  if (f0) select(f0);
+}
+</script>
+</body>
+</html>

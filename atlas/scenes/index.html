@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钓鱼发烧友 · 场景资源</title>
+<script type="module" src="../_lib/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:dark;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#0d1014;color:#e8eef5}
+*{box-sizing:border-box}body{margin:0}a{color:#70ccff}button,input,select{font:inherit;color:inherit;background:#1b2632;border:1px solid #344253;border-radius:6px;padding:7px 10px}button,a{cursor:pointer}button:hover{border-color:#70ccff}
+header{padding:18px 24px;border-bottom:1px solid #28323f}h1{font-size:22px;margin:0}header p{margin:4px 0;color:#9daabb}header a{float:right}#summary{color:#70ccff}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);height:calc(100vh - 169px)}aside{padding:14px;border-right:1px solid #28323f;display:flex;flex-direction:column;gap:9px;min-height:0}#list{overflow:auto;display:flex;flex-direction:column;gap:5px}#list button{text-align:left;flex:none}#list button.selected{background:#17334a;border-color:#70ccff}small{display:block;color:#91a0b1}main{overflow:auto;padding:18px 22px}h2{margin:0 0 7px;font-size:19px}#stage{height:min(53vh,530px);min-height:260px;background:#121a24;border:1px solid #28323f;border-radius:10px;display:grid;place-items:center;overflow:hidden}model-viewer{width:100%;height:100%;--progress-bar-color:#70ccff}#image{max-width:100%;max-height:100%;object-fit:contain;background:repeating-conic-gradient(#242c37 0% 25%,#18212c 0% 50%) 0 0/24px 24px}#audio{width:85%}#stage [hidden]{display:none}#links{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}#details,#warnings{white-space:pre-wrap;overflow-wrap:anywhere;color:#a5b2c1;font-size:12px}#warnings{color:#e6be7b;margin-top:10px}.hint{color:#91a0b1;font-size:12px;margin:6px 0}#count{color:#91a0b1}#loadStatus{color:#e6be7b}
+@media(max-width:720px){header{padding:12px 16px}h1{font-size:19px}header p{font-size:12px}.layout{grid-template-columns:1fr;height:auto}aside{border-right:0;border-bottom:1px solid #28323f}#list{max-height:180px;display:grid;grid-template-columns:1fr 1fr}main{padding:14px}#stage{height:350px}}
+</style>
+<header><a href="../index.html">返回鱼类图鉴</a><h1>钓鱼发烧友 · 场景资源</h1><p><a style="float:none" href="assembled/index.html#M_0014_01">进入场景装配：水面、天空、船与环境景物 →</a></p><p id="summary">读取资源清单…</p><p>来自已取得的游戏原包。3D 为静态资源检查，昼夜切换、动态水面、粒子、相机及后处理尚未复刻。</p><p><a style="float:none" href="catalog.json" download>下载来源清单 JSON</a> · <a style="float:none" href="README.md">提取说明</a> · <a style="float:none" href="acefishing-scenes.zip" download>下载完整场景资源 ZIP</a></p></header>
+<div class="layout"><aside>
+<select id="mode" aria-label="资源类别"><option value="scene">场景预置体</option><option value="boat">船预置体</option><option value="texture">原始贴图</option><option value="audio">环境音与音乐</option><option value="bundle">原始资源包</option></select>
+<select id="group" aria-label="资源包"><option value="">全部资源包</option></select>
+<input id="search" placeholder="搜索钓场名称、资源名或包名" aria-label="搜索资源"><span id="count"></span><div id="list"></div>
+</aside><main><h2 id="title"></h2><div id="stage"><model-viewer id="model" camera-controls shadow-intensity="0" exposure="1" camera-orbit="0deg 85deg auto" interaction-prompt="none" hidden></model-viewer><img id="image" alt="原始解码贴图" hidden><audio id="audio" controls hidden></audio><p id="empty">请选择资源</p></div>
+<p class="hint" id="hint"></p><span id="loadStatus" role="status"></span><nav id="links"></nav><div id="details"></div><div id="warnings"></div></main></div>
+<script type="module">
+const $=s=>document.querySelector(s),data=await fetch('catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+await customElements.whenDefined('model-viewer');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const s=data.summary;$('#summary').textContent=`${s.sceneBundles} 个钓场主包 · ${s.glbScenes} 个场景 · ${s.glbBoats} 个船 · ${s.textureOccurrences} 份贴图（${s.uniqueTextureRGBA} 份不同像素）· ${s.audioFiles} 个音频`;
+const bundles=new Map(data.bundles.map(b=>[b.bundle,b]));
+const maps=new Map();for(const m of data.maps){const k=m.resourceNameFromM7.toLowerCase();if(!maps.has(k))maps.set(k,[]);maps.get(k).push(m)}
+const rows=[...data.exports.slice().sort((a,b)=>a.bundle.localeCompare(b.bundle)||a.name.localeCompare(b.name)).map(r=>({...r,key:r.bundle+'/'+r.name,label:[...new Set((maps.get(r.name.toLowerCase())||[]).map(m=>m.name).filter(Boolean))].join(' / ')||r.name})),
+...data.bundles.flatMap(b=>b.textures.map(t=>({...t,kind:'texture',bundle:b.bundle,key:b.bundle+'/'+t.id,label:t.name}))),
+...data.bundles.flatMap(b=>b.audio.map(t=>({...t,kind:'audio',bundle:b.bundle,key:t.file,label:t.name}))),
+...data.bundles.map(b=>({...b,kind:'bundle',key:b.bundle,label:b.bundle}))];
+for(const b of data.bundles){const o=document.createElement('option');o.value=b.bundle;o.textContent=b.bundle;$('#group').append(o)}
+let selected=null,filtered=[];
+function draw(choose=true){const q=$('#search').value.trim().toLowerCase(),mode=$('#mode').value,group=$('#group').value;
+filtered=rows.filter(r=>r.kind===mode&&(!group||r.bundle===group)&&`${r.name||''} ${r.label} ${r.bundle}`.toLowerCase().includes(q));
+$('#count').textContent=`${filtered.length} 项`;$('#list').innerHTML=filtered.map((r,i)=>`<button data-i="${i}" class="${r===selected?'selected':''}">${esc(r.label)}<small>${esc(r.name||r.bundle)}${r.kind==='bundle'?'':` · ${esc(r.bundle)}`}</small></button>`).join('');
+$('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>show(filtered[+b.dataset.i]));if(choose&&filtered.length)show(filtered[0]);}
+function link(href,label){return `<a href="${esc(href)}" download>${esc(label)}</a>`}
+function show(r){selected=r;$('#list').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',filtered[+b.dataset.i]===r));
+$('#title').textContent=r.label;$('#loadStatus').textContent='';for(const sel of ['#model','#image','#audio','#empty'])$(sel).hidden=true;$('#audio').pause();$('#model').removeAttribute('src');$('#warnings').textContent='';let links=[],details=[],hint='';const bundle=bundles.get(r.bundle);
+links.push(link(bundle.raw,'层级与材质原始数据'),link(bundle.sourceCopy,'原始 AssetBundle'));
+if(r.kind==='scene'||r.kind==='boat'){$('#model').hidden=false;$('#model').setAttribute('src',r.glb);$('#model').alt=r.label;hint='拖动旋转，滚轮缩放。白色层可能是尚未绑定运行时贴图的层；此为预置体检查，非游戏画面还原。';links.unshift(link(r.glb,'下载 GLB'));
+details=[`资源：${r.name} · ${r.bundle}`,`${r.nodes} 个节点 · ${r.renderers} 个网格实例 · ${r.triangles} 个三角形`,`源预置体：${r.containerPaths.join(' / ')}`,`SHA256：${r.sha256}`];
+const usage=maps.get(r.name.toLowerCase())||[];if(usage.length)details.push('原 MapData.m7 同名匹配（运行时选图待查）：'+usage.map(m=>`${m.id} ${m.name||'（原字表无名）'}`).join('；'));
+const warningText=w=>w.reason.startsWith('No bound')?'原材质未绑定主贴图，运行时赋图待查':w.reason.startsWith('Lighting/')?'原光照或自定义着色器在此采用中性预览，原值已保留':w.reason.startsWith('Stored root')?'原根节点关闭；此处仅为检查显示，游戏启用条件待查':w.reason.startsWith('Custom blend')?'此材质的混合方式尚未在 GLB 预览中复刻':w.reason;
+$('#warnings').textContent=r.warnings.length?`本资源有 ${r.warnings.length} 项预览限制：`+Array.from(new Set(r.warnings.map(warningText))).join('；'):'';
+}else if(r.kind==='texture'){$('#image').hidden=false;$('#image').src=r.png;$('#image').alt=r.name;hint='直接从游戏 Texture2D 解码的 RGBA 原图；棋盘仅用于显示透明区域。';links.unshift(link(r.png,'下载原图 PNG'));details=[r.name,`${r.width} × ${r.height} · Unity TextureFormat=${r.unityFormat}`,`源对象 ID：${r.id}`,`PNG SHA256：${r.sha256}`,`RGBA SHA256：${r.rgbaSha256}`];
+}else if(r.kind==='audio'){$('#audio').hidden=false;$('#audio').src=r.file;links.unshift(link(r.file,'下载音频'));details=[r.name,`源包：${r.bundle}`,`SHA256：${r.sha256}`];hint='点击播放器试听；来源于游戏 AudioClip。';
+}else{$('#empty').hidden=false;$('#empty').textContent='已保留原包，可下载到本地检查。';details=[r.bundle,`${(r.bytes/1048576).toFixed(2)} MB · 原随包 hash 清单匹配`,JSON.stringify(r.counts),`SHA256：${r.sha256}`];}
+$('#hint').textContent=hint;$('#links').innerHTML=links.join('');$('#details').textContent=details.join('\n');history.replaceState(null,'','#'+encodeURIComponent(r.key));}
+$('#model').addEventListener('error',()=>{$('#loadStatus').textContent='3D 加载失败；请检查本地服务和文件。'});
+$('#mode').onchange=()=>draw();$('#group').onchange=()=>draw();$('#search').oninput=()=>draw();
+const initial=decodeURIComponent(location.hash.slice(1)),wanted=rows.find(r=>r.key===initial);if(wanted)$('#mode').value=wanted.kind;draw(!wanted);if(wanted)show(wanted);
+</script>
+</html>

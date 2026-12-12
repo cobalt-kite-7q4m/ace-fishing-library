@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ace Fishing · 鱼模型档案</title>
+<script type="module" src="./_lib/model-viewer.min.js"></script>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a3542;
+    --tx:#e6edf3; --tx2:#8b98a5; --accent:#4cc2ff; --accent2:#f7b955;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
+    font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+  #app{display:flex;height:100%}
+  aside{width:320px;flex:0 0 320px;display:flex;flex-direction:column;
+    background:var(--panel);border-right:1px solid var(--line)}
+  .brand{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .brand h1{margin:0;font-size:15px;letter-spacing:.3px}
+  .brand p{margin:4px 0 0;font-size:12px;color:var(--tx2)}
+  .search{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .search input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);
+    background:var(--bg);color:var(--tx);font-size:13px;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;padding:6px 0;border-radius:7px;border:1px solid var(--line);
+    background:transparent;color:var(--tx2);font-size:12px;cursor:pointer}
+  .tabs button.on{background:var(--panel2);color:var(--accent);border-color:#31465c}
+  #list{flex:1;overflow-y:auto;padding:6px}
+  .item{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;cursor:pointer}
+  .item:hover{background:var(--panel2)}
+  .item.on{background:#12324a;box-shadow:inset 2px 0 0 var(--accent)}
+  .item .id{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+  .item .nm{font-size:13px;line-height:1.25}
+  .item .id2{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--tx2);margin-top:1px}
+  .item .sub{margin-left:auto;font-size:11px;color:var(--tx2);font-variant-numeric:tabular-nums}
+  .item.prop .id{color:var(--accent2)}
+  main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+  #stage{flex:1;position:relative;background:
+    radial-gradient(70% 60% at 50% 35%,#1b2430 0%,#0e1116 70%)}
+  #mv{width:100%;height:100%;--poster-color:transparent;background:transparent}
+  .hud{position:absolute;left:16px;top:14px;pointer-events:none}
+  .hud .name{font-family:ui-monospace,Consolas,monospace;font-size:19px;font-weight:600}
+  .hud .mesh{font-size:12px;color:var(--tx2);margin-top:2px}
+  .ctl{position:absolute;right:16px;top:14px;display:flex;gap:6px}
+  .ctl button{padding:6px 10px;border-radius:7px;border:1px solid var(--line);
+    background:rgba(22,27,34,.85);color:var(--tx2);font-size:12px;cursor:pointer}
+  .ctl button.on{color:var(--accent);border-color:#31465c}
+  #clips{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
+  #clips button{padding:5px 12px;border-radius:20px;border:1px solid var(--line);
+    background:rgba(22,27,34,.85);color:var(--tx2);font-size:12px;cursor:pointer}
+  #clips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+  #stats{display:flex;gap:0;border-top:1px solid var(--line);background:var(--panel)}
+  #stats div{flex:1;padding:9px 12px;border-right:1px solid var(--line);
+    font-size:11px;color:var(--tx2)}
+  #stats div:last-child{border-right:0}
+  #stats b{display:block;color:var(--tx);font-size:15px;font-weight:600;
+    font-variant-numeric:tabular-nums}
+  /* 网格模式 */
+  #grid{display:none;flex:1;overflow-y:auto;padding:16px;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;align-content:start}
+  #grid.on{display:grid}
+  #grid.off{display:none}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    overflow:hidden;cursor:pointer}
+  .card:hover{border-color:#31465c}
+  .card .shot{height:140px;background:#11161c;position:relative}
+  .card .shot model-viewer{width:100%;height:100%;--poster-color:transparent}
+  .card .cap{padding:7px 9px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;
+    display:flex;justify-content:space-between;gap:6px}
+  .card .cap span{color:var(--tx2);font-family:inherit}
+  .empty{padding:24px;color:var(--tx2);font-size:13px;text-align:center}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#2a3542;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="brand">
+      <h1>Ace Fishing · 鱼模型档案</h1>
+      <p id="count"></p>
+    </div>
+    <div class="search"><input id="q" placeholder="搜索：编号 / 网格名 / 骨骼数" autocomplete="off"></div>
+    <div class="tabs">
+      <button id="tabFish" class="on">鱼</button>
+      <button id="tabAll">全部</button>
+      <button id="tabGrid">网格</button>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <div id="stage">
+      <model-viewer id="mv" camera-controls interaction-prompt="none"
+        camera-orbit="90deg 78deg auto"
+        shadow-intensity="0.75" exposure="1.05" environment-image="neutral"
+        touch-action="pan-y" auto-rotate-delay="0"></model-viewer>
+      <div class="hud">
+        <div class="name" id="hName">—</div>
+        <div class="mesh" id="hMesh"></div>
+      </div>
+      <div class="ctl">
+        <button id="bRotate">环绕</button>
+        <button id="bReset">复位</button>
+      </div>
+      <div id="clips"></div>
+    </div>
+    <div id="grid"></div>
+    <div id="stats">
+      <div>顶点<b id="sVert">—</b></div>
+      <div>三角面<b id="sTri">—</b></div>
+      <div>骨骼<b id="sBone">—</b></div>
+      <div>动画<b id="sClip">—</b></div>
+      <div>贴图<b id="sTex" style="font-size:12px">—</b></div>
+      <div>产地<b id="sArea" style="font-size:12px">—</b></div>
+      <div>来源包<b id="sSrc" style="font-size:12px">—</b></div>
+    </div>
+  </main>
+</div>
+
+<script id="catalog" type="application/json">__DATA__</script>
+<script>
+const CATALOG = JSON.parse(document.getElementById('catalog').textContent);
+const mv = document.getElementById('mv');
+const listEl = document.getElementById('list');
+const gridEl = document.getElementById('grid');
+const clipsEl = document.getElementById('clips');
+
+let mode = 'fish';            // fish | all
+let view = 'single';          // single | grid
+let cur = null;
+let curClip = null;
+
+const isFish = n => n.indexOf('feb_fi_') === 0;
+const fishN = CATALOG.filter(r => isFish(r.name)).length;
+
+document.getElementById('count').textContent =
+  `${fishN} 条鱼 · ${CATALOG.length - fishN} 件道具 · 名称取自解密后的 data.txt`;
+
+function fmt(n){ return n.toLocaleString('en-US'); }
+
+function filtered(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  return CATALOG.filter(r => {
+    if (mode === 'fish' && !isFish(r.name)) return false;
+    if (!q) return true;
+    return (r.name + ' ' + (r.cn||'') + ' ' + (r.fid||'') + ' ' + (r.mesh||'') + ' ' + (r.area||'') + ' ' + r.bones).toLowerCase().includes(q);
+  });
+}
+
+function renderList(){
+  const rows = filtered();
+  listEl.innerHTML = '';
+  if (!rows.length){ listEl.innerHTML = '<div class="empty">没有匹配的模型</div>'; return; }
+  const frag = document.createDocumentFragment();
+  rows.forEach(r => {
+    const d = document.createElement('div');
+    d.className = 'item' + (isFish(r.name) ? '' : ' prop') + (cur && cur.name === r.name ? ' on' : '');
+    const nm = r.cn ? `<div class="nm">${r.cn}</div><div class="id2">${r.name}</div>`
+                    : `<div class="id">${r.name}</div>`;
+    d.innerHTML = `${nm}<span class="sub">${r.bones}骨 · ${r.verts}v</span>`;
+    d.onclick = () => select(r);
+    frag.appendChild(d);
+  });
+  listEl.appendChild(frag);
+}
+
+function select(r){
+  cur = r; curClip = null;
+  document.getElementById('hName').textContent = r.cn || r.name;
+  document.getElementById('hMesh').textContent =
+    [r.name, r.mesh, r.area].filter(Boolean).join('  ·  ');
+  document.getElementById('sVert').textContent = fmt(r.verts);
+  document.getElementById('sTri').textContent = fmt(r.tris);
+  document.getElementById('sBone').textContent = r.bones;
+  document.getElementById('sClip').textContent = r.clips;
+  document.getElementById('sTex').textContent = r.tex || '—';
+  document.getElementById('sSrc').textContent = r.src || '—';
+  document.getElementById('sArea').textContent = r.area || '—';
+
+  const rad = r.r ? String(r.r) : 'auto';
+  mv.setAttribute('camera-orbit', '90deg 78deg ' + rad);
+  mv.setAttribute('src', './fish/' + encodeURIComponent(r.name) + '.glb');
+  mv.removeAttribute('animation-name');
+  const clips = r.cliptags || [];
+  clipsEl.innerHTML = '';
+  if (clips.length){
+    clips.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.textContent = c;
+      b.onclick = () => {
+        curClip = c;
+        mv.setAttribute('animation-name', c);
+        mv.play();
+        [...clipsEl.children].forEach((x, j) => x.classList.toggle('on', j === i));
+      };
+      clipsEl.appendChild(b);
+    });
+  }
+  renderList();
+  if (view === 'grid') setView('single');
+}
+
+document.getElementById('q').oninput = renderList;
+document.getElementById('tabFish').onclick = () => {
+  mode = 'fish'; document.getElementById('tabFish').classList.add('on');
+  document.getElementById('tabAll').classList.remove('on'); renderList();
+};
+document.getElementById('tabAll').onclick = () => {
+  mode = 'all'; document.getElementById('tabAll').classList.add('on');
+  document.getElementById('tabFish').classList.remove('on'); renderList();
+};
+document.getElementById('bRotate').onclick = e => {
+  const on = mv.hasAttribute('auto-rotate');
+  if (on) mv.removeAttribute('auto-rotate'); else mv.setAttribute('auto-rotate','');
+  e.target.classList.toggle('on', !on);
+};
+document.getElementById('bReset').onclick = () => {
+  mv.cameraOrbit = '90deg 78deg ' + (cur && cur.r ? cur.r : 'auto');
+  mv.cameraTarget = 'auto';
+  mv.fieldOfView = '30deg';
+};
+
+/* ---------- 网格模式：滚动到哪里才实例化 ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    const card = en.target, box = card.querySelector('.shot');
+    if (en.isIntersecting && !box.firstChild){
+      const g = document.createElement('model-viewer');
+      g.setAttribute('src', './fish/' + encodeURIComponent(card.dataset.name) + '.glb');
+      g.setAttribute('disable-zoom',''); g.setAttribute('interaction-prompt','none');
+      g.setAttribute('shadow-intensity','0.5'); g.setAttribute('exposure','1.05');
+      g.setAttribute('environment-image','neutral');
+      g.setAttribute('camera-orbit','90deg 78deg ' + card.dataset.r);
+      box.appendChild(g);
+    }
+  });
+}, { root: gridEl, rootMargin: '300px' });
+
+function buildGrid(){
+  gridEl.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  filtered().forEach(r => {
+    const c = document.createElement('div');
+    c.className = 'card'; c.dataset.name = r.name; c.dataset.r = r.r || 'auto';
+    c.innerHTML = `<div class="shot"></div>
+      <div class="cap"><span class="id">${r.cn||r.name}</span><span>${r.bones}骨</span></div>`;
+    c.onclick = () => select(r);
+    frag.appendChild(c);
+  });
+  gridEl.appendChild(frag);
+  gridEl.querySelectorAll('.card').forEach(c => io.observe(c));
+}
+
+function setView(v){
+  view = v;
+  document.getElementById('stage').style.display = v === 'single' ? '' : 'none';
+  document.getElementById('clips').style.display = v === 'single' ? '' : 'none';
+  gridEl.classList.toggle('on', v === 'grid');
+  document.getElementById('tabGrid').classList.toggle('on', v === 'grid');
+  if (v === 'grid') buildGrid();
+}
+document.getElementById('tabGrid').onclick = () => setView(view === 'grid' ? 'single' : 'grid');
+
+/* 键盘翻页 */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const rows = filtered();
+  if (!rows.length) return;
+  let i = rows.findIndex(r => cur && r.name === cur.name);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); select(rows[(i + 1 + rows.length) % rows.length]); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); select(rows[(i - 1 + rows.length) % rows.length]); }
+});
+
+renderList();
+const first = CATALOG.find(r => isFish(r.name)) || CATALOG[0];
+if (first) select(first);
+</script>
+</body>
+</html>

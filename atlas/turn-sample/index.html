@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鱼类左右转样片 · 钓鱼发烧友</title>
+<style>
+  :root {color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0b121b;color:#edf5fc;--muted:#a2b6c9;--line:#314659;--accent:#7fe0cd}
+  * {box-sizing:border-box}
+  body {margin:0}
+  main {max-width:1100px;margin:auto;padding:24px clamp(14px,4vw,42px) 40px}
+  a {color:var(--accent)}
+  header {display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:11px 0 18px}
+  h1 {font-size:clamp(25px,5vw,38px);margin:8px 0 7px;letter-spacing:.02em}
+  p {color:var(--muted);margin:0;line-height:1.55}
+  .stage {position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+    background:radial-gradient(circle,#a0b9c22d 1px,transparent 1.5px) 0 0/36px 36px,
+               radial-gradient(ellipse at 50% 38%,#233d4c,#101b2a 75%)}
+  model-viewer {display:block;width:100%;height:clamp(315px,57vh,575px);--poster-color:transparent}
+  .inset {width:clamp(86px,19vw,148px);position:absolute;left:12px;bottom:12px;pointer-events:none;padding:8px;border:1px solid #3a5262;border-radius:10px;background:#0c1925e8}
+  .inset span {display:block;color:var(--muted);font-size:12px;text-align:center}
+  canvas {width:100%;height:auto;display:block;margin-top:4px}
+  .toolbar,.timeline {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button,.file {padding:8px 13px;border-radius:8px;border:1px solid var(--line);color:#edf5fc;background:#172737;font:inherit;cursor:pointer;text-decoration:none}
+  button[aria-pressed="true"] {background:#23493f;border-color:#53a992;color:#eafff6}
+  button:disabled {opacity:.45;cursor:wait}
+  button:focus-visible,a:focus-visible,input:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+  .timeline input {flex:1;min-width:100px;accent-color:var(--accent)}
+  #timer {min-width:6em;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px}
+  .hint {margin-top:14px;font-size:14px}
+  .models {margin:0 0 16px;display:grid;gap:10px;grid-template-columns:1fr 1.6fr}
+  .models label,#pendingLabel {display:grid;gap:6px;color:var(--muted);font-size:14px}
+  .models :is(input,select),#pendingFilter {width:100%;min-width:0;color:#edf5fc;background:#172737;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+  .navigation {display:flex;flex-wrap:wrap;gap:10px 18px}
+  .turn-setting {margin-left:3px;color:var(--muted)}
+  .turn-setting select {margin-left:6px;padding:6px;color:#edf5fc;background:#172737;border:1px solid var(--line);border-radius:8px;font:inherit}
+  details {border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+  summary {cursor:pointer}
+  #pendingLabel {max-width:25rem;margin:12px 0}
+  #pendingList {padding-left:20px;color:var(--muted);line-height:1.6;max-height:19rem;overflow:auto}
+  #pendingList strong {color:#edf5fc}
+  @media(max-width:550px) {main {padding-top:12px} .toolbar button,.file {padding:7px 9px;font-size:14px}}
+</style>
+<script type="module" src="preview.js?v=12"></script>
+</head>
+<body>
+<main>
+  <nav class="navigation" aria-label="样片导航">
+    <a href="../index.html">‹ 图鉴总览</a>
+    <a id="fleetLink" href="?fleet=1">全鱼库转向</a>
+    <a href="cruise/index.html">连续游动样片</a>
+    <a id="freeSwimLink" href="cruise/direction.html">三维自由游动</a>
+    <a id="modeLink" href="?pilot=1">多角度与鲸豚样片</a>
+  </nav>
+  <header>
+    <div>
+      <h1 id="title">鱼类左右转样片</h1>
+      <p id="caption">基于原版游姿制作的宽弧转向。可切换原版游动对照。</p>
+      <p id="libraryStatus" hidden></p>
+    </div>
+    <a class="file" id="modelDownload" href="斑马鱼_自制左右转.glb" download>下载当前 GLB</a>
+  </header>
+  <div class="models">
+    <label>搜索已适配模型<input id="modelFilter" type="search" placeholder="鱼名或模型编号" disabled></label>
+    <label>选择预览模型<select id="modelPicker" disabled><option>斑马鱼（样片）</option></select></label>
+  </div>
+  <div class="stage">
+    <model-viewer id="fish" alt="斑马鱼动作预览" camera-controls disable-pan
+      interaction-prompt="none" animation-crossfade-duration="0" shadow-intensity="0"
+      field-of-view="32deg" min-field-of-view="32deg" max-field-of-view="32deg"
+      exposure="1.15" loading="eager" touch-action="pan-y"></model-viewer>
+    <div class="inset" id="trajectory" hidden>
+      <span>俯视游线</span><canvas id="path" width="240" height="196" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <div class="row">
+    <div class="toolbar" id="actions" role="group" aria-label="选择动作">
+      <button data-action="ani_swim" aria-pressed="false" disabled>原版游动</button>
+      <button data-action="custom_turn_left" aria-pressed="true" disabled>宽弧左转</button>
+      <button data-action="custom_turn_right" aria-pressed="false" disabled>宽弧右转</button>
+      <label id="angleLabel" class="turn-setting" hidden>转角<select id="anglePicker" disabled></select></label>
+      <label id="turnLabel" class="turn-setting" hidden>路线<select id="turnPicker" disabled>
+        <option value="wide">宽弧</option>
+        <option id="quickOption" value="quick">轻侧弯快转</option>
+      </select></label>
+    </div>
+    <div class="toolbar" id="views" role="group" aria-label="选择观察角度">
+      <button data-view="angled" aria-pressed="true" disabled>斜上方</button>
+      <button data-view="top" aria-pressed="false" disabled>正上方</button>
+      <button data-view="close" aria-pressed="false" disabled>近看鱼身</button>
+    </div>
+  </div>
+  <div class="timeline">
+    <button id="play" disabled>播放</button>
+    <button id="replay" disabled>重播</button>
+    <button id="slow" aria-pressed="false" disabled>半速</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="动作进度" disabled>
+    <output id="timer">0.00 秒</output>
+  </div>
+  <p class="hint" id="status" role="status">正在载入斑马鱼…</p>
+  <details id="pending" hidden>
+    <summary id="pendingSummary">待单独评估的模型</summary>
+    <label id="pendingLabel">搜索待评估模型<input id="pendingFilter" type="search" placeholder="鱼名或模型编号"></label>
+    <p id="pendingMatches" class="hint" role="status"></p>
+    <ul id="pendingList"></ul>
+  </details>
+</main>
+</body>
+</html>

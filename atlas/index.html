@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Ace Fishing · 鱼模型档案</title>
+<style>
+:root{
+  --bg:#0d1014; --panel:#141922; --panel2:#1b222c; --line:#252f3b;
+  --tx:#e8eef5; --tx2:#8794a3; --tx3:#5d6875;
+  --accent:#4cc2ff; --accent2:#f7b955; --ok:#4ade80;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
+  font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 总览页 ---------- */
+.hero{padding:26px 32px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:22px;letter-spacing:.5px}
+.hero .sub{margin:6px 0 0;color:var(--tx2);font-size:12.5px}
+.hero .kpis{display:flex;gap:26px}
+.hero .kpi{text-align:right}
+.hero .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.hero .kpi span{font-size:11px;color:var(--tx3)}
+.wrap{height:calc(100% - 92px);overflow-y:auto;padding:22px 32px 40px}
+/* 印章说明条 */
+.stampbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px 14px;margin-bottom:16px}
+.stampbox h2{margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:.3px}
+.stampbox p{margin:0 0 12px;font-size:12px;line-height:1.75;color:var(--tx2)}
+.stampbox p code{font:11.5px ui-monospace,Consolas,monospace;color:#d9b45c;
+  background:#1d2733;padding:1px 5px;border-radius:4px}
+.slist{display:flex;flex-wrap:wrap;gap:18px}
+.slist figure{margin:0;display:flex;align-items:center;gap:9px}
+.slist img{width:54px;height:54px;object-fit:contain;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+.slist figcaption{font-size:11.5px;color:var(--tx2);line-height:1.5}
+.slist figcaption b{display:block;font-size:12px;color:var(--tx);letter-spacing:.4px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.mcard{display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:15px 16px 13px;transition:.15s;position:relative;overflow:hidden}
+.mcard:hover{border-color:#33506b;background:var(--panel2);transform:translateY(-2px)}
+.mcard .no{font:600 11px ui-monospace,Consolas,monospace;color:var(--tx3);letter-spacing:1px}
+.mcard h3{margin:8px 0 3px;font-size:17px;font-weight:600}
+.mcard .areas{font-size:11.5px;color:var(--tx3);line-height:1.45;min-height:32px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mcard .nums{display:flex;gap:14px;margin-top:11px;font-size:11px;color:var(--tx2);
+  font-variant-numeric:tabular-nums}
+.mcard .nums b{color:var(--tx);font-size:13px}
+.bar{display:flex;height:5px;margin-top:11px;border-radius:3px;overflow:hidden;background:#1a222c}
+.bar i{height:100%}
+.mcard .lk{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.mcard .lk span{font-size:10.5px;padding:2px 7px;border-radius:20px;background:#1d2733;color:var(--tx2)}
+.mcard .arrow{position:absolute;right:14px;top:14px;color:var(--tx3);font-size:15px;
+  transition:.15s}
+.mcard:hover .arrow{color:var(--accent);transform:translateX(3px)}
+
+/* ---------- 详情页 ---------- */
+#app{display:flex;height:100%}
+aside{width:330px;flex:0 0 330px;display:flex;flex-direction:column;
+  background:var(--panel);border-right:1px solid var(--line)}
+.brand{padding:13px 16px 11px;border-bottom:1px solid var(--line)}
+.brand .top{display:flex;align-items:center;gap:8px}
+.brand .back{font-size:12px;color:var(--tx2);padding:3px 9px;border-radius:6px;
+  border:1px solid var(--line);white-space:nowrap;transition:.12s}
+.brand .back:hover{color:var(--accent);border-color:#31465c}
+.brand h1{margin:0;font-size:15px;font-weight:600;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .areas{margin:7px 0 0;font-size:11.5px;color:var(--tx3);line-height:1.5;
+  max-height:30px;overflow:hidden}
+.brand .count{margin:4px 0 0;font-size:11px;color:var(--tx2)}
+.search{padding:9px 12px 8px;border-bottom:1px solid var(--line);position:relative}
+.search input{width:100%;padding:7px 28px 7px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--tx);font-size:13px;outline:none;transition:.12s}
+.search input:focus{border-color:var(--accent)}
+.search .clr{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  color:var(--tx3);cursor:pointer;font-size:15px;line-height:1;display:none}
+.search .clr:hover{color:var(--tx)}
+.chips{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);
+  overflow-x:auto;flex:0 0 auto}
+.chips::-webkit-scrollbar{height:0}
+.chips button{flex:0 0 auto;padding:4px 10px;border-radius:20px;border:1px solid var(--line);
+  background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer;white-space:nowrap;
+  transition:.12s}
+.chips button:hover{color:var(--tx)}
+.chips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+.chipsep{flex:0 0 1px;align-self:stretch;margin:2px 3px;background:var(--line)}
+.chips button.star{letter-spacing:1px}
+.chips button.star.on{background:#3a2f13;color:#d9b45c;border-color:#7a6327}
+#list{flex:1;overflow-y:auto;padding:5px;overscroll-behavior:contain}
+.item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  cursor:pointer;border:1px solid transparent}
+.item:hover{background:var(--panel2)}
+.item.on{background:#12324a;border-color:#2a5f83}
+.item .txt{min-width:0;flex:1}
+.item .nm{font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .id2{font:10.5px ui-monospace,Consolas,monospace;color:var(--tx3);margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .rt{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.item .tag{flex:0 0 auto;font-size:10.5px;padding:2px 7px;border-radius:20px;
+  background:#1d2733;color:var(--tx2);white-space:nowrap}
+.item .tag.常规{color:#8fd0ff}
+.item .tag.隐藏鱼{color:#a5e8b0}
+.item .tag.狂暴{color:#ff9d7a}
+.item .tag.深海裂缝,.item .tag.裂缝Boss{color:#7cc7ff}
+.item .tag.鱼神{color:var(--accent2)}
+.item .tag.地图实例{color:#6b7787}
+.item .sub{flex:0 0 auto;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+/* 印章：游戏里钓上鱼时盖的章（InGameLang01Material 图集），ac_stamps.py 切出来的 */
+.item .stamp{flex:0 0 auto;width:31px;height:31px;object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.more{padding:12px;text-align:center;color:var(--tx3);font-size:12px}
+.empty{padding:26px 16px;color:var(--tx2);font-size:13px;text-align:center;line-height:1.6}
+
+main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+#stage{flex:1;position:relative;background:
+  radial-gradient(72% 62% at 50% 34%,#1a2330 0%,#0d1014 72%)}
+#mv{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.hud{position:absolute;left:18px;top:15px;pointer-events:none;max-width:52%}
+.hud .name{font-size:21px;font-weight:600;letter-spacing:.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* HUD 左上角的大印章 */
+.hud .top{display:flex;align-items:flex-start;gap:11px}
+.hud .stamp{width:76px;height:76px;object-fit:contain;flex:0 0 auto;margin-top:-6px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.hud .stamp[hidden]{display:none}
+.hud .mesh{margin-top:3px;font:11.5px ui-monospace,Consolas,monospace;color:var(--tx2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .ko{margin-top:2px;font-size:13px;color:#d9b45c;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 主渔场：一条鱼只写一个，比 rows 里的 maps 列表直接 */
+.hud .area{margin-top:4px;font-size:12.5px;color:var(--accent);letter-spacing:.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .area::before{content:"渔场 · ";color:var(--tx3)}
+.hud .area:empty{display:none}
+.hud .kinds{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.hud .kinds span{font-size:10.5px;padding:2px 8px;border-radius:20px;
+  background:rgba(76,194,255,.13);color:var(--accent)}
+/* 星级：游戏内 FishData.m8，1~5，Boss 恒 5 */
+.st{color:#d9b45c;letter-spacing:1px;font-size:10.5px;white-space:nowrap}
+.hud .st{display:block;margin-top:6px;font-size:13px;letter-spacing:2px}
+.item .nm .st{margin-left:6px}
+.ctl{position:absolute;right:16px;top:15px;display:flex;gap:6px}
+.ctl button{padding:6px 11px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer;transition:.12s}
+.ctl button:hover{color:var(--tx);border-color:#31465c}
+.ctl button.on{color:var(--accent);border-color:#2f6c92;background:rgba(18,50,74,.9)}
+#clips{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:70%}
+#clips button{padding:5px 12px;border-radius:20px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer;transition:.12s}
+#clips button:hover{color:var(--tx)}
+#clips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+.nav{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+.nav button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer}
+.nav button:hover{color:var(--accent)}
+#stats{display:flex;flex:0 0 auto;border-top:1px solid var(--line);background:var(--panel)}
+#stats div{flex:1;padding:8px 12px;border-right:1px solid var(--line);
+  font-size:10.5px;color:var(--tx3);min-width:0}
+#stats div:last-child{border-right:0}
+/* 按内容长度分配宽度，免得产地/包名被截成一串省略号 */
+#stats div:nth-child(5){flex:.72}
+#stats div:nth-child(6){flex:.72}
+#stats div:nth-child(7){flex:1.6}
+#stats div:nth-child(8){flex:1.15}
+#stats b{display:block;color:var(--tx);font-size:14px;font-weight:600;margin-top:1px;
+  font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stats b.lnk{color:var(--accent);cursor:pointer;text-decoration:underline dotted;
+  text-underline-offset:2px}
+#stats b.lnk:hover{color:#7dd3fc}
+
+/* 出现明细浮层：同一条鱼在游戏里被复用了多少次、分别在哪 */
+.pop{position:absolute;right:16px;bottom:50px;width:440px;max-height:54%;display:none;
+  background:rgba(16,21,28,.97);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.55);z-index:6}
+.pop.on{display:block}
+.pop .ph{padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;
+  display:flex;align-items:center;gap:7px;color:var(--tx2)}
+.pop .ph b{color:var(--tx);font-size:13.5px}
+.pop .ph button{margin-left:auto;background:none;border:0;color:var(--tx3);
+  font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.pop .ph button:hover{color:var(--tx)}
+.pop .pl{overflow-y:auto;max-height:calc(100% - 40px);padding:4px}
+.pop .pr{display:flex;gap:8px;padding:4px 8px;font-size:11.5px;border-radius:6px}
+.pop .pr:hover{background:var(--panel2)}
+.pop .pf{font:11px ui-monospace,Consolas,monospace;color:var(--accent);
+  flex:0 0 96px;overflow:hidden;text-overflow:ellipsis}
+.pop .pk{color:var(--tx2);flex:0 0 56px}
+.pop .pa{color:var(--tx3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop .pn{color:var(--tx2);flex:0 1 auto;max-width:44%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.tip{position:absolute;left:18px;bottom:14px;font-size:11px;color:var(--tx3);pointer-events:none}
+
+/* 网格模式 */
+#grid{display:none;flex:1;overflow-y:auto;padding:16px;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  /* 行高必须 max-content：默认 auto 在这里被算成容器高度均分的残值（实测 69px），
+     卡片（164px）会纵向压到相邻行上 */
+  grid-auto-rows:max-content;
+  gap:13px;align-content:start}
+#grid.on{display:grid}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;cursor:pointer;transition:.12s;
+  /* grid 项默认 align-self:stretch，配合 overflow:hidden 会把卡片高度压成行高，
+     里面的 132px 缩略图整块被裁掉 —— 必须 start 让它按内容撑开 */
+  align-self:start}
+.card:hover{border-color:#33506b}
+.card .shot{height:132px;background:#10151c;position:relative}
+.card .shot model-viewer{width:100%;height:100%;--poster-color:transparent}
+.card .cap{padding:7px 9px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.card .cap .id{font:11.5px ui-monospace,Consolas,monospace;color:var(--tx);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .cap span{color:var(--tx3);font-size:10.5px;flex:0 0 auto}
+
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#2a3542;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#3a4756}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div>
+    <h1>Ace Fishing · 鱼模型档案</h1>
+    <p class="sub">数据源：真机资源快照 patch_asset_2021357_1 · 官方 FishData 表 · 名称取自本地化表 font5.txt</p>
+    <p class="sub">已按模型去重：4446 条 FishData 引用聚合为 816 个模型，同一模型的多张地图/多种玩法收在各自主档里</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>816</b><span>鱼种</span></div>
+    <div class="kpi"><b>4446</b><span>原始引用</span></div>
+    <div class="kpi"><b>58</b><span>渔场</span></div>
+    <div class="kpi"><b>16</b><span>分册</span></div>
+  </div>
+</div>
+<div class="wrap"><nav class="stampbox" aria-label="动作预览"><a href="turn-sample/cruise/direction.html">三维自由游动</a> · <a href="turn-sample/index.html?fleet=1">全鱼库转向样片</a></nav><div class="stampbox" id="sceneCollection">
+  <h2><a href="scenes/assembled/index.html#M_8100_07">场景装配：昼夜、光照与粒子 →</a></h2>
+  <p>73 个场景 · <a href="scenes/assembled/index.html?v=20261029e#M_0012_02">原机位左右转头</a> · <a href="scenes/assembled/index.html?v=20261029e#M_0013_03">13-3 云雾叠层修正</a> · 14-1 倒悬金字塔 · 蜃景海峡亮环黑洞。<a href="scenes/index.html">原始资源与完整下载</a>；环境光、Noise/Trail、后处理和实机对照仍待核实。</p>
+</div><div class="stampbox">
+  <h2>游戏内的「印章」 <a href="stamps.html">查看全部 12 枚原图 →</a></h2>
+  <p>SPECIAL FISH 对应四星及以上。目录中的 Boss 仅展示 BOSS 章。BIG FISH、NEW FISH、NEW RECORD 随本次捕获结果出现，收藏页可逐张保存原图。</p>
+  <div class="slist"><figure><img src="_lib/stamp/boss.png" alt="BOSS"><figcaption><b>BOSS</b>钓点 / 裂缝 Boss</figcaption></figure><figure><img src="_lib/stamp/hidden.png" alt="HIDDEN"><figcaption><b>HIDDEN</b>隐藏鱼</figcaption></figure><figure><img src="_lib/stamp/wild.png" alt="WILD"><figcaption><b>WILD</b>野生鱼</figcaption></figure><figure><img src="_lib/stamp/worldfish.png" alt="WORLD FISH"><figcaption><b>WORLD FISH</b>世界鱼</figcaption></figure><figure><img src="_lib/stamp/secret.png" alt="SECRET"><figcaption><b>SECRET</b>秘密钓场</figcaption></figure><figure><img src="_lib/stamp/special.png" alt="SPECIAL FISH"><figcaption><b>SPECIAL FISH</b>四星及以上</figcaption></figure><figure><img src="_lib/stamp/bigfish.png" alt="BIG FISH"><figcaption><b>BIG FISH</b>本次捕获的大鱼</figcaption></figure><figure><img src="_lib/stamp/newfish.png" alt="NEW FISH"><figcaption><b>NEW FISH</b>首次捕获</figcaption></figure><figure><img src="_lib/stamp/newrecord.png" alt="NEW RECORD"><figcaption><b>NEW RECORD</b>刷新纪录</figcaption></figure></div>
+</div><div class="mgrid"><a class="mcard" href="pages/m0001.html">
+  <div class="no">M_0001</div>
+  <h3>夏威夷</h3>
+  <div class="areas">夏威夷 · 怀基基海滩 · 恐龙湾 · 捕鲸镇海滩</div>
+  <div class="nums"><div><b>42</b> 鱼种</div><div><b>7</b> 玩法</div>
+    <div><b>184</b> 引用</div></div>
+  <div class="bar"><i style="width:30.43%;background:#4cc2ff" title="常规 42"></i><i style="width:30.43%;background:#f7b955" title="月长石 42"></i><i style="width:28.99%;background:#4ade80" title="深海裂缝 40"></i><i style="width:4.35%;background:#c084fc" title="漂流 6"></i><i style="width:2.17%;background:#fb7185" title="蜃景 3"></i><i style="width:2.17%;background:#38bdf8" title="地图实例 3"></i></div>
+  <div class="lk"><span>常规 42</span><span>月长石 42</span><span>深海裂缝 40</span><span>漂流 6</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0002.html">
+  <div class="no">M_0002</div>
+  <h3>米尼通卡湖</h3>
+  <div class="areas">米尼通卡湖 · 苏必利尔湖 · 夏威夷大岛 · 米尼通卡海滩</div>
+  <div class="nums"><div><b>44</b> 鱼种</div><div><b>7</b> 玩法</div>
+    <div><b>218</b> 引用</div></div>
+  <div class="bar"><i style="width:28.38%;background:#4cc2ff" title="常规 42"></i><i style="width:28.38%;background:#f7b955" title="月长石 42"></i><i style="width:27.03%;background:#4ade80" title="深海裂缝 40"></i><i style="width:10.81%;background:#c084fc" title="狂暴 16"></i><i style="width:2.03%;background:#fb7185" title="黄金鱼·b 3"></i><i style="width:2.03%;background:#38bdf8" title="黄金鱼·f 3"></i></div>
+  <div class="lk"><span>常规 42</span><span>月长石 42</span><span>深海裂缝 40</span><span>狂暴 16</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0003.html">
+  <div class="no">M_0003</div>
+  <h3>马里亚纳海域</h3>
+  <div class="areas">马里亚纳海域 · 挑战者深渊 · 菲律宾海 · 太平洋</div>
+  <div class="nums"><div><b>59</b> 鱼种</div><div><b>13</b> 玩法</div>
+    <div><b>264</b> 引用</div></div>
+  <div class="bar"><i style="width:24.59%;background:#4cc2ff" title="常规 45"></i><i style="width:24.59%;background:#f7b955" title="月长石 45"></i><i style="width:23.50%;background:#4ade80" title="深海裂缝 43"></i><i style="width:8.74%;background:#c084fc" title="狂暴 16"></i><i style="width:4.92%;background:#fb7185" title="隐藏鱼 9"></i><i style="width:2.73%;background:#38bdf8" title="蜃景 5"></i></div>
+  <div class="lk"><span>常规 45</span><span>月长石 45</span><span>深海裂缝 43</span><span>狂暴 16</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0004.html">
+  <div class="no">M_0004</div>
+  <h3>亚马逊河</h3>
+  <div class="areas">亚马逊河 · 亚马逊三角洲 · 亚马逊河干流 · 尼格罗河</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>12</b> 玩法</div>
+    <div><b>254</b> 引用</div></div>
+  <div class="bar"><i style="width:22.83%;background:#4cc2ff" title="常规 42"></i><i style="width:22.83%;background:#f7b955" title="月长石 42"></i><i style="width:21.74%;background:#4ade80" title="深海裂缝 40"></i><i style="width:8.70%;background:#c084fc" title="狂暴 16"></i><i style="width:6.52%;background:#fb7185" title="对决 12"></i><i style="width:4.89%;background:#38bdf8" title="隐藏鱼 9"></i></div>
+  <div class="lk"><span>常规 42</span><span>月长石 42</span><span>深海裂缝 40</span><span>狂暴 16</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0005.html">
+  <div class="no">M_0005</div>
+  <h3>地中海</h3>
+  <div class="areas">地中海 · 那不勒斯 · 马温港口 · 贝贾亚</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>14</b> 玩法</div>
+    <div><b>293</b> 引用</div></div>
+  <div class="bar"><i style="width:19.35%;background:#4cc2ff" title="常规 42"></i><i style="width:19.35%;background:#f7b955" title="月长石 42"></i><i style="width:18.43%;background:#4ade80" title="深海裂缝 40"></i><i style="width:11.06%;background:#c084fc" title="对决 24"></i><i style="width:7.37%;background:#fb7185" title="狂暴 16"></i><i style="width:5.99%;background:#38bdf8" title="漂流 13"></i></div>
+  <div class="lk"><span>常规 42</span><span>月长石 42</span><span>深海裂缝 40</span><span>对决 24</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0006.html">
+  <div class="no">M_0006</div>
+  <h3>长江</h3>
+  <div class="areas">长江 · 漓江 · 洞庭湖 · 张家界</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>10</b> 玩法</div>
+    <div><b>212</b> 引用</div></div>
+  <div class="bar"><i style="width:29.58%;background:#4cc2ff" title="常规 42"></i><i style="width:29.58%;background:#f7b955" title="深海裂缝 42"></i><i style="width:11.27%;background:#4ade80" title="狂暴 16"></i><i style="width:8.45%;background:#c084fc" title="对决 12"></i><i style="width:6.34%;background:#fb7185" title="隐藏鱼 9"></i><i style="width:6.34%;background:#38bdf8" title="黄金鱼·h 9"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>狂暴 16</span><span>对决 12</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0007.html">
+  <div class="no">M_0007</div>
+  <h3>澳洲</h3>
+  <div class="areas">澳洲 · 悉尼 · 瓦塔莫里海滩 · 黄金海岸</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>12</b> 玩法</div>
+    <div><b>258</b> 引用</div></div>
+  <div class="bar"><i style="width:23.20%;background:#4cc2ff" title="常规 42"></i><i style="width:23.20%;background:#f7b955" title="深海裂缝 42"></i><i style="width:13.26%;background:#4ade80" title="对决 24"></i><i style="width:8.84%;background:#c084fc" title="漂流 16"></i><i style="width:8.84%;background:#fb7185" title="狂暴 16"></i><i style="width:7.73%;background:#38bdf8" title="蜃景 14"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>对决 24</span><span>漂流 16</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0008.html">
+  <div class="no">M_0008</div>
+  <h3>尼罗河</h3>
+  <div class="areas">尼罗河 · 纳赛尔湖 · 山岳河流区 · 维多利亚湖</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>6</b> 玩法</div>
+    <div><b>194</b> 引用</div></div>
+  <div class="bar"><i style="width:33.87%;background:#4cc2ff" title="常规 42"></i><i style="width:33.87%;background:#f7b955" title="深海裂缝 42"></i><i style="width:12.90%;background:#4ade80" title="狂暴 16"></i><i style="width:9.68%;background:#c084fc" title="对决 12"></i><i style="width:7.26%;background:#fb7185" title="隐藏鱼 9"></i><i style="width:2.42%;background:#38bdf8" title="野生鱼 3"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>狂暴 16</span><span>对决 12</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0009.html">
+  <div class="no">M_0009</div>
+  <h3>冰岛</h3>
+  <div class="areas">冰岛 · 伊萨菲厄泽 · 雷克雅未克 · 维克</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>8</b> 玩法</div>
+    <div><b>219</b> 引用</div></div>
+  <div class="bar"><i style="width:28.38%;background:#4cc2ff" title="常规 42"></i><i style="width:28.38%;background:#f7b955" title="深海裂缝 42"></i><i style="width:16.22%;background:#4ade80" title="对决 24"></i><i style="width:10.81%;background:#c084fc" title="狂暴 16"></i><i style="width:6.76%;background:#fb7185" title="蜃景 10"></i><i style="width:6.08%;background:#38bdf8" title="隐藏鱼 9"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>对决 24</span><span>狂暴 16</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0010.html">
+  <div class="no">M_0010</div>
+  <h3>百慕大</h3>
+  <div class="areas">百慕大 · 波多黎各岛 · 迈阿密海滩 · 百慕大群岛</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>8</b> 玩法</div>
+    <div><b>247</b> 引用</div></div>
+  <div class="bar"><i style="width:24.28%;background:#4cc2ff" title="常规 42"></i><i style="width:24.28%;background:#f7b955" title="深海裂缝 42"></i><i style="width:20.81%;background:#4ade80" title="对决 36"></i><i style="width:17.34%;background:#c084fc" title="狂暴 30"></i><i style="width:5.20%;background:#fb7185" title="蜃景 9"></i><i style="width:5.20%;background:#38bdf8" title="隐藏鱼 9"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>对决 36</span><span>狂暴 30</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0011.html">
+  <div class="no">M_0011</div>
+  <h3>亚特兰蒂斯</h3>
+  <div class="areas">亚特兰蒂斯 · 米诺安 · 阿特拉斯 · 奥利哈康</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>7</b> 玩法</div>
+    <div><b>260</b> 引用</div></div>
+  <div class="bar"><i style="width:24.14%;background:#4cc2ff" title="常规 42"></i><i style="width:24.14%;background:#f7b955" title="深海裂缝 42"></i><i style="width:20.69%;background:#4ade80" title="对决 36"></i><i style="width:17.24%;background:#c084fc" title="狂暴 30"></i><i style="width:6.90%;background:#fb7185" title="蜃景 12"></i><i style="width:5.17%;background:#38bdf8" title="隐藏鱼 9"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>对决 36</span><span>狂暴 30</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0012.html">
+  <div class="no">M_0012</div>
+  <h3>利莫里亚大陆</h3>
+  <div class="areas">利莫里亚大陆 · 玛雅森林 · 利莫里亚 · 因帕伊斯</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>5</b> 玩法</div>
+    <div><b>128</b> 引用</div></div>
+  <div class="bar"><i style="width:33.33%;background:#4cc2ff" title="常规 42"></i><i style="width:33.33%;background:#f7b955" title="深海裂缝 42"></i><i style="width:23.81%;background:#4ade80" title="狂暴 30"></i><i style="width:7.14%;background:#c084fc" title="隐藏鱼 9"></i><i style="width:2.38%;background:#fb7185" title="野生鱼 3"></i></div>
+  <div class="lk"><span>常规 42</span><span>深海裂缝 42</span><span>狂暴 30</span><span>隐藏鱼 9</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0013.html">
+  <div class="no">M_0013</div>
+  <h3>缪大陆</h3>
+  <div class="areas">缪大陆 · 罗德姆斯 · 卡罗莱恩斯 · 阿尔芬西亚</div>
+  <div class="nums"><div><b>56</b> 鱼种</div><div><b>5</b> 玩法</div>
+    <div><b>126</b> 引用</div></div>
+  <div class="bar"><i style="width:33.87%;background:#4cc2ff" title="常规 42"></i><i style="width:32.26%;background:#f7b955" title="蜃景 40"></i><i style="width:24.19%;background:#4ade80" title="狂暴 30"></i><i style="width:7.26%;background:#c084fc" title="隐藏鱼 9"></i><i style="width:2.42%;background:#fb7185" title="野生鱼 3"></i></div>
+  <div class="lk"><span>常规 42</span><span>蜃景 40</span><span>狂暴 30</span><span>隐藏鱼 9</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/m0014.html">
+  <div class="no">M_0014</div>
+  <h3>凯美提亚</h3>
+  <div class="areas">凯美提亚 · 阿尔加达文 · 阿姆蒂汉 · 玛格菲利亚</div>
+  <div class="nums"><div><b>54</b> 鱼种</div><div><b>3</b> 玩法</div>
+    <div><b>54</b> 引用</div></div>
+  <div class="bar"><i style="width:77.78%;background:#4cc2ff" title="常规 42"></i><i style="width:16.67%;background:#f7b955" title="隐藏鱼 9"></i><i style="width:5.56%;background:#4ade80" title="野生鱼 3"></i></div>
+  <div class="lk"><span>常规 42</span><span>隐藏鱼 9</span><span>野生鱼 3</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/story.html">
+  <div class="no">剧情</div>
+  <h3>故事 · 主线任务</h3>
+  <div class="areas">14 海域 · 42 渔场章节 · 425 条主线 —— 任务列表、NPC 立绘、对话原文与奖励</div>
+  <div class="nums"><div><b>425</b> 任务</div><div><b>29</b> NPC</div>
+    <div><b>31</b> 立绘</div></div>
+  <div class="bar"><i style="width:74.35%;background:#4cc2ff" title="钓到 316"></i><i style="width:21.18%;background:#f7b955" title="其他目标 90"></i><i style="width:3.76%;background:#4ade80" title="水族箱 16"></i><i style="width:0.71%;background:#c084fc" title="珍珠 3"></i></div>
+  <div class="lk"><span>14 海域</span><span>42 章节</span><span>425 任务</span><span>钓到 316</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/hard.html">
+  <div class="no">困难</div>
+  <h3>月长石世界</h3>
+  <div class="areas">前五章的再次挑战 · 同种同星级，只换规则 · M_1001 · M_1002 · M_1003 · M_1004 · M_1005</div>
+  <div class="nums"><div><b>210</b> 鱼种</div><div><b>11</b> 玩法</div>
+    <div><b>1122</b> 引用</div></div>
+  <div class="bar"><i style="width:26.72%;background:#4cc2ff" title="常规 210"></i><i style="width:26.72%;background:#f7b955" title="月长石 210"></i><i style="width:25.45%;background:#4ade80" title="深海裂缝 200"></i><i style="width:7.12%;background:#c084fc" title="狂暴 56"></i><i style="width:4.58%;background:#fb7185" title="对决 36"></i><i style="width:2.54%;background:#38bdf8" title="漂流 20"></i></div>
+  <div class="lk"><span>常规 210</span><span>月长石 210</span><span>深海裂缝 200</span><span>狂暴 56</span></div>
+  <div class="arrow">→</div>
+</a>
+<a class="mcard" href="pages/special.html">
+  <div class="no">特殊</div>
+  <h3>活动与特殊</h3>
+  <div class="areas">不属于任何一张图的玩法鱼 —— 鱼神 8 · 裂缝Boss 10 · 梦幻 3 · 事件 1 · 地图实例 38</div>
+  <div class="nums"><div><b>60</b> 鱼种</div><div><b>5</b> 玩法</div>
+    <div><b>1551</b> 引用</div></div>
+  <div class="bar"><i style="width:63.33%;background:#4cc2ff" title="地图实例 38"></i><i style="width:16.67%;background:#f7b955" title="裂缝Boss 10"></i><i style="width:13.33%;background:#4ade80" title="鱼神 8"></i><i style="width:5.00%;background:#c084fc" title="世界鱼 3"></i><i style="width:1.67%;background:#fb7185" title="事件 1"></i></div>
+  <div class="lk"><span>地图实例 38</span><span>裂缝Boss 10</span><span>鱼神 8</span><span>梦幻 3</span></div>
+  <div class="arrow">→</div>
+</a></div></div>
+</body>
+</html>

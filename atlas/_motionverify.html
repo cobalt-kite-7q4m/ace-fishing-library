@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>动画切换回归</title>
+<script type="module" src="_lib/model-viewer.min.js?v=20261028f"></script><script src="_lib/motion.js?v=20261029a"></script>
+<style>body{margin:0;background:#101a25;color:#dfebfa;font:14px sans-serif}header{padding:12px}button{padding:8px}#stage{height:450px;position:relative}model-viewer{width:100%;height:100%}pre{white-space:pre-wrap;font:11px monospace;padding:12px}</style>
+<header><button id="run">运行切换回归</button> <span id="label"></span></header><div id="stage"><model-viewer id="mv" camera-controls camera-orbit="90deg 78deg 100%" environment-image="neutral" interaction-prompt="none"></model-viewer></div><pre id="report" data-status="idle">准备就绪</pre>
+<script>const cases=[{"name": "feb_fi_0002_01", "cn": "蝴蝶鱼", "clips": {"ani_splash": 1.6666666269302368, "ani_scamper": 0.6666666865348816, "ani_jump": 0.9333333373069763, "ani_swim": 1.3333333730697632}}, {"name": "feb_fi_0309_01", "cn": "斑马鱼", "clips": {"ani_swim": 1.3333333730697632, "ani_scamper": 0.6666666865348816, "ani_jump": 1.5}}, {"name": "feb_Fi_0661_01", "cn": "德斯特罗", "clips": {"ani_jump": 1.5, "ani_swim": 2.0, "ani_scamper": 0.6666666865348816}}, {"name": "feb_fi_0757_01", "cn": "亡灵万圣节鮟鱇", "clips": {"ani_swim": 1.3333333730697632, "ani_scamper": 0.6666666865348816, "ani_jump": 1.3333333730697632}}, {"name": "feb_fi_0778_01", "cn": "九尾鱼", "clips": {"ani_scamper": 0.6666666865348816, "ani_swim": 1.6666666269302368, "ani_jump": 1.5}}, {"name": "feb_fi_0787_01", "cn": "涅克韦特鱼", "clips": {"ani_swim": 1.6666666269302368, "ani_scamper": 1.0, "ani_jump": 1.8333333730697632}}, {"name": "feb_fi_0505_01", "cn": "冰岛鱼神", "clips": {"ani_swim": 1.3333333730697632, "ani_jump": 1.5, "ani_scamper": 0.6666666865348816}}, {"name": "feb_fi_0428_01", "cn": "黑色蝾螈", "clips": {"ani_jump": 1.8333333730697632, "ani_swim": 1.3333333730697632, "ani_scamper": 0.8333333134651184}}];
+const mv=document.getElementById('mv'),report=document.getElementById('report'),label=document.getElementById('label');let records=[];
+const frame=()=>new Promise(requestAnimationFrame);
+async function wait(check){const start=performance.now();while(!check()){if(performance.now()-start>30000)throw Error('timeout: '+JSON.stringify({...mv.dataset}));await frame();}}
+function assert(ok,message){if(!ok)throw Error(message);}
+function snapshot(){return {fish:mv.dataset.motionFish,clip:mv.animationName,status:mv.dataset.motionStatus,policy:mv.dataset.motionTarget,radius:mv.getCameraOrbit().radius,duration:mv.duration,time:mv.currentTime,error:mv.dataset.motionError};}
+function record(message){records.push({message,...snapshot()});report.textContent=JSON.stringify(records,null,1);}
+function loop(r){return Object.keys(r.clips).find(c=>/swim/i.test(c))||Object.keys(r.clips).find(c=>/scamper/i.test(c))||Object.keys(r.clips)[0];}
+function duration(r,c){assert(Math.abs(mv.duration-r.clips[c])<.002,r.name+' wrong clip duration '+c+': '+mv.duration+' expected '+r.clips[c]);}
+async function choose(r){label.textContent=r.cn;await __ACMotion.select(mv,'fish/'+r.name+'.glb?v=20261029qa',{orbit:'90deg 78deg 100%'});await wait(()=>mv.dataset.motionFish===r.name&&mv.dataset.motionReady==='true'&&mv.dataset.motionClip===loop(r));}
+document.getElementById('run').onclick=async()=>{
+ document.getElementById('run').disabled=true;report.dataset.status='running';records=[];
+ try{
+  await customElements.whenDefined('model-viewer');
+  for(const r of cases){
+   await choose(r);const normal=mv.getCameraOrbit().radius;duration(r,loop(r));record('loaded normal');
+   const jump=Object.keys(r.clips).find(c=>/jump/i.test(c));
+   if(jump){
+    await __ACMotion.play(mv,jump);duration(r,jump);assert(mv.dataset.motionTarget==='whole-clip-fixed','jump framing');record('jump');
+    await __ACMotion.play(mv,loop(r));duration(r,loop(r));assert(mv.dataset.motionTarget==='model-auto','swim target');
+    assert(Math.abs(mv.getCameraOrbit().radius-normal)/normal<.01,'normal radius changed after jump: '+r.name);record('restored normal radius');
+    await Promise.all([__ACMotion.play(mv,jump),__ACMotion.play(mv,Object.keys(r.clips).find(c=>/splash/i.test(c))||loop(r)),__ACMotion.play(mv,loop(r))]);
+    assert(mv.animationName===loop(r),'latest clip did not win');duration(r,loop(r));record('rapid clips latest wins');
+   }
+  }
+  await __ACMotion.select(mv,'fish/'+cases[1].name+'.glb?v=20261029qa');
+  await __ACMotion.select(mv,'fish/'+cases[2].name+'.glb?v=20261029qa');
+  await __ACMotion.select(mv,'fish/'+cases[0].name+'.glb?v=20261029qa');
+  await __ACMotion.play(mv,loop(cases[0]));
+  await wait(()=>mv.dataset.motionFish===cases[0].name&&mv.dataset.motionReady==='true'&&mv.dataset.motionClip===loop(cases[0]));duration(cases[0],loop(cases[0]));record('rapid models latest wins');
+  const r=cases[0],jump=Object.keys(r.clips).find(c=>/jump/i.test(c));await __ACMotion.play(mv,jump);
+  await wait(()=>mv.dataset.motionStatus==='finished');assert(mv.paused,'once did not stop');record('once finished');
+  await choose(r);assert(mv.dataset.motionTarget==='model-auto','same model did not restore normal');record('reselect same model resets');
+  report.dataset.status='passed';report.textContent=JSON.stringify({status:'passed',models:cases.length,checks:records.length,records},null,1);
+ }catch(error){report.dataset.status='failed';report.textContent=JSON.stringify({status:'failed',error:String(error),snapshot:snapshot(),records},null,1);console.error(error);}
+ document.getElementById('run').disabled=false;
+};</script>

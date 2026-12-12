@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>活动与特殊 · Ace Fishing 鱼模型档案</title>
+<script type="module" src="../_lib/model-viewer.min.js?v=20261028f"></script>
+<script src="../_lib/fx/booster.js?v=20261028f"></script>
+<script src="../_lib/motion.js?v=20261029a"></script>
+<script src="../_lib/size-ranks.js?v=20261028c"></script>
+<style>
+:root{
+  --bg:#0d1014; --panel:#141922; --panel2:#1b222c; --line:#252f3b;
+  --tx:#e8eef5; --tx2:#8794a3; --tx3:#5d6875;
+  --accent:#4cc2ff; --accent2:#f7b955; --ok:#4ade80;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
+  font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 总览页 ---------- */
+.hero{padding:26px 32px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:22px;letter-spacing:.5px}
+.hero .sub{margin:6px 0 0;color:var(--tx2);font-size:12.5px}
+.hero .kpis{display:flex;gap:26px}
+.hero .kpi{text-align:right}
+.hero .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.hero .kpi span{font-size:11px;color:var(--tx3)}
+.wrap{height:calc(100% - 92px);overflow-y:auto;padding:22px 32px 40px}
+/* 印章说明条 */
+.stampbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px 14px;margin-bottom:16px}
+.stampbox h2{margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:.3px}
+.stampbox p{margin:0 0 12px;font-size:12px;line-height:1.75;color:var(--tx2)}
+.stampbox p code{font:11.5px ui-monospace,Consolas,monospace;color:#d9b45c;
+  background:#1d2733;padding:1px 5px;border-radius:4px}
+.slist{display:flex;flex-wrap:wrap;gap:18px}
+.slist figure{margin:0;display:flex;align-items:center;gap:9px}
+.slist img{width:54px;height:54px;object-fit:contain;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.5))}
+.slist figcaption{font-size:11.5px;color:var(--tx2);line-height:1.5}
+.slist figcaption b{display:block;font-size:12px;color:var(--tx);letter-spacing:.4px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.mcard{display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:15px 16px 13px;transition:.15s;position:relative;overflow:hidden}
+.mcard:hover{border-color:#33506b;background:var(--panel2);transform:translateY(-2px)}
+.mcard .no{font:600 11px ui-monospace,Consolas,monospace;color:var(--tx3);letter-spacing:1px}
+.mcard h3{margin:8px 0 3px;font-size:17px;font-weight:600}
+.mcard .areas{font-size:11.5px;color:var(--tx3);line-height:1.45;min-height:32px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mcard .nums{display:flex;gap:14px;margin-top:11px;font-size:11px;color:var(--tx2);
+  font-variant-numeric:tabular-nums}
+.mcard .nums b{color:var(--tx);font-size:13px}
+.bar{display:flex;height:5px;margin-top:11px;border-radius:3px;overflow:hidden;background:#1a222c}
+.bar i{height:100%}
+.mcard .lk{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.mcard .lk span{font-size:10.5px;padding:2px 7px;border-radius:20px;background:#1d2733;color:var(--tx2)}
+.mcard .arrow{position:absolute;right:14px;top:14px;color:var(--tx3);font-size:15px;
+  transition:.15s}
+.mcard:hover .arrow{color:var(--accent);transform:translateX(3px)}
+
+/* ---------- 详情页 ---------- */
+#app{display:flex;height:100%}
+aside{width:330px;flex:0 0 330px;display:flex;flex-direction:column;
+  background:var(--panel);border-right:1px solid var(--line)}
+.brand{padding:13px 16px 11px;border-bottom:1px solid var(--line)}
+.brand .top{display:flex;align-items:center;gap:8px}
+.brand .back{font-size:12px;color:var(--tx2);padding:3px 9px;border-radius:6px;
+  border:1px solid var(--line);white-space:nowrap;transition:.12s}
+.brand .back:hover{color:var(--accent);border-color:#31465c}
+.brand h1{margin:0;font-size:15px;font-weight:600;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .areas{margin:7px 0 0;font-size:11.5px;color:var(--tx3);line-height:1.5;
+  max-height:30px;overflow:hidden}
+.brand .count{margin:4px 0 0;font-size:11px;color:var(--tx2)}
+.search{padding:9px 12px 8px;border-bottom:1px solid var(--line);position:relative}
+.search input{width:100%;padding:7px 28px 7px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--tx);font-size:13px;outline:none;transition:.12s}
+.search input:focus{border-color:var(--accent)}
+.search .clr{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  color:var(--tx3);cursor:pointer;font-size:15px;line-height:1;display:none}
+.search .clr:hover{color:var(--tx)}
+.chips{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);
+  overflow-x:auto;flex:0 0 auto}
+.chips::-webkit-scrollbar{height:0}
+.chips button{flex:0 0 auto;padding:4px 10px;border-radius:20px;border:1px solid var(--line);
+  background:transparent;color:var(--tx2);font-size:11.5px;cursor:pointer;white-space:nowrap;
+  transition:.12s}
+.chips button:hover{color:var(--tx)}
+.chips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+.chipsep{flex:0 0 1px;align-self:stretch;margin:2px 3px;background:var(--line)}
+.chips button.star{letter-spacing:1px}
+.chips button.star.on{background:#3a2f13;color:#d9b45c;border-color:#7a6327}
+#list{flex:1;overflow-y:auto;padding:5px;overscroll-behavior:contain}
+.item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  cursor:pointer;border:1px solid transparent}
+.item:hover{background:var(--panel2)}
+.item.on{background:#12324a;border-color:#2a5f83}
+.item .txt{min-width:0;flex:1}
+.item .nm{font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .id2{font:10.5px ui-monospace,Consolas,monospace;color:var(--tx3);margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .rt{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.item .tag{flex:0 0 auto;font-size:10.5px;padding:2px 7px;border-radius:20px;
+  background:#1d2733;color:var(--tx2);white-space:nowrap}
+.item .tag.常规{color:#8fd0ff}
+.item .tag.隐藏鱼{color:#a5e8b0}
+.item .tag.狂暴{color:#ff9d7a}
+.item .tag.深海裂缝,.item .tag.裂缝Boss{color:#7cc7ff}
+.item .tag.鱼神{color:var(--accent2)}
+.item .tag.地图实例{color:#6b7787}
+.item .sub{flex:0 0 auto;font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+/* 印章：游戏里钓上鱼时盖的章（InGameLang01Material 图集），ac_stamps.py 切出来的 */
+.item .stamp{flex:0 0 auto;width:31px;height:31px;object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.more{padding:12px;text-align:center;color:var(--tx3);font-size:12px}
+.empty{padding:26px 16px;color:var(--tx2);font-size:13px;text-align:center;line-height:1.6}
+
+main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+#stage{flex:1;position:relative;background:
+  radial-gradient(72% 62% at 50% 34%,#1a2330 0%,#0d1014 72%)}
+#mv{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.motion-status{position:absolute;left:20px;right:20px;top:45%;z-index:4;text-align:center;pointer-events:none;font-size:13px;color:#a5b8ce}
+.motion-status[hidden]{display:none}
+#clips button:disabled,.ctl button:disabled{opacity:.4;cursor:wait}
+
+.hud{position:absolute;left:18px;top:58px;pointer-events:none;width:calc(100% - 36px);max-width:calc(100% - 36px)}
+.hud .name{font-size:21px;font-weight:600;letter-spacing:.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* HUD 左上角的大印章 */
+.hud .top{display:flex;align-items:flex-start;gap:11px}
+.hud .top>div:last-child{flex:1;min-width:0}
+.asset-status{margin-top:8px;color:#e5b768;font-size:12px;line-height:1.6}
+.asset-status[hidden]{display:none}
+.hud .stamp{width:76px;height:76px;object-fit:contain;flex:0 0 auto;margin-top:-6px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.hud .stamp[hidden]{display:none}
+.stamp-group{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.item .stamp-group{flex-direction:column}
+.item .stamp-group:empty{display:none}
+.item .stamp-group .stamp{width:29px;height:29px}
+.hud .stamp-group .stamp{width:58px;height:58px;margin:0}
+#hStamp[hidden]{display:none}
+@media(max-width:640px){.hud .stamp-group .stamp{width:43px;height:43px}}
+
+.hud .mesh{margin-top:3px;font:11.5px ui-monospace,Consolas,monospace;color:var(--tx2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .ko{margin-top:2px;font-size:13px;color:#d9b45c;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 主渔场：一条鱼只写一个，比 rows 里的 maps 列表直接 */
+.hud .area{margin-top:4px;font-size:12.5px;color:var(--accent);letter-spacing:.3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud .area::before{content:"渔场 · ";color:var(--tx3)}
+.hud .area:empty{display:none}
+.hud .kinds{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
+.hud .kinds span{font-size:10.5px;padding:2px 8px;border-radius:20px;
+  background:rgba(76,194,255,.13);color:var(--accent)}
+/* 星级：游戏内 FishData.m8，1~5，Boss 恒 5 */
+.st{color:#d9b45c;letter-spacing:1px;font-size:10.5px;white-space:nowrap}
+.hud .st{display:block;margin-top:6px;font-size:13px;letter-spacing:2px}
+.item .nm .st{margin-left:6px}
+.ctl{position:absolute;right:16px;top:15px;display:flex;gap:6px}
+.ctl button{padding:6px 11px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer;transition:.12s}
+.ctl button:hover{color:var(--tx);border-color:#31465c}
+.ctl button.on{color:var(--accent);border-color:#2f6c92;background:rgba(18,50,74,.9)}
+#clips{position:absolute;left:16px;bottom:54px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 32px)}
+#clips button{padding:5px 12px;border-radius:20px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer;transition:.12s}
+#clips button:hover{color:var(--tx)}
+#clips button.on{background:#12324a;color:var(--accent);border-color:#2f6c92}
+.nav{position:absolute;right:16px;bottom:14px;display:flex;gap:6px}
+.nav button{padding:5px 11px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(20,25,34,.86);color:var(--tx2);font-size:12px;cursor:pointer}
+.nav button:hover{color:var(--accent)}
+#stats{display:flex;flex:0 0 auto;border-top:1px solid var(--line);background:var(--panel)}
+#stats div{flex:1;padding:8px 12px;border-right:1px solid var(--line);
+  font-size:10.5px;color:var(--tx3);min-width:0}
+#stats div:last-child{border-right:0}
+/* 按内容长度分配宽度，免得产地/包名被截成一串省略号 */
+#stats div:nth-child(5){flex:.72}
+#stats div:nth-child(6){flex:.72}
+#stats div:nth-child(7){flex:1.6}
+#stats div:nth-child(8){flex:1.15}
+#stats b{display:block;color:var(--tx);font-size:14px;font-weight:600;margin-top:1px;
+  font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stats b.lnk{color:var(--accent);cursor:pointer;text-decoration:underline dotted;
+  text-underline-offset:2px}
+#stats b.lnk:hover{color:#7dd3fc}
+
+/* 出现明细浮层：同一条鱼在游戏里被复用了多少次、分别在哪 */
+.pop{position:absolute;right:16px;bottom:50px;width:440px;max-height:54%;display:none;
+  background:rgba(16,21,28,.97);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.55);z-index:6}
+.pop.on{display:block}
+.pop .ph{padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;
+  display:flex;align-items:center;gap:7px;color:var(--tx2)}
+.pop .ph b{color:var(--tx);font-size:13.5px}
+.pop .ph button{margin-left:auto;background:none;border:0;color:var(--tx3);
+  font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.pop .ph button:hover{color:var(--tx)}
+.pop .pl{overflow-y:auto;max-height:calc(100% - 40px);padding:4px}
+.pop .pr{display:flex;gap:8px;padding:4px 8px;font-size:11.5px;border-radius:6px}
+.pop .pr:hover{background:var(--panel2)}
+.pop .pf{font:11px ui-monospace,Consolas,monospace;color:var(--accent);
+  flex:0 0 96px;overflow:hidden;text-overflow:ellipsis}
+.pop .pk{color:var(--tx2);flex:0 0 56px}
+.pop .pa{color:var(--tx3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop .pn{color:var(--tx2);flex:0 1 auto;max-width:44%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.tip{position:absolute;left:18px;bottom:14px;font-size:11px;color:var(--tx3);pointer-events:none}
+
+/* 网格模式 */
+#grid{display:none;flex:1;overflow-y:auto;padding:16px;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  /* 行高必须 max-content：默认 auto 在这里被算成容器高度均分的残值（实测 69px），
+     卡片（164px）会纵向压到相邻行上 */
+  grid-auto-rows:max-content;
+  gap:13px;align-content:start}
+#grid.on{display:grid}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;cursor:pointer;transition:.12s;
+  /* grid 项默认 align-self:stretch，配合 overflow:hidden 会把卡片高度压成行高，
+     里面的 132px 缩略图整块被裁掉 —— 必须 start 让它按内容撑开 */
+  align-self:start}
+.card:hover{border-color:#33506b}
+.card .shot{height:132px;background:#10151c;position:relative}
+.card .shot model-viewer{width:100%;height:100%;--poster-color:transparent}
+.card .cap{padding:7px 9px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.card .cap .id{font:11.5px ui-monospace,Consolas,monospace;color:var(--tx);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .cap span{color:var(--tx3);font-size:10.5px;flex:0 0 auto}
+
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#2a3542;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#3a4756}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="brand">
+      <div class="top">
+        <a class="back" href="../index.html">← 总览</a>
+        <h1 title="事件 地图实例 世界鱼 裂缝Boss 鱼神">活动与特殊</h1>
+      </div>
+      <div class="areas">不属于任何一张图的玩法鱼 —— 鱼神 8 · 裂缝Boss 10 · 世界鱼 3 · 事件 1 · 地图实例 38</div>
+      <div class="count"><span id="lc">0</span> · 本图 60 种</div>
+    </div>
+    <div class="search">
+      <input id="q" placeholder="搜索：中文名 / 编号 / 网格名" autocomplete="off">
+      <span class="clr" id="clr">&times;</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </aside>
+  <main>
+    <div id="stage">
+      <model-viewer id="mv" camera-controls animation-crossfade-duration="0" interaction-prompt="none"
+        camera-orbit="90deg 78deg auto" shadow-intensity="0.75" exposure="1.05"
+        max-camera-orbit="auto auto 900%"
+        environment-image="neutral" touch-action="pan-y" auto-rotate-delay="0"></model-viewer>
+      <div class="motion-status" id="motionStatus" role="status">模型加载中…</div>
+      <div class="hud">
+        <div class="top">
+          <div class="stamp-group" id="hStamp" hidden></div>
+          <div style="min-width:0">
+            <div class="name" id="hName">—</div>
+            <div class="ko" id="hKo"></div>
+            <div class="area" id="hArea"></div>
+            <div class="mesh" id="hMesh"></div>
+          </div>
+        </div>
+        <div class="kinds" id="hKinds"></div>
+        <div id="hStars"></div>
+        <div class="asset-status" id="assetStatus" hidden></div>
+      </div>
+      <div class="ctl">
+        <button id="bRotate">环绕</button>
+        <button id="bReset">复位</button>
+        <button id="tabGrid">网格</button>
+      </div>
+      <div id="clips"></div>
+      <div class="nav"><button onclick="location.href='hard.html'">← 月长石世界</button><button disabled style="opacity:.35">无 →</button></div>
+      <div class="pop" id="pop"></div>
+    </div>
+    <div id="grid"></div>
+    <div id="stats">
+      <div>顶点<b id="sVert">—</b></div>
+      <div>三角面<b id="sTri">—</b></div>
+      <div>骨骼<b id="sBone">—</b></div>
+      <div>动画<b id="sClip">—</b></div>
+      <div>出现<b id="sFreq">—</b></div>
+      <div>同型<b id="sSib">—</b></div>
+      <div>产地<b id="sArea">—</b></div>
+      <div>来源包<b id="sSrc">—</b></div>
+      <div>贴图<b id="sTex" style="font-size:12px">—</b></div>
+    </div>
+  </main>
+</div>
+<script id="rows" type="application/json">[{"name":"feb_fi_0500_01","cn":"亚马逊河鱼神","ko":"","kind":"鱼神","mesh":" Amozon_WorldBoss","verts":1696,"tris":2360,"bones":19,"clips":3,"tex":"Tex_0500","bundle":"tex_0500","src":"tex_0500.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":1,"n":10,"maps":[],"home":"亚马逊河","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0001_01","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_02","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_03","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_04","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_05","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_06","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_07","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_08","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_09","鱼神","亚马逊河","亚马逊河鱼神"],["Wf_0001_10","鱼神","亚马逊河","亚马逊河鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.19}},{"name":"feb_fi_0501_01","cn":"地中海鱼神","ko":"","kind":"鱼神","mesh":"Barbarosa","verts":2140,"tris":2546,"bones":10,"clips":3,"tex":"Tex_0501","bundle":"tex_0501","src":"tex_0501.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":1,"n":10,"maps":[],"home":"地中海","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0002_01","鱼神","地中海","地中海鱼神"],["Wf_0002_02","鱼神","地中海","地中海鱼神"],["Wf_0002_03","鱼神","地中海","地中海鱼神"],["Wf_0002_04","鱼神","地中海","地中海鱼神"],["Wf_0002_05","鱼神","地中海","地中海鱼神"],["Wf_0002_06","鱼神","地中海","地中海鱼神"],["Wf_0002_07","鱼神","地中海","地中海鱼神"],["Wf_0002_08","鱼神","地中海","地中海鱼神"],["Wf_0002_09","鱼神","地中海","地中海鱼神"],["Wf_0002_10","鱼神","地中海","地中海鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.21}},{"name":"feb_fi_0502_01","cn":"长江鱼神","ko":"","kind":"鱼神","mesh":"Yangtze Ruler","verts":1626,"tris":2168,"bones":12,"clips":3,"tex":"Tex_0502","bundle":"tex_0502","src":"tex_0502.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":1,"n":10,"maps":[],"home":"长江","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0003_01","鱼神","长江","长江鱼神"],["Wf_0003_02","鱼神","长江","长江鱼神"],["Wf_0003_03","鱼神","长江","长江鱼神"],["Wf_0003_04","鱼神","长江","长江鱼神"],["Wf_0003_05","鱼神","长江","长江鱼神"],["Wf_0003_06","鱼神","长江","长江鱼神"],["Wf_0003_07","鱼神","长江","长江鱼神"],["Wf_0003_08","鱼神","长江","长江鱼神"],["Wf_0003_09","鱼神","长江","长江鱼神"],["Wf_0003_10","鱼神","长江","长江鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.24}},{"name":"feb_fi_0503_01","cn":"澳洲鱼神","ko":"","kind":"鱼神","mesh":"Australia Boss","verts":2332,"tris":3238,"bones":24,"clips":3,"tex":"Tex_0503","bundle":"tex_0503","src":"tex_0503.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":1,"n":10,"maps":[],"home":"澳洲","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0004_01","鱼神","澳洲","澳洲鱼神"],["Wf_0004_02","鱼神","澳洲","澳洲鱼神"],["Wf_0004_03","鱼神","澳洲","澳洲鱼神"],["Wf_0004_04","鱼神","澳洲","澳洲鱼神"],["Wf_0004_05","鱼神","澳洲","澳洲鱼神"],["Wf_0004_06","鱼神","澳洲","澳洲鱼神"],["Wf_0004_07","鱼神","澳洲","澳洲鱼神"],["Wf_0004_08","鱼神","澳洲","澳洲鱼神"],["Wf_0004_09","鱼神","澳洲","澳洲鱼神"],["Wf_0004_10","鱼神","澳洲","澳洲鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.17}},{"name":"feb_fi_0504_01","cn":"尼罗河鱼神","ko":"","kind":"鱼神","mesh":"Pharaoh","verts":1418,"tris":2056,"bones":5,"clips":3,"tex":"Tex_0504","bundle":"tex_0504","src":"tex_0504.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":10,"maps":[],"home":"尼罗河","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0005_01","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_02","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_03","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_04","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_05","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_06","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_07","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_08","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_09","鱼神","尼罗河","尼罗河鱼神"],["Wf_0005_10","鱼神","尼罗河","尼罗河鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":1.76}},{"name":"feb_fi_0505_01","cn":"冰岛鱼神","ko":"","kind":"鱼神","mesh":"Iceland_Boss","verts":1546,"tris":2276,"bones":9,"clips":3,"tex":"Tex_0505","bundle":"tex_0505","src":"tex_0505.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":1,"n":10,"maps":[],"home":"冰岛","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0006_01","鱼神","冰岛","冰岛鱼神"],["Wf_0006_02","鱼神","冰岛","冰岛鱼神"],["Wf_0006_03","鱼神","冰岛","冰岛鱼神"],["Wf_0006_04","鱼神","冰岛","冰岛鱼神"],["Wf_0006_05","鱼神","冰岛","冰岛鱼神"],["Wf_0006_06","鱼神","冰岛","冰岛鱼神"],["Wf_0006_07","鱼神","冰岛","冰岛鱼神"],["Wf_0006_08","鱼神","冰岛","冰岛鱼神"],["Wf_0006_09","鱼神","冰岛","冰岛鱼神"],["Wf_0006_10","鱼神","冰岛","冰岛鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.16}},{"name":"feb_fi_0566_01","cn":"百慕大鱼神","ko":"","kind":"鱼神","mesh":"BermudaWorldBoss","verts":2325,"tris":3254,"bones":18,"clips":3,"tex":"Tex_0566","bundle":"tex_0566","src":"tex_0566.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":1,"n":10,"maps":[],"home":"百慕大","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0007_01","鱼神","百慕大","百慕大鱼神"],["Wf_0007_02","鱼神","百慕大","百慕大鱼神"],["Wf_0007_03","鱼神","百慕大","百慕大鱼神"],["Wf_0007_04","鱼神","百慕大","百慕大鱼神"],["Wf_0007_05","鱼神","百慕大","百慕大鱼神"],["Wf_0007_06","鱼神","百慕大","百慕大鱼神"],["Wf_0007_07","鱼神","百慕大","百慕大鱼神"],["Wf_0007_08","鱼神","百慕大","百慕大鱼神"],["Wf_0007_09","鱼神","百慕大","百慕大鱼神"],["Wf_0007_10","鱼神","百慕大","百慕大鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.35}},{"name":"feb_Fi_0626_01","cn":"亚特兰蒂斯鱼神","ko":"","kind":"鱼神","mesh":"AtlantisWorldBoss","verts":1977,"tris":2846,"bones":17,"clips":3,"tex":"Tex_0626","bundle":"tex_0626","src":"tex_0626.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":1,"n":10,"maps":[],"home":"亚特兰蒂斯","homeMap":"","kinds":["鱼神"],"boss":false,"stamp":"","app":[["Wf_0008_01","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_02","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_03","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_04","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_05","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_06","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_07","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_08","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_09","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"],["Wf_0008_10","鱼神","亚特兰蒂斯","亚特兰蒂斯鱼神"]],"sib":[],"areas":[],"cam":{"ani_jump":2.32}},{"name":"feb_fi_0173_01","cn":"鲁道夫驯鹿","ko":"","kind":"地图实例","mesh":"MSH_02_RudolphLumpsucker","verts":1535,"tris":2046,"bones":15,"clips":4,"tex":"tex_0173","bundle":"tex_0173","src":"tex_0173.unity3d","cliptags":["ani_swim","ani_splash","ani_jump","ani_scamper"],"r":1.0,"star":4,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0173_01","地图实例","怀基基海滩","鲁道夫驯鹿"],["ie_0173_02","地图实例","恐龙湾","鲁道夫驯鹿"],["ie_0173_03","地图实例","捕鲸镇海滩","鲁道夫驯鹿"],["ie_0173_04","地图实例","苏必利尔湖","鲁道夫驯鹿"],["ie_0173_05","地图实例","夏威夷大岛","鲁道夫驯鹿"],["ie_0173_06","地图实例","米尼通卡海滩","鲁道夫驯鹿"],["ie_0173_07","地图实例","挑战者深渊","鲁道夫驯鹿"],["ie_0173_08","地图实例","菲律宾海","鲁道夫驯鹿"],["ie_0173_09","地图实例","太平洋","鲁道夫驯鹿"],["ie_0173_10","地图实例","亚马逊三角洲","鲁道夫驯鹿"],["ie_0173_11","地图实例","亚马逊河干流","鲁道夫驯鹿"],["ie_0173_12","地图实例","尼格罗河","鲁道夫驯鹿"],["ie_0173_13","地图实例","那不勒斯","鲁道夫驯鹿"],["ie_0173_14","地图实例","马温港口","鲁道夫驯鹿"],["ie_0173_15","地图实例","贝贾亚","鲁道夫驯鹿"],["ie_0173_16","地图实例","漓江","鲁道夫驯鹿"],["ie_0173_17","地图实例","洞庭湖","鲁道夫驯鹿"],["ie_0173_18","地图实例","张家界","鲁道夫驯鹿"],["ie_0173_19","地图实例","悉尼","鲁道夫驯鹿"],["ie_0173_20","地图实例","瓦塔莫里海滩","鲁道夫驯鹿"],["ie_0173_21","地图实例","黄金海岸","鲁道夫驯鹿"],["ie_0173_22","地图实例","纳赛尔湖","鲁道夫驯鹿"],["ie_0173_23","地图实例","山岳河流区","鲁道夫驯鹿"],["ie_0173_24","地图实例","维多利亚湖","鲁道夫驯鹿"],["ie_0173_25","地图实例","伊萨菲厄泽","鲁道夫驯鹿"],["ie_0173_26","地图实例","雷克雅未克","鲁道夫驯鹿"],["ie_0173_27","地图实例","维克","鲁道夫驯鹿"],["ie_0173_28","地图实例","波多黎各岛","鲁道夫驯鹿"],["ie_0173_29","地图实例","迈阿密海滩","鲁道夫驯鹿"],["ie_0173_30","地图实例","百慕大群岛","鲁道夫驯鹿"],["ie_0173_31","地图实例","米诺安","鲁道夫驯鹿"],["ie_0173_32","地图实例","","鲁道夫驯鹿"],["ie_0173_33","地图实例","奥利哈康","鲁道夫驯鹿"],["ie_0173_34","地图实例","玛雅森林","鲁道夫驯鹿"],["ie_0173_35","地图实例","利莫里亚","鲁道夫驯鹿"],["ie_0173_36","地图实例","因帕伊斯","鲁道夫驯鹿"],["ie_0173_37","地图实例","罗德姆斯","鲁道夫驯鹿"],["ie_0173_38","地图实例","卡罗莱恩斯","鲁道夫驯鹿"],["ie_0173_39","地图实例","阿尔芬西亚","鲁道夫驯鹿"],["ie_0173_40","地图实例","阿尔加达文","鲁道夫驯鹿"],["ie_0173_41","地图实例","阿姆蒂汉","鲁道夫驯鹿"],["ie_0173_42","地图实例","玛格菲利亚","鲁道夫驯鹿"]],"sib":[],"areas":[],"cam":{"ani_jump":2.13,"ani_splash":2.13}},{"name":"feb_fi_0359_01","cn":"黄色枫叶鱼","ko":"","kind":"地图实例","mesh":"NormalMaple","verts":955,"tris":1344,"bones":15,"clips":3,"tex":"Tex_0358_0359","bundle":"tex_0358_0359","src":"tex_0358_0359.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":4,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0359_01","地图实例","怀基基海滩","黄色枫叶鱼"],["ie_0359_02","地图实例","恐龙湾","黄色枫叶鱼"],["ie_0359_03","地图实例","捕鲸镇海滩","黄色枫叶鱼"],["ie_0359_04","地图实例","苏必利尔湖","黄色枫叶鱼"],["ie_0359_05","地图实例","夏威夷大岛","黄色枫叶鱼"],["ie_0359_06","地图实例","米尼通卡海滩","黄色枫叶鱼"],["ie_0359_07","地图实例","挑战者深渊","黄色枫叶鱼"],["ie_0359_08","地图实例","菲律宾海","黄色枫叶鱼"],["ie_0359_09","地图实例","太平洋","黄色枫叶鱼"],["ie_0359_10","地图实例","亚马逊三角洲","黄色枫叶鱼"],["ie_0359_11","地图实例","亚马逊河干流","黄色枫叶鱼"],["ie_0359_12","地图实例","尼格罗河","黄色枫叶鱼"],["ie_0359_13","地图实例","那不勒斯","黄色枫叶鱼"],["ie_0359_14","地图实例","马温港口","黄色枫叶鱼"],["ie_0359_15","地图实例","贝贾亚","黄色枫叶鱼"],["ie_0359_16","地图实例","漓江","黄色枫叶鱼"],["ie_0359_17","地图实例","洞庭湖","黄色枫叶鱼"],["ie_0359_18","地图实例","张家界","黄色枫叶鱼"],["ie_0359_19","地图实例","悉尼","黄色枫叶鱼"],["ie_0359_20","地图实例","瓦塔莫里海滩","黄色枫叶鱼"],["ie_0359_21","地图实例","黄金海岸","黄色枫叶鱼"],["ie_0359_22","地图实例","纳赛尔湖","黄色枫叶鱼"],["ie_0359_23","地图实例","山岳河流区","黄色枫叶鱼"],["ie_0359_24","地图实例","维多利亚湖","黄色枫叶鱼"],["ie_0359_25","地图实例","伊萨菲厄泽","黄色枫叶鱼"],["ie_0359_26","地图实例","雷克雅未克","黄色枫叶鱼"],["ie_0359_27","地图实例","维克","黄色枫叶鱼"],["ie_0359_28","地图实例","波多黎各岛","黄色枫叶鱼"],["ie_0359_29","地图实例","迈阿密海滩","黄色枫叶鱼"],["ie_0359_30","地图实例","百慕大群岛","黄色枫叶鱼"],["ie_0359_31","地图实例","米诺安","黄色枫叶鱼"],["ie_0359_32","地图实例","","黄色枫叶鱼"],["ie_0359_33","地图实例","奥利哈康","黄色枫叶鱼"],["ie_0359_34","地图实例","玛雅森林","黄色枫叶鱼"],["ie_0359_35","地图实例","利莫里亚","黄色枫叶鱼"],["ie_0359_36","地图实例","因帕伊斯","黄色枫叶鱼"],["ie_0359_37","地图实例","罗德姆斯","黄色枫叶鱼"],["ie_0359_38","地图实例","卡罗莱恩斯","黄色枫叶鱼"],["ie_0359_39","地图实例","阿尔芬西亚","黄色枫叶鱼"],["ie_0359_40","地图实例","阿尔加达文","黄色枫叶鱼"],["ie_0359_41","地图实例","阿姆蒂汉","黄色枫叶鱼"],["ie_0359_42","地图实例","玛格菲利亚","黄色枫叶鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.12}},{"name":"feb_fi_0701_01","cn":"黄金鲸鱼","ko":"","kind":"事件","mesh":"Golden Minke Whale","verts":1112,"tris":1710,"bones":9,"clips":3,"tex":"Tex_0701","bundle":"tex_0701","src":"tex_0701.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["事件"],"boss":false,"stamp":"special","app":[["EF_0001_01","事件","夏威夷","黄金鲸鱼"],["EF_0001_02","事件","米尼通卡湖","黄金鲸鱼"],["EF_0001_03","事件","马里亚纳海域","黄金鲸鱼"],["EF_0001_04","事件","亚马逊河","黄金鲸鱼"],["EF_0001_05","事件","地中海","黄金鲸鱼"],["EF_0001_06","事件","长江","黄金鲸鱼"],["EF_0001_07","事件","澳洲","黄金鲸鱼"],["EF_0001_08","事件","尼罗河","黄金鲸鱼"],["EF_0001_09","事件","冰岛","黄金鲸鱼"],["EF_0001_10","事件","百慕大","黄金鲸鱼"],["EF_0001_11","事件","亚特兰蒂斯","黄金鲸鱼"],["EF_0001_12","事件","利莫里亚大陆","黄金鲸鱼"],["EF_0001_13","事件","缪大陆","黄金鲸鱼"],["EF_0001_14","事件","凯美提亚","黄金鲸鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.61}},{"name":"feb_Fi_0691_01","cn":"血天使","ko":"","kind":"裂缝Boss","mesh":"Blood Angel","verts":2436,"tris":3360,"bones":23,"clips":3,"tex":"Tex_0691","bundle":"tex_0691","src":"tex_0691.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":1,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0001_03","裂缝Boss","","血天使"]],"sib":[],"areas":[],"cam":{"ani_jump":2.42}},{"name":"feb_Fi_0693_01","cn":"银色收割者","ko":"","kind":"裂缝Boss","mesh":"Silver Ripper","verts":2370,"tris":3616,"bones":12,"clips":3,"tex":"Tex_0693","bundle":"tex_0693","src":"tex_0693.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":5,"n":1,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0001_06","裂缝Boss","","银色收割者"]],"sib":[],"areas":[],"cam":{"ani_jump":2.24}},{"name":"feb_Fi_0694_01","cn":"虎江豚","ko":"","kind":"裂缝Boss","mesh":"Tiger Finless Porpoise","verts":904,"tris":1420,"bones":11,"clips":3,"tex":"Tex_0694","bundle":"tex_0694","src":"tex_0694.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":2,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0002_03","裂缝Boss","","虎江豚"],["Cb_0003_03","裂缝Boss","","虎江豚"]],"sib":[],"areas":[],"cam":{"ani_jump":2.16}},{"name":"feb_Fi_0692_01","cn":"至尊旗鱼","ko":"","kind":"裂缝Boss","mesh":"Ultra Marine","verts":2964,"tris":2352,"bones":10,"clips":3,"tex":"Tex_0692","bundle":"tex_0692","src":"tex_0692.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":2,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0002_06","裂缝Boss","","至尊旗鱼"],["Cb_0003_05","裂缝Boss","","至尊旗鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.42}},{"name":"feb_Fi_0696_01","cn":"暴君黑鱼","ko":"","kind":"裂缝Boss","mesh":"K-SnakeHead","verts":888,"tris":1226,"bones":7,"clips":3,"tex":"Tex_0696","bundle":"tex_0696","src":"tex_0696.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":1,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0003_04","裂缝Boss","","暴君黑鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":1.76}},{"name":"feb_Fi_0695_01","cn":"斯凯宾泽","ko":"","kind":"裂缝Boss","mesh":"Scavenger","verts":1778,"tris":2864,"bones":12,"clips":3,"tex":"Tex_0695","bundle":"tex_0695","src":"tex_0695.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":5,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0003_06","裂缝Boss","","斯凯宾泽"],["Cb_0004_04","裂缝Boss","","斯凯宾泽"],["Cb_0004_06","裂缝Boss","","斯凯宾泽"],["Cb_0006_04","裂缝Boss","","斯凯宾泽"],["Cb_0006_06","裂缝Boss","","斯凯宾泽"]],"sib":[],"areas":[],"cam":{"ani_jump":2.29}},{"name":"feb_Fi_0697_01","cn":"邪恶之眼","ko":"","kind":"裂缝Boss","mesh":"Evely Eye","verts":1364,"tris":1914,"bones":19,"clips":3,"tex":"Tex_0697","bundle":"tex_0697","src":"tex_0697.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":4,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0004_01","裂缝Boss","","邪恶之眼"],["Cb_0005_01","裂缝Boss","","邪恶之眼"],["Cb_0005_04","裂缝Boss","","邪恶之眼"],["Cb_0006_01","裂缝Boss","","邪恶之眼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.08}},{"name":"feb_Fi_0699_01","cn":"剑鲨","ko":"","kind":"裂缝Boss","mesh":"Saber Shark","verts":1511,"tris":2296,"bones":11,"clips":3,"tex":"Tex_0699","bundle":"tex_0699","src":"tex_0699.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":4,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0004_02","裂缝Boss","","剑鲨"],["Cb_0005_02","裂缝Boss","","剑鲨"],["Cb_0005_05","裂缝Boss","","剑鲨"],["Cb_0006_02","裂缝Boss","","剑鲨"]],"sib":[],"areas":[],"cam":{"ani_jump":2.35}},{"name":"feb_Fi_0700_01","cn":"金属枪鱼","ko":"","kind":"裂缝Boss","mesh":"Metal Striped Marlin","verts":1806,"tris":2654,"bones":13,"clips":3,"tex":"Tex_0700","bundle":"tex_0700","src":"tex_0700.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":4,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0004_03","裂缝Boss","","金属枪鱼"],["Cb_0005_03","裂缝Boss","","金属枪鱼"],["Cb_0005_06","裂缝Boss","","金属枪鱼"],["Cb_0006_03","裂缝Boss","","金属枪鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.18}},{"name":"feb_Fi_0698_01","cn":"金隐身鱼","ko":"","kind":"裂缝Boss","mesh":"Treasure Fish","verts":2778,"tris":4006,"bones":20,"clips":3,"tex":"Tex_0698","bundle":"tex_0698","src":"tex_0698.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":2,"maps":[],"home":"","homeMap":"","kinds":["裂缝Boss"],"boss":false,"stamp":"boss","app":[["Cb_0004_05","裂缝Boss","","金隐身鱼"],["Cb_0006_05","裂缝Boss","","金隐身鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.33}},{"name":"feb_fi_0787_01","cn":"涅克韦特鱼","ko":"","kind":"世界鱼","mesh":"Bullsfish","verts":2693,"tris":4072,"bones":12,"clips":3,"tex":"Tex_0787","bundle":"tex_0787","src":"tex_0787.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":1,"maps":[],"home":"","homeMap":"","kinds":["世界鱼"],"boss":false,"stamp":"worldfish","app":[["Wb_1001_01","梦幻","","涅克韦特鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.13}},{"name":"feb_fi_0858_01","cn":"不朽的水龙比亚坦","ko":"","kind":"世界鱼","mesh":"Viathon the Immortal Water Dragon","verts":3895,"tris":5462,"bones":22,"clips":3,"tex":"Tex_0858","bundle":"tex_0858","src":"tex_0858.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":1,"maps":[],"home":"","homeMap":"","kinds":["世界鱼"],"boss":false,"stamp":"worldfish","app":[["We_9001_01","梦幻","","不朽的水龙比亚坦"]],"sib":[],"areas":[],"cam":{"ani_jump":2.38}},{"name":"feb_fi_0786_01","cn":"丹迪利安","ko":"","kind":"世界鱼","mesh":"Dandelion","verts":3268,"tris":3446,"bones":26,"clips":3,"tex":"Tex_0786","bundle":"tex_0786","src":"tex_0786.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":1,"maps":[],"home":"","homeMap":"","kinds":["世界鱼"],"boss":false,"stamp":"worldfish","app":[["Wb_1002_01","梦幻","","丹迪利安"]],"sib":[],"areas":[],"cam":{"ani_jump":2.28}},{"name":"feb_fi_0140_01","cn":"金色鲭鱼","ko":"","kind":"地图实例","mesh":"MSH_06_AtlanticMackerel","verts":642,"tris":994,"bones":6,"clips":4,"tex":"tex_0140_0141","bundle":"tex_0140_0141","src":"tex_0140_0141.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump","ani_splash"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0140_01","地图实例","怀基基海滩","金色鲭鱼"],["ie_0140_02","地图实例","恐龙湾","金色鲭鱼"],["ie_0140_03","地图实例","捕鲸镇海滩","金色鲭鱼"],["ie_0140_04","地图实例","苏必利尔湖","金色鲭鱼"],["ie_0140_05","地图实例","夏威夷大岛","金色鲭鱼"],["ie_0140_06","地图实例","米尼通卡海滩","金色鲭鱼"],["ie_0140_07","地图实例","挑战者深渊","金色鲭鱼"],["ie_0140_08","地图实例","菲律宾海","金色鲭鱼"],["ie_0140_09","地图实例","太平洋","金色鲭鱼"],["ie_0140_10","地图实例","亚马逊三角洲","金色鲭鱼"],["ie_0140_11","地图实例","亚马逊河干流","金色鲭鱼"],["ie_0140_12","地图实例","尼格罗河","金色鲭鱼"],["ie_0140_13","地图实例","那不勒斯","金色鲭鱼"],["ie_0140_14","地图实例","马温港口","金色鲭鱼"],["ie_0140_15","地图实例","贝贾亚","金色鲭鱼"],["ie_0140_16","地图实例","漓江","金色鲭鱼"],["ie_0140_17","地图实例","洞庭湖","金色鲭鱼"],["ie_0140_18","地图实例","张家界","金色鲭鱼"],["ie_0140_19","地图实例","悉尼","金色鲭鱼"],["ie_0140_20","地图实例","瓦塔莫里海滩","金色鲭鱼"],["ie_0140_21","地图实例","黄金海岸","金色鲭鱼"],["ie_0140_22","地图实例","纳赛尔湖","金色鲭鱼"],["ie_0140_23","地图实例","山岳河流区","金色鲭鱼"],["ie_0140_24","地图实例","维多利亚湖","金色鲭鱼"],["ie_0140_25","地图实例","伊萨菲厄泽","金色鲭鱼"],["ie_0140_26","地图实例","雷克雅未克","金色鲭鱼"],["ie_0140_27","地图实例","维克","金色鲭鱼"],["ie_0140_28","地图实例","波多黎各岛","金色鲭鱼"],["ie_0140_29","地图实例","迈阿密海滩","金色鲭鱼"],["ie_0140_30","地图实例","百慕大群岛","金色鲭鱼"],["ie_0140_31","地图实例","米诺安","金色鲭鱼"],["ie_0140_32","地图实例","","金色鲭鱼"],["ie_0140_33","地图实例","奥利哈康","金色鲭鱼"],["ie_0140_34","地图实例","玛雅森林","金色鲭鱼"],["ie_0140_35","地图实例","利莫里亚","金色鲭鱼"],["ie_0140_36","地图实例","因帕伊斯","金色鲭鱼"],["ie_0140_37","地图实例","罗德姆斯","金色鲭鱼"],["ie_0140_38","地图实例","卡罗莱恩斯","金色鲭鱼"],["ie_0140_39","地图实例","阿尔芬西亚","金色鲭鱼"],["ie_0140_40","地图实例","阿尔加达文","金色鲭鱼"],["ie_0140_41","地图实例","阿姆蒂汉","金色鲭鱼"],["ie_0140_42","地图实例","玛格菲利亚","金色鲭鱼"]],"sib":[["feb_fi_0102_01","鲭鱼",4,"m0001"],["feb_fi_0102_02","纺锤鲭鱼",4,"m0001"],["feb_fi_0102_03","条纹鲭鱼",4,"m0001"],["feb_fi_0176_01","大西洋鲭鱼",2,"m0005"],["feb_fi_0141_01","虹鲭鱼",5,"special"],["feb_fi_0177_01","烤鲭鱼",5,"special"]],"areas":[],"cam":{"ani_jump":1.66,"ani_splash":1.76}},{"name":"feb_fi_0141_01","cn":"虹鲭鱼","ko":"","kind":"地图实例","mesh":"MSH_06_AtlanticMackerel","verts":642,"tris":994,"bones":6,"clips":4,"tex":"tex_0140_0141","bundle":"tex_0140_0141","src":"tex_0140_0141.unity3d","cliptags":["ani_scamper","ani_jump","ani_splash","ani_swim"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0141_01","地图实例","怀基基海滩","虹鲭鱼"],["ie_0141_02","地图实例","恐龙湾","虹鲭鱼"],["ie_0141_03","地图实例","捕鲸镇海滩","虹鲭鱼"],["ie_0141_04","地图实例","苏必利尔湖","虹鲭鱼"],["ie_0141_05","地图实例","夏威夷大岛","虹鲭鱼"],["ie_0141_06","地图实例","米尼通卡海滩","虹鲭鱼"],["ie_0141_07","地图实例","挑战者深渊","虹鲭鱼"],["ie_0141_08","地图实例","菲律宾海","虹鲭鱼"],["ie_0141_09","地图实例","太平洋","虹鲭鱼"],["ie_0141_10","地图实例","亚马逊三角洲","虹鲭鱼"],["ie_0141_11","地图实例","亚马逊河干流","虹鲭鱼"],["ie_0141_12","地图实例","尼格罗河","虹鲭鱼"],["ie_0141_13","地图实例","那不勒斯","虹鲭鱼"],["ie_0141_14","地图实例","马温港口","虹鲭鱼"],["ie_0141_15","地图实例","贝贾亚","虹鲭鱼"],["ie_0141_16","地图实例","漓江","虹鲭鱼"],["ie_0141_17","地图实例","洞庭湖","虹鲭鱼"],["ie_0141_18","地图实例","张家界","虹鲭鱼"],["ie_0141_19","地图实例","悉尼","虹鲭鱼"],["ie_0141_20","地图实例","瓦塔莫里海滩","虹鲭鱼"],["ie_0141_21","地图实例","黄金海岸","虹鲭鱼"],["ie_0141_22","地图实例","纳赛尔湖","虹鲭鱼"],["ie_0141_23","地图实例","山岳河流区","虹鲭鱼"],["ie_0141_24","地图实例","维多利亚湖","虹鲭鱼"],["ie_0141_25","地图实例","伊萨菲厄泽","虹鲭鱼"],["ie_0141_26","地图实例","雷克雅未克","虹鲭鱼"],["ie_0141_27","地图实例","维克","虹鲭鱼"],["ie_0141_28","地图实例","波多黎各岛","虹鲭鱼"],["ie_0141_29","地图实例","迈阿密海滩","虹鲭鱼"],["ie_0141_30","地图实例","百慕大群岛","虹鲭鱼"],["ie_0141_31","地图实例","米诺安","虹鲭鱼"],["ie_0141_32","地图实例","","虹鲭鱼"],["ie_0141_33","地图实例","奥利哈康","虹鲭鱼"],["ie_0141_34","地图实例","玛雅森林","虹鲭鱼"],["ie_0141_35","地图实例","利莫里亚","虹鲭鱼"],["ie_0141_36","地图实例","因帕伊斯","虹鲭鱼"],["ie_0141_37","地图实例","罗德姆斯","虹鲭鱼"],["ie_0141_38","地图实例","卡罗莱恩斯","虹鲭鱼"],["ie_0141_39","地图实例","阿尔芬西亚","虹鲭鱼"],["ie_0141_40","地图实例","阿尔加达文","虹鲭鱼"],["ie_0141_41","地图实例","阿姆蒂汉","虹鲭鱼"],["ie_0141_42","地图实例","玛格菲利亚","虹鲭鱼"]],"sib":[["feb_fi_0102_01","鲭鱼",4,"m0001"],["feb_fi_0102_02","纺锤鲭鱼",4,"m0001"],["feb_fi_0102_03","条纹鲭鱼",4,"m0001"],["feb_fi_0176_01","大西洋鲭鱼",2,"m0005"],["feb_fi_0140_01","金色鲭鱼",5,"special"],["feb_fi_0177_01","烤鲭鱼",5,"special"]],"areas":[],"cam":{"ani_jump":1.66,"ani_splash":1.76}},{"name":"feb_fi_0174_01","cn":"圣诞老人鱼","ko":"","kind":"地图实例","mesh":"MSH_02_SantaPuffer","verts":1708,"tris":1991,"bones":6,"clips":4,"tex":"tex_0174","bundle":"tex_0174","src":"tex_0174.unity3d","cliptags":["ani_jump","ani_splash","ani_scamper","ani_swim"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0174_01","地图实例","怀基基海滩","圣诞老人鱼"],["ie_0174_02","地图实例","恐龙湾","圣诞老人鱼"],["ie_0174_03","地图实例","捕鲸镇海滩","圣诞老人鱼"],["ie_0174_04","地图实例","苏必利尔湖","圣诞老人鱼"],["ie_0174_05","地图实例","夏威夷大岛","圣诞老人鱼"],["ie_0174_06","地图实例","米尼通卡海滩","圣诞老人鱼"],["ie_0174_07","地图实例","挑战者深渊","圣诞老人鱼"],["ie_0174_08","地图实例","菲律宾海","圣诞老人鱼"],["ie_0174_09","地图实例","太平洋","圣诞老人鱼"],["ie_0174_10","地图实例","亚马逊三角洲","圣诞老人鱼"],["ie_0174_11","地图实例","亚马逊河干流","圣诞老人鱼"],["ie_0174_12","地图实例","尼格罗河","圣诞老人鱼"],["ie_0174_13","地图实例","那不勒斯","圣诞老人鱼"],["ie_0174_14","地图实例","马温港口","圣诞老人鱼"],["ie_0174_15","地图实例","贝贾亚","圣诞老人鱼"],["ie_0174_16","地图实例","漓江","圣诞老人鱼"],["ie_0174_17","地图实例","洞庭湖","圣诞老人鱼"],["ie_0174_18","地图实例","张家界","圣诞老人鱼"],["ie_0174_19","地图实例","悉尼","圣诞老人鱼"],["ie_0174_20","地图实例","瓦塔莫里海滩","圣诞老人鱼"],["ie_0174_21","地图实例","黄金海岸","圣诞老人鱼"],["ie_0174_22","地图实例","纳赛尔湖","圣诞老人鱼"],["ie_0174_23","地图实例","山岳河流区","圣诞老人鱼"],["ie_0174_24","地图实例","维多利亚湖","圣诞老人鱼"],["ie_0174_25","地图实例","伊萨菲厄泽","圣诞老人鱼"],["ie_0174_26","地图实例","雷克雅未克","圣诞老人鱼"],["ie_0174_27","地图实例","维克","圣诞老人鱼"],["ie_0174_28","地图实例","波多黎各岛","圣诞老人鱼"],["ie_0174_29","地图实例","迈阿密海滩","圣诞老人鱼"],["ie_0174_30","地图实例","百慕大群岛","圣诞老人鱼"],["ie_0174_31","地图实例","米诺安","圣诞老人鱼"],["ie_0174_32","地图实例","","圣诞老人鱼"],["ie_0174_33","地图实例","奥利哈康","圣诞老人鱼"],["ie_0174_34","地图实例","玛雅森林","圣诞老人鱼"],["ie_0174_35","地图实例","利莫里亚","圣诞老人鱼"],["ie_0174_36","地图实例","因帕伊斯","圣诞老人鱼"],["ie_0174_37","地图实例","罗德姆斯","圣诞老人鱼"],["ie_0174_38","地图实例","卡罗莱恩斯","圣诞老人鱼"],["ie_0174_39","地图实例","阿尔芬西亚","圣诞老人鱼"],["ie_0174_40","地图实例","阿尔加达文","圣诞老人鱼"],["ie_0174_41","地图实例","阿姆蒂汉","圣诞老人鱼"],["ie_0174_42","地图实例","玛格菲利亚","圣诞老人鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":1.76,"ani_splash":1.73}},{"name":"feb_fi_0177_01","cn":"烤鲭鱼","ko":"","kind":"地图实例","mesh":"MSH_06_AtlanticMackerel","verts":642,"tris":994,"bones":6,"clips":4,"tex":"Tex_0177","bundle":"tex_0177","src":"tex_0177.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump","ani_splash"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0177_01","地图实例","怀基基海滩","烤鲭鱼"],["ie_0177_02","地图实例","恐龙湾","烤鲭鱼"],["ie_0177_03","地图实例","捕鲸镇海滩","烤鲭鱼"],["ie_0177_04","地图实例","苏必利尔湖","烤鲭鱼"],["ie_0177_05","地图实例","夏威夷大岛","烤鲭鱼"],["ie_0177_06","地图实例","米尼通卡海滩","烤鲭鱼"],["ie_0177_07","地图实例","挑战者深渊","烤鲭鱼"],["ie_0177_08","地图实例","菲律宾海","烤鲭鱼"],["ie_0177_09","地图实例","太平洋","烤鲭鱼"],["ie_0177_10","地图实例","亚马逊三角洲","烤鲭鱼"],["ie_0177_11","地图实例","亚马逊河干流","烤鲭鱼"],["ie_0177_12","地图实例","尼格罗河","烤鲭鱼"],["ie_0177_13","地图实例","那不勒斯","烤鲭鱼"],["ie_0177_14","地图实例","马温港口","烤鲭鱼"],["ie_0177_15","地图实例","贝贾亚","烤鲭鱼"],["ie_0177_16","地图实例","漓江","烤鲭鱼"],["ie_0177_17","地图实例","洞庭湖","烤鲭鱼"],["ie_0177_18","地图实例","张家界","烤鲭鱼"],["ie_0177_19","地图实例","悉尼","烤鲭鱼"],["ie_0177_20","地图实例","瓦塔莫里海滩","烤鲭鱼"],["ie_0177_21","地图实例","黄金海岸","烤鲭鱼"],["ie_0177_22","地图实例","黄金海岸","烤鲭鱼"],["ie_0177_23","地图实例","黄金海岸","烤鲭鱼"],["ie_0177_24","地图实例","黄金海岸","烤鲭鱼"],["ie_0177_25","地图实例","伊萨菲厄泽","烤鲭鱼"],["ie_0177_26","地图实例","雷克雅未克","烤鲭鱼"],["ie_0177_27","地图实例","维克","烤鲭鱼"],["ie_0177_28","地图实例","波多黎各岛","烤鲭鱼"],["ie_0177_29","地图实例","迈阿密海滩","烤鲭鱼"],["ie_0177_30","地图实例","百慕大群岛","烤鲭鱼"],["ie_0177_31","地图实例","米诺安","烤鲭鱼"],["ie_0177_32","地图实例","","烤鲭鱼"],["ie_0177_33","地图实例","奥利哈康","烤鲭鱼"],["ie_0177_34","地图实例","玛雅森林","烤鲭鱼"],["ie_0177_35","地图实例","利莫里亚","烤鲭鱼"],["ie_0177_36","地图实例","因帕伊斯","烤鲭鱼"],["ie_0177_37","地图实例","罗德姆斯","烤鲭鱼"],["ie_0177_38","地图实例","卡罗莱恩斯","烤鲭鱼"],["ie_0177_39","地图实例","阿尔芬西亚","烤鲭鱼"],["ie_0177_40","地图实例","阿尔加达文","烤鲭鱼"],["ie_0177_41","地图实例","阿姆蒂汉","烤鲭鱼"],["ie_0177_42","地图实例","玛格菲利亚","烤鲭鱼"]],"sib":[["feb_fi_0102_01","鲭鱼",4,"m0001"],["feb_fi_0102_02","纺锤鲭鱼",4,"m0001"],["feb_fi_0102_03","条纹鲭鱼",4,"m0001"],["feb_fi_0176_01","大西洋鲭鱼",2,"m0005"],["feb_fi_0140_01","金色鲭鱼",5,"special"],["feb_fi_0141_01","虹鲭鱼",5,"special"]],"areas":[],"cam":{"ani_jump":1.66,"ani_splash":1.76}},{"name":"feb_fi_0261_01","cn":"幽灵鮟鱇","ko":"","kind":"地图实例","mesh":"MSH_02_AnglerFish","verts":1538,"tris":1563,"bones":14,"clips":4,"tex":"tex_0261","bundle":"tex_0261","src":"tex_0261.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim","ani_splash"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0261_01","地图实例","怀基基海滩","幽灵鮟鱇"],["ie_0261_02","地图实例","恐龙湾","幽灵鮟鱇"],["ie_0261_03","地图实例","捕鲸镇海滩","幽灵鮟鱇"],["ie_0261_04","地图实例","苏必利尔湖","幽灵鮟鱇"],["ie_0261_05","地图实例","夏威夷大岛","幽灵鮟鱇"],["ie_0261_06","地图实例","米尼通卡海滩","幽灵鮟鱇"],["ie_0261_07","地图实例","挑战者深渊","幽灵鮟鱇"],["ie_0261_08","地图实例","菲律宾海","幽灵鮟鱇"],["ie_0261_09","地图实例","太平洋","幽灵鮟鱇"],["ie_0261_10","地图实例","亚马逊三角洲","幽灵鮟鱇"],["ie_0261_11","地图实例","亚马逊河干流","幽灵鮟鱇"],["ie_0261_12","地图实例","尼格罗河","幽灵鮟鱇"],["ie_0261_13","地图实例","那不勒斯","幽灵鮟鱇"],["ie_0261_14","地图实例","马温港口","幽灵鮟鱇"],["ie_0261_15","地图实例","贝贾亚","幽灵鮟鱇"],["ie_0261_16","地图实例","漓江","幽灵鮟鱇"],["ie_0261_17","地图实例","洞庭湖","幽灵鮟鱇"],["ie_0261_18","地图实例","张家界","幽灵鮟鱇"],["ie_0261_19","地图实例","悉尼","幽灵鮟鱇"],["ie_0261_20","地图实例","瓦塔莫里海滩","幽灵鮟鱇"],["ie_0261_21","地图实例","黄金海岸","幽灵鮟鱇"],["ie_0261_22","地图实例","纳赛尔湖","幽灵鮟鱇"],["ie_0261_23","地图实例","山岳河流区","幽灵鮟鱇"],["ie_0261_24","地图实例","维多利亚湖","幽灵鮟鱇"],["ie_0261_25","地图实例","伊萨菲厄泽","幽灵鮟鱇"],["ie_0261_26","地图实例","雷克雅未克","幽灵鮟鱇"],["ie_0261_27","地图实例","维克","幽灵鮟鱇"],["ie_0261_28","地图实例","波多黎各岛","幽灵鮟鱇"],["ie_0261_29","地图实例","迈阿密海滩","幽灵鮟鱇"],["ie_0261_30","地图实例","百慕大群岛","幽灵鮟鱇"],["ie_0261_31","地图实例","米诺安","幽灵鮟鱇"],["ie_0261_32","地图实例","","幽灵鮟鱇"],["ie_0261_33","地图实例","奥利哈康","幽灵鮟鱇"],["ie_0261_34","地图实例","玛雅森林","幽灵鮟鱇"],["ie_0261_35","地图实例","利莫里亚","幽灵鮟鱇"],["ie_0261_36","地图实例","因帕伊斯","幽灵鮟鱇"],["ie_0261_37","地图实例","罗德姆斯","幽灵鮟鱇"],["ie_0261_38","地图实例","卡罗莱恩斯","幽灵鮟鱇"],["ie_0261_39","地图实例","阿尔芬西亚","幽灵鮟鱇"],["ie_0261_40","地图实例","阿尔加达文","幽灵鮟鱇"],["ie_0261_41","地图实例","阿姆蒂汉","幽灵鮟鱇"],["ie_0261_42","地图实例","玛格菲利亚","幽灵鮟鱇"]],"sib":[],"areas":[],"cam":{"ani_jump":2.24,"ani_splash":2.22}},{"name":"feb_fi_0263_01","cn":"樱花鱼","ko":"","kind":"地图实例","mesh":"MSH_02_NormalCherryBlossomFish","verts":626,"tris":906,"bones":7,"clips":4,"tex":"tex_0263_0264","bundle":"tex_0263_0264","src":"tex_0263_0264.unity3d","cliptags":["ani_scamper","ani_splash","ani_swim","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0263_01","地图实例","怀基基海滩","樱花鱼"],["ie_0263_02","地图实例","恐龙湾","樱花鱼"],["ie_0263_03","地图实例","捕鲸镇海滩","樱花鱼"],["ie_0263_04","地图实例","苏必利尔湖","樱花鱼"],["ie_0263_05","地图实例","夏威夷大岛","樱花鱼"],["ie_0263_06","地图实例","米尼通卡海滩","樱花鱼"],["ie_0263_07","地图实例","挑战者深渊","樱花鱼"],["ie_0263_08","地图实例","菲律宾海","樱花鱼"],["ie_0263_09","地图实例","太平洋","樱花鱼"],["ie_0263_10","地图实例","亚马逊三角洲","樱花鱼"],["ie_0263_11","地图实例","亚马逊河干流","樱花鱼"],["ie_0263_12","地图实例","尼格罗河","樱花鱼"],["ie_0263_13","地图实例","那不勒斯","樱花鱼"],["ie_0263_14","地图实例","马温港口","樱花鱼"],["ie_0263_15","地图实例","贝贾亚","樱花鱼"],["ie_0263_16","地图实例","漓江","樱花鱼"],["ie_0263_17","地图实例","洞庭湖","樱花鱼"],["ie_0263_18","地图实例","张家界","樱花鱼"],["ie_0263_19","地图实例","悉尼","樱花鱼"],["ie_0263_20","地图实例","瓦塔莫里海滩","樱花鱼"],["ie_0263_21","地图实例","黄金海岸","樱花鱼"],["ie_0263_22","地图实例","纳赛尔湖","樱花鱼"],["ie_0263_23","地图实例","山岳河流区","樱花鱼"],["ie_0263_24","地图实例","维多利亚湖","樱花鱼"],["ie_0263_25","地图实例","伊萨菲厄泽","樱花鱼"],["ie_0263_26","地图实例","雷克雅未克","樱花鱼"],["ie_0263_27","地图实例","维克","樱花鱼"],["ie_0263_28","地图实例","波多黎各岛","樱花鱼"],["ie_0263_29","地图实例","迈阿密海滩","樱花鱼"],["ie_0263_30","地图实例","百慕大群岛","樱花鱼"],["ie_0263_31","地图实例","米诺安","樱花鱼"],["ie_0263_32","地图实例","","樱花鱼"],["ie_0263_33","地图实例","奥利哈康","樱花鱼"],["ie_0263_34","地图实例","玛雅森林","樱花鱼"],["ie_0263_35","地图实例","利莫里亚","樱花鱼"],["ie_0263_36","地图实例","因帕伊斯","樱花鱼"],["ie_0263_37","地图实例","罗德姆斯","樱花鱼"],["ie_0263_38","地图实例","卡罗莱恩斯","樱花鱼"],["ie_0263_39","地图实例","阿尔芬西亚","樱花鱼"],["ie_0263_40","地图实例","阿尔加达文","樱花鱼"],["ie_0263_41","地图实例","阿姆蒂汉","樱花鱼"],["ie_0263_42","地图实例","玛格菲利亚","樱花鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":1.67,"ani_splash":1.72}},{"name":"feb_fi_0264_01","cn":"樱桃鱼","ko":"","kind":"地图实例","mesh":"MSH_02_BossCherryBlossomFish","verts":807,"tris":1126,"bones":15,"clips":4,"tex":"tex_0263_0264","bundle":"tex_0263_0264","src":"tex_0263_0264.unity3d","cliptags":["ani_splash","ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0264_01","地图实例","怀基基海滩","樱桃鱼"],["ie_0264_02","地图实例","恐龙湾","樱桃鱼"],["ie_0264_03","地图实例","捕鲸镇海滩","樱桃鱼"],["ie_0264_04","地图实例","苏必利尔湖","樱桃鱼"],["ie_0264_05","地图实例","夏威夷大岛","樱桃鱼"],["ie_0264_06","地图实例","米尼通卡海滩","樱桃鱼"],["ie_0264_07","地图实例","挑战者深渊","樱桃鱼"],["ie_0264_08","地图实例","菲律宾海","樱桃鱼"],["ie_0264_09","地图实例","太平洋","樱桃鱼"],["ie_0264_10","地图实例","亚马逊三角洲","樱桃鱼"],["ie_0264_11","地图实例","亚马逊河干流","樱桃鱼"],["ie_0264_12","地图实例","尼格罗河","樱桃鱼"],["ie_0264_13","地图实例","那不勒斯","樱桃鱼"],["ie_0264_14","地图实例","马温港口","樱桃鱼"],["ie_0264_15","地图实例","贝贾亚","樱桃鱼"],["ie_0264_16","地图实例","漓江","樱桃鱼"],["ie_0264_17","地图实例","洞庭湖","樱桃鱼"],["ie_0264_18","地图实例","张家界","樱桃鱼"],["ie_0264_19","地图实例","悉尼","樱桃鱼"],["ie_0264_20","地图实例","瓦塔莫里海滩","樱桃鱼"],["ie_0264_21","地图实例","黄金海岸","樱桃鱼"],["ie_0264_22","地图实例","纳赛尔湖","樱桃鱼"],["ie_0264_23","地图实例","山岳河流区","樱桃鱼"],["ie_0264_24","地图实例","维多利亚湖","樱桃鱼"],["ie_0264_25","地图实例","伊萨菲厄泽","樱桃鱼"],["ie_0264_26","地图实例","雷克雅未克","樱桃鱼"],["ie_0264_27","地图实例","维克","樱桃鱼"],["ie_0264_28","地图实例","波多黎各岛","樱桃鱼"],["ie_0264_29","地图实例","迈阿密海滩","樱桃鱼"],["ie_0264_30","地图实例","百慕大群岛","樱桃鱼"],["ie_0264_31","地图实例","米诺安","樱桃鱼"],["ie_0264_32","地图实例","","樱桃鱼"],["ie_0264_33","地图实例","奥利哈康","樱桃鱼"],["ie_0264_34","地图实例","玛雅森林","樱桃鱼"],["ie_0264_35","地图实例","利莫里亚","樱桃鱼"],["ie_0264_36","地图实例","因帕伊斯","樱桃鱼"],["ie_0264_37","地图实例","罗德姆斯","樱桃鱼"],["ie_0264_38","地图实例","卡罗莱恩斯","樱桃鱼"],["ie_0264_39","地图实例","阿尔芬西亚","樱桃鱼"],["ie_0264_40","地图实例","阿尔加达文","樱桃鱼"],["ie_0264_41","地图实例","阿姆蒂汉","樱桃鱼"],["ie_0264_42","地图实例","玛格菲利亚","樱桃鱼"]],"sib":[["feb_fi_0702_01","活泼的樱花鱼",5,"special"]],"areas":[],"cam":{"ani_jump":2.08,"ani_splash":2.16}},{"name":"feb_fi_0265_01","cn":"红海龟","ko":"","kind":"地图实例","mesh":"MSH_01_SeaTurtle","verts":888,"tris":1280,"bones":14,"clips":4,"tex":"tex_0265","bundle":"tex_0265","src":"tex_0265.unity3d","cliptags":["ani_swim","ani_jump","ani_splash","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0265_01","地图实例","怀基基海滩","红海龟"],["ie_0265_02","地图实例","恐龙湾","红海龟"],["ie_0265_03","地图实例","捕鲸镇海滩","红海龟"],["ie_0265_04","地图实例","苏必利尔湖","红海龟"],["ie_0265_05","地图实例","夏威夷大岛","红海龟"],["ie_0265_06","地图实例","米尼通卡海滩","红海龟"],["ie_0265_07","地图实例","挑战者深渊","红海龟"],["ie_0265_08","地图实例","菲律宾海","红海龟"],["ie_0265_09","地图实例","太平洋","红海龟"],["ie_0265_10","地图实例","亚马逊三角洲","红海龟"],["ie_0265_11","地图实例","亚马逊河干流","红海龟"],["ie_0265_12","地图实例","尼格罗河","红海龟"],["ie_0265_13","地图实例","那不勒斯","红海龟"],["ie_0265_14","地图实例","马温港口","红海龟"],["ie_0265_15","地图实例","贝贾亚","红海龟"],["ie_0265_16","地图实例","漓江","红海龟"],["ie_0265_17","地图实例","洞庭湖","红海龟"],["ie_0265_18","地图实例","张家界","红海龟"],["ie_0265_19","地图实例","悉尼","红海龟"],["ie_0265_20","地图实例","瓦塔莫里海滩","红海龟"],["ie_0265_21","地图实例","黄金海岸","红海龟"],["ie_0265_22","地图实例","纳赛尔湖","红海龟"],["ie_0265_23","地图实例","山岳河流区","红海龟"],["ie_0265_24","地图实例","维多利亚湖","红海龟"],["ie_0265_25","地图实例","伊萨菲厄泽","红海龟"],["ie_0265_26","地图实例","雷克雅未克","红海龟"],["ie_0265_27","地图实例","维克","红海龟"],["ie_0265_28","地图实例","波多黎各岛","红海龟"],["ie_0265_29","地图实例","迈阿密海滩","红海龟"],["ie_0265_30","地图实例","百慕大群岛","红海龟"],["ie_0265_31","地图实例","米诺安","红海龟"],["ie_0265_32","地图实例","","红海龟"],["ie_0265_33","地图实例","奥利哈康","红海龟"],["ie_0265_34","地图实例","玛雅森林","红海龟"],["ie_0265_35","地图实例","利莫里亚","红海龟"],["ie_0265_36","地图实例","因帕伊斯","红海龟"],["ie_0265_37","地图实例","罗德姆斯","红海龟"],["ie_0265_38","地图实例","卡罗莱恩斯","红海龟"],["ie_0265_39","地图实例","阿尔芬西亚","红海龟"],["ie_0265_40","地图实例","阿尔加达文","红海龟"],["ie_0265_41","地图实例","阿姆蒂汉","红海龟"],["ie_0265_42","地图实例","玛格菲利亚","红海龟"]],"sib":[],"areas":[],"cam":{"ani_jump":2.13,"ani_splash":2.14}},{"name":"feb_fi_0358_01","cn":"红色枫叶鱼","ko":"","kind":"地图实例","mesh":"MapleFish_Boss","verts":1193,"tris":1650,"bones":17,"clips":3,"tex":"Tex_0358_0359","bundle":"tex_0358_0359","src":"tex_0358_0359.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0358_01","地图实例","怀基基海滩","红色枫叶鱼"],["ie_0358_02","地图实例","恐龙湾","红色枫叶鱼"],["ie_0358_03","地图实例","捕鲸镇海滩","红色枫叶鱼"],["ie_0358_04","地图实例","苏必利尔湖","红色枫叶鱼"],["ie_0358_05","地图实例","夏威夷大岛","红色枫叶鱼"],["ie_0358_06","地图实例","米尼通卡海滩","红色枫叶鱼"],["ie_0358_07","地图实例","挑战者深渊","红色枫叶鱼"],["ie_0358_08","地图实例","菲律宾海","红色枫叶鱼"],["ie_0358_09","地图实例","太平洋","红色枫叶鱼"],["ie_0358_10","地图实例","亚马逊三角洲","红色枫叶鱼"],["ie_0358_11","地图实例","亚马逊河干流","红色枫叶鱼"],["ie_0358_12","地图实例","尼格罗河","红色枫叶鱼"],["ie_0358_13","地图实例","那不勒斯","红色枫叶鱼"],["ie_0358_14","地图实例","马温港口","红色枫叶鱼"],["ie_0358_15","地图实例","贝贾亚","红色枫叶鱼"],["ie_0358_16","地图实例","漓江","红色枫叶鱼"],["ie_0358_17","地图实例","洞庭湖","红色枫叶鱼"],["ie_0358_18","地图实例","张家界","红色枫叶鱼"],["ie_0358_19","地图实例","悉尼","红色枫叶鱼"],["ie_0358_20","地图实例","瓦塔莫里海滩","红色枫叶鱼"],["ie_0358_21","地图实例","黄金海岸","红色枫叶鱼"],["ie_0358_22","地图实例","纳赛尔湖","红色枫叶鱼"],["ie_0358_23","地图实例","山岳河流区","红色枫叶鱼"],["ie_0358_24","地图实例","维多利亚湖","红色枫叶鱼"],["ie_0358_25","地图实例","伊萨菲厄泽","红色枫叶鱼"],["ie_0358_26","地图实例","雷克雅未克","红色枫叶鱼"],["ie_0358_27","地图实例","维克","红色枫叶鱼"],["ie_0358_28","地图实例","波多黎各岛","红色枫叶鱼"],["ie_0358_29","地图实例","迈阿密海滩","红色枫叶鱼"],["ie_0358_30","地图实例","百慕大群岛","红色枫叶鱼"],["ie_0358_31","地图实例","米诺安","红色枫叶鱼"],["ie_0358_32","地图实例","","红色枫叶鱼"],["ie_0358_33","地图实例","奥利哈康","红色枫叶鱼"],["ie_0358_34","地图实例","玛雅森林","红色枫叶鱼"],["ie_0358_35","地图实例","利莫里亚","红色枫叶鱼"],["ie_0358_36","地图实例","因帕伊斯","红色枫叶鱼"],["ie_0358_37","地图实例","罗德姆斯","红色枫叶鱼"],["ie_0358_38","地图实例","卡罗莱恩斯","红色枫叶鱼"],["ie_0358_39","地图实例","阿尔芬西亚","红色枫叶鱼"],["ie_0358_40","地图实例","阿尔加达文","红色枫叶鱼"],["ie_0358_41","地图实例","阿姆蒂汉","红色枫叶鱼"],["ie_0358_42","地图实例","玛格菲利亚","红色枫叶鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.06}},{"name":"feb_fi_0360_01","cn":"万圣节鮟鱇","ko":"","kind":"地图实例","mesh":"BossHalloween","verts":3035,"tris":3429,"bones":17,"clips":3,"tex":"Tex_0360","bundle":"tex_0360","src":"tex_0360.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0360_01","地图实例","怀基基海滩","万圣节鮟鱇"],["ie_0360_02","地图实例","恐龙湾","万圣节鮟鱇"],["ie_0360_03","地图实例","捕鲸镇海滩","万圣节鮟鱇"],["ie_0360_04","地图实例","苏必利尔湖","万圣节鮟鱇"],["ie_0360_05","地图实例","夏威夷大岛","万圣节鮟鱇"],["ie_0360_06","地图实例","米尼通卡海滩","万圣节鮟鱇"],["ie_0360_07","地图实例","挑战者深渊","万圣节鮟鱇"],["ie_0360_08","地图实例","菲律宾海","万圣节鮟鱇"],["ie_0360_09","地图实例","太平洋","万圣节鮟鱇"],["ie_0360_10","地图实例","亚马逊三角洲","万圣节鮟鱇"],["ie_0360_11","地图实例","亚马逊河干流","万圣节鮟鱇"],["ie_0360_12","地图实例","尼格罗河","万圣节鮟鱇"],["ie_0360_13","地图实例","那不勒斯","万圣节鮟鱇"],["ie_0360_14","地图实例","马温港口","万圣节鮟鱇"],["ie_0360_15","地图实例","贝贾亚","万圣节鮟鱇"],["ie_0360_16","地图实例","漓江","万圣节鮟鱇"],["ie_0360_17","地图实例","洞庭湖","万圣节鮟鱇"],["ie_0360_18","地图实例","张家界","万圣节鮟鱇"],["ie_0360_19","地图实例","悉尼","万圣节鮟鱇"],["ie_0360_20","地图实例","瓦塔莫里海滩","万圣节鮟鱇"],["ie_0360_21","地图实例","黄金海岸","万圣节鮟鱇"],["ie_0360_22","地图实例","纳赛尔湖","万圣节鮟鱇"],["ie_0360_23","地图实例","山岳河流区","万圣节鮟鱇"],["ie_0360_24","地图实例","维多利亚湖","万圣节鮟鱇"],["ie_0360_25","地图实例","伊萨菲厄泽","万圣节鮟鱇"],["ie_0360_26","地图实例","雷克雅未克","万圣节鮟鱇"],["ie_0360_27","地图实例","维克","万圣节鮟鱇"],["ie_0360_28","地图实例","波多黎各岛","万圣节鮟鱇"],["ie_0360_29","地图实例","迈阿密海滩","万圣节鮟鱇"],["ie_0360_30","地图实例","百慕大群岛","万圣节鮟鱇"],["ie_0360_31","地图实例","米诺安","万圣节鮟鱇"],["ie_0360_32","地图实例","","万圣节鮟鱇"],["ie_0360_33","地图实例","奥利哈康","万圣节鮟鱇"],["ie_0360_34","地图实例","玛雅森林","万圣节鮟鱇"],["ie_0360_35","地图实例","利莫里亚","万圣节鮟鱇"],["ie_0360_36","地图实例","因帕伊斯","万圣节鮟鱇"],["ie_0360_37","地图实例","罗德姆斯","万圣节鮟鱇"],["ie_0360_38","地图实例","卡罗莱恩斯","万圣节鮟鱇"],["ie_0360_39","地图实例","阿尔芬西亚","万圣节鮟鱇"],["ie_0360_40","地图实例","阿尔加达文","万圣节鮟鱇"],["ie_0360_41","地图实例","阿姆蒂汉","万圣节鮟鱇"],["ie_0360_42","地图实例","玛格菲利亚","万圣节鮟鱇"]],"sib":[],"areas":[],"cam":{"ani_jump":2.17}},{"name":"feb_fi_0361_01","cn":"南瓜幽灵","ko":"","kind":"地图实例","mesh":"NormalHalloween","verts":914,"tris":1224,"bones":7,"clips":3,"tex":"Tex_0361","bundle":"tex_0361","src":"tex_0361.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0361_01","地图实例","怀基基海滩","南瓜幽灵"],["ie_0361_02","地图实例","恐龙湾","南瓜幽灵"],["ie_0361_03","地图实例","捕鲸镇海滩","南瓜幽灵"],["ie_0361_04","地图实例","苏必利尔湖","南瓜幽灵"],["ie_0361_05","地图实例","夏威夷大岛","南瓜幽灵"],["ie_0361_06","地图实例","米尼通卡海滩","南瓜幽灵"],["ie_0361_07","地图实例","挑战者深渊","南瓜幽灵"],["ie_0361_08","地图实例","菲律宾海","南瓜幽灵"],["ie_0361_09","地图实例","太平洋","南瓜幽灵"],["ie_0361_10","地图实例","亚马逊三角洲","南瓜幽灵"],["ie_0361_11","地图实例","亚马逊河干流","南瓜幽灵"],["ie_0361_12","地图实例","尼格罗河","南瓜幽灵"],["ie_0361_13","地图实例","那不勒斯","南瓜幽灵"],["ie_0361_14","地图实例","马温港口","南瓜幽灵"],["ie_0361_15","地图实例","贝贾亚","南瓜幽灵"],["ie_0361_16","地图实例","漓江","南瓜幽灵"],["ie_0361_17","地图实例","洞庭湖","南瓜幽灵"],["ie_0361_18","地图实例","张家界","南瓜幽灵"],["ie_0361_19","地图实例","悉尼","南瓜幽灵"],["ie_0361_20","地图实例","瓦塔莫里海滩","南瓜幽灵"],["ie_0361_21","地图实例","黄金海岸","南瓜幽灵"],["ie_0361_22","地图实例","纳赛尔湖","南瓜幽灵"],["ie_0361_23","地图实例","山岳河流区","南瓜幽灵"],["ie_0361_24","地图实例","维多利亚湖","南瓜幽灵"],["ie_0361_25","地图实例","伊萨菲厄泽","南瓜幽灵"],["ie_0361_26","地图实例","雷克雅未克","南瓜幽灵"],["ie_0361_27","地图实例","维克","南瓜幽灵"],["ie_0361_28","地图实例","波多黎各岛","南瓜幽灵"],["ie_0361_29","地图实例","迈阿密海滩","南瓜幽灵"],["ie_0361_30","地图实例","百慕大群岛","南瓜幽灵"],["ie_0361_31","地图实例","米诺安","南瓜幽灵"],["ie_0361_32","地图实例","","南瓜幽灵"],["ie_0361_33","地图实例","奥利哈康","南瓜幽灵"],["ie_0361_34","地图实例","玛雅森林","南瓜幽灵"],["ie_0361_35","地图实例","利莫里亚","南瓜幽灵"],["ie_0361_36","地图实例","因帕伊斯","南瓜幽灵"],["ie_0361_37","地图实例","罗德姆斯","南瓜幽灵"],["ie_0361_38","地图实例","卡罗莱恩斯","南瓜幽灵"],["ie_0361_39","地图实例","阿尔芬西亚","南瓜幽灵"],["ie_0361_40","地图实例","阿尔加达文","南瓜幽灵"],["ie_0361_41","地图实例","阿姆蒂汉","南瓜幽灵"],["ie_0361_42","地图实例","玛格菲利亚","南瓜幽灵"]],"sib":[],"areas":[],"cam":{"ani_jump":1.74}},{"name":"feb_fi_0395_01","cn":"月光鱼","ko":"","kind":"地图实例","mesh":"MSH_05_BlueTang","verts":527,"tris":764,"bones":5,"clips":4,"tex":"Tex_0395","bundle":"tex_0395","src":"tex_0395.unity3d","cliptags":["ani_swim","ani_jump","ani_splash","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0395_01","地图实例","怀基基海滩","月光鱼"],["ie_0395_02","地图实例","恐龙湾","月光鱼"],["ie_0395_03","地图实例","捕鲸镇海滩","月光鱼"],["ie_0395_04","地图实例","苏必利尔湖","月光鱼"],["ie_0395_05","地图实例","夏威夷大岛","月光鱼"],["ie_0395_06","地图实例","米尼通卡海滩","月光鱼"],["ie_0395_07","地图实例","挑战者深渊","月光鱼"],["ie_0395_08","地图实例","菲律宾海","月光鱼"],["ie_0395_09","地图实例","太平洋","月光鱼"],["ie_0395_10","地图实例","亚马逊三角洲","月光鱼"],["ie_0395_11","地图实例","亚马逊河干流","月光鱼"],["ie_0395_12","地图实例","尼格罗河","月光鱼"],["ie_0395_13","地图实例","那不勒斯","月光鱼"],["ie_0395_14","地图实例","马温港口","月光鱼"],["ie_0395_15","地图实例","贝贾亚","月光鱼"],["ie_0395_16","地图实例","漓江","月光鱼"],["ie_0395_17","地图实例","洞庭湖","月光鱼"],["ie_0395_18","地图实例","张家界","月光鱼"],["ie_0395_19","地图实例","悉尼","月光鱼"],["ie_0395_20","地图实例","瓦塔莫里海滩","月光鱼"],["ie_0395_21","地图实例","黄金海岸","月光鱼"],["ie_0395_22","地图实例","纳赛尔湖","月光鱼"],["ie_0395_23","地图实例","山岳河流区","月光鱼"],["ie_0395_24","地图实例","维多利亚湖","月光鱼"],["ie_0395_25","地图实例","伊萨菲厄泽","月光鱼"],["ie_0395_26","地图实例","雷克雅未克","月光鱼"],["ie_0395_27","地图实例","维克","月光鱼"],["ie_0395_28","地图实例","波多黎各岛","月光鱼"],["ie_0395_29","地图实例","迈阿密海滩","月光鱼"],["ie_0395_30","地图实例","百慕大群岛","月光鱼"],["ie_0395_31","地图实例","米诺安","月光鱼"],["ie_0395_32","地图实例","","月光鱼"],["ie_0395_33","地图实例","奥利哈康","月光鱼"],["ie_0395_34","地图实例","玛雅森林","月光鱼"],["ie_0395_35","地图实例","利莫里亚","月光鱼"],["ie_0395_36","地图实例","因帕伊斯","月光鱼"],["ie_0395_37","地图实例","罗德姆斯","月光鱼"],["ie_0395_38","地图实例","卡罗莱恩斯","月光鱼"],["ie_0395_39","地图实例","阿尔芬西亚","月光鱼"],["ie_0395_40","地图实例","阿尔加达文","月光鱼"],["ie_0395_41","地图实例","阿姆蒂汉","月光鱼"],["ie_0395_42","地图实例","玛格菲利亚","月光鱼"]],"sib":[["feb_fi_0144_01","蓝色刺尾鲷鱼",3,"m0001"]],"areas":[],"cam":{"ani_jump":1.69,"ani_splash":1.73}},{"name":"feb_fi_0423_01","cn":"粉色蝾螈","ko":"","kind":"地图实例","mesh":"Axolotl","verts":1348,"tris":1964,"bones":28,"clips":3,"tex":"Tex_0423","bundle":"tex_0423","src":"tex_0423.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0423_01","地图实例","怀基基海滩","粉色蝾螈"],["ie_0423_02","地图实例","恐龙湾","粉色蝾螈"],["ie_0423_03","地图实例","捕鲸镇海滩","粉色蝾螈"],["ie_0423_04","地图实例","苏必利尔湖","粉色蝾螈"],["ie_0423_05","地图实例","夏威夷大岛","粉色蝾螈"],["ie_0423_06","地图实例","米尼通卡海滩","粉色蝾螈"],["ie_0423_07","地图实例","挑战者深渊","粉色蝾螈"],["ie_0423_08","地图实例","菲律宾海","粉色蝾螈"],["ie_0423_09","地图实例","太平洋","粉色蝾螈"],["ie_0423_10","地图实例","亚马逊三角洲","粉色蝾螈"],["ie_0423_11","地图实例","亚马逊河干流","粉色蝾螈"],["ie_0423_12","地图实例","尼格罗河","粉色蝾螈"],["ie_0423_13","地图实例","那不勒斯","粉色蝾螈"],["ie_0423_14","地图实例","马温港口","粉色蝾螈"],["ie_0423_15","地图实例","贝贾亚","粉色蝾螈"],["ie_0423_16","地图实例","漓江","粉色蝾螈"],["ie_0423_17","地图实例","洞庭湖","粉色蝾螈"],["ie_0423_18","地图实例","张家界","粉色蝾螈"],["ie_0423_19","地图实例","悉尼","粉色蝾螈"],["ie_0423_20","地图实例","瓦塔莫里海滩","粉色蝾螈"],["ie_0423_21","地图实例","黄金海岸","粉色蝾螈"],["ie_0423_22","地图实例","纳赛尔湖","粉色蝾螈"],["ie_0423_23","地图实例","山岳河流区","粉色蝾螈"],["ie_0423_24","地图实例","维多利亚湖","粉色蝾螈"],["ie_0423_25","地图实例","伊萨菲厄泽","粉色蝾螈"],["ie_0423_26","地图实例","雷克雅未克","粉色蝾螈"],["ie_0423_27","地图实例","维克","粉色蝾螈"],["ie_0423_28","地图实例","波多黎各岛","粉色蝾螈"],["ie_0423_29","地图实例","山岳河流区","粉色蝾螈"],["ie_0423_30","地图实例","维多利亚湖","粉色蝾螈"],["ie_0423_31","地图实例","米诺安","粉色蝾螈"],["ie_0423_32","地图实例","","粉色蝾螈"],["ie_0423_33","地图实例","奥利哈康","粉色蝾螈"],["ie_0423_34","地图实例","玛雅森林","粉色蝾螈"],["ie_0423_35","地图实例","利莫里亚","粉色蝾螈"],["ie_0423_36","地图实例","因帕伊斯","粉色蝾螈"],["ie_0423_37","地图实例","罗德姆斯","粉色蝾螈"],["ie_0423_38","地图实例","卡罗莱恩斯","粉色蝾螈"],["ie_0423_39","地图实例","阿尔芬西亚","粉色蝾螈"],["ie_0423_40","地图实例","阿尔加达文","粉色蝾螈"],["ie_0423_41","地图实例","阿姆蒂汉","粉色蝾螈"],["ie_0423_42","地图实例","玛格菲利亚","粉色蝾螈"]],"sib":[],"areas":[],"cam":{"ani_jump":2.16}},{"name":"feb_fi_0428_01","cn":"黑色蝾螈","ko":"","kind":"地图实例","mesh":"tiger salamander larva","verts":1556,"tris":2334,"bones":26,"clips":3,"tex":"Tex_0427","bundle":"tex_0428","src":"tex_0428.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0428_01","地图实例","怀基基海滩","黑色蝾螈"],["ie_0428_02","地图实例","恐龙湾","黑色蝾螈"],["ie_0428_03","地图实例","捕鲸镇海滩","黑色蝾螈"],["ie_0428_04","地图实例","苏必利尔湖","黑色蝾螈"],["ie_0428_05","地图实例","夏威夷大岛","黑色蝾螈"],["ie_0428_06","地图实例","米尼通卡海滩","黑色蝾螈"],["ie_0428_07","地图实例","挑战者深渊","黑色蝾螈"],["ie_0428_08","地图实例","菲律宾海","黑色蝾螈"],["ie_0428_09","地图实例","太平洋","黑色蝾螈"],["ie_0428_10","地图实例","亚马逊三角洲","黑色蝾螈"],["ie_0428_11","地图实例","亚马逊河干流","黑色蝾螈"],["ie_0428_12","地图实例","尼格罗河","黑色蝾螈"],["ie_0428_13","地图实例","那不勒斯","黑色蝾螈"],["ie_0428_14","地图实例","马温港口","黑色蝾螈"],["ie_0428_15","地图实例","贝贾亚","黑色蝾螈"],["ie_0428_16","地图实例","漓江","黑色蝾螈"],["ie_0428_17","地图实例","洞庭湖","黑色蝾螈"],["ie_0428_18","地图实例","张家界","黑色蝾螈"],["ie_0428_19","地图实例","悉尼","黑色蝾螈"],["ie_0428_20","地图实例","瓦塔莫里海滩","黑色蝾螈"],["ie_0428_21","地图实例","黄金海岸","黑色蝾螈"],["ie_0428_22","地图实例","纳赛尔湖","黑色蝾螈"],["ie_0428_23","地图实例","山岳河流区","黑色蝾螈"],["ie_0428_24","地图实例","维多利亚湖","黑色蝾螈"],["ie_0428_25","地图实例","伊萨菲厄泽","黑色蝾螈"],["ie_0428_26","地图实例","雷克雅未克","黑色蝾螈"],["ie_0428_27","地图实例","维克","黑色蝾螈"],["ie_0428_28","地图实例","波多黎各岛","黑色蝾螈"],["ie_0428_29","地图实例","迈阿密海滩","黑色蝾螈"],["ie_0428_30","地图实例","百慕大群岛","黑色蝾螈"],["ie_0428_31","地图实例","米诺安","黑色蝾螈"],["ie_0428_32","地图实例","","黑色蝾螈"],["ie_0428_33","地图实例","奥利哈康","黑色蝾螈"],["ie_0428_34","地图实例","玛雅森林","黑色蝾螈"],["ie_0428_35","地图实例","利莫里亚","黑色蝾螈"],["ie_0428_36","地图实例","因帕伊斯","黑色蝾螈"],["ie_0428_37","地图实例","罗德姆斯","黑色蝾螈"],["ie_0428_38","地图实例","卡罗莱恩斯","黑色蝾螈"],["ie_0428_39","地图实例","阿尔芬西亚","黑色蝾螈"],["ie_0428_40","地图实例","阿尔加达文","黑色蝾螈"],["ie_0428_41","地图实例","阿姆蒂汉","黑色蝾螈"],["ie_0428_42","地图实例","玛格菲利亚","黑色蝾螈"]],"sib":[],"areas":[],"cam":{"ani_jump":2.38}},{"name":"feb_fi_0431_01","cn":"太阳鱼","ko":"","kind":"地图实例","mesh":"sunfish","verts":1725,"tris":2424,"bones":21,"clips":3,"tex":"Tex_0431","bundle":"tex_0431","src":"tex_0431.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0431_01","地图实例","怀基基海滩","太阳鱼"],["ie_0431_02","地图实例","恐龙湾","太阳鱼"],["ie_0431_03","地图实例","捕鲸镇海滩","太阳鱼"],["ie_0431_04","地图实例","苏必利尔湖","太阳鱼"],["ie_0431_05","地图实例","夏威夷大岛","太阳鱼"],["ie_0431_06","地图实例","米尼通卡海滩","太阳鱼"],["ie_0431_07","地图实例","挑战者深渊","太阳鱼"],["ie_0431_08","地图实例","菲律宾海","太阳鱼"],["ie_0431_09","地图实例","太平洋","太阳鱼"],["ie_0431_10","地图实例","亚马逊三角洲","太阳鱼"],["ie_0431_11","地图实例","亚马逊河干流","太阳鱼"],["ie_0431_12","地图实例","尼格罗河","太阳鱼"],["ie_0431_13","地图实例","那不勒斯","太阳鱼"],["ie_0431_14","地图实例","马温港口","太阳鱼"],["ie_0431_15","地图实例","贝贾亚","太阳鱼"],["ie_0431_16","地图实例","漓江","太阳鱼"],["ie_0431_17","地图实例","洞庭湖","太阳鱼"],["ie_0431_18","地图实例","张家界","太阳鱼"],["ie_0431_19","地图实例","悉尼","太阳鱼"],["ie_0431_20","地图实例","瓦塔莫里海滩","太阳鱼"],["ie_0431_21","地图实例","黄金海岸","太阳鱼"],["ie_0431_22","地图实例","纳赛尔湖","太阳鱼"],["ie_0431_23","地图实例","山岳河流区","太阳鱼"],["ie_0431_24","地图实例","维多利亚湖","太阳鱼"],["ie_0431_25","地图实例","伊萨菲厄泽","太阳鱼"],["ie_0431_26","地图实例","雷克雅未克","太阳鱼"],["ie_0431_27","地图实例","维克","太阳鱼"],["ie_0431_28","地图实例","波多黎各岛","太阳鱼"],["ie_0431_29","地图实例","迈阿密海滩","太阳鱼"],["ie_0431_30","地图实例","百慕大群岛","太阳鱼"],["ie_0431_31","地图实例","米诺安","太阳鱼"],["ie_0431_32","地图实例","","太阳鱼"],["ie_0431_33","地图实例","奥利哈康","太阳鱼"],["ie_0431_34","地图实例","玛雅森林","太阳鱼"],["ie_0431_35","地图实例","利莫里亚","太阳鱼"],["ie_0431_36","地图实例","因帕伊斯","太阳鱼"],["ie_0431_37","地图实例","罗德姆斯","太阳鱼"],["ie_0431_38","地图实例","卡罗莱恩斯","太阳鱼"],["ie_0431_39","地图实例","阿尔芬西亚","太阳鱼"],["ie_0431_40","地图实例","阿尔加达文","太阳鱼"],["ie_0431_41","地图实例","阿姆蒂汉","太阳鱼"],["ie_0431_42","地图实例","玛格菲利亚","太阳鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.04}},{"name":"feb_fi_0432_01","cn":"风之鱼","ko":"","kind":"地图实例","mesh":"WindFish","verts":1190,"tris":1712,"bones":18,"clips":3,"tex":"Tex_0432","bundle":"tex_0432","src":"tex_0432.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0432_01","地图实例","怀基基海滩","风之鱼"],["ie_0432_02","地图实例","恐龙湾","风之鱼"],["ie_0432_03","地图实例","捕鲸镇海滩","风之鱼"],["ie_0432_04","地图实例","苏必利尔湖","风之鱼"],["ie_0432_05","地图实例","夏威夷大岛","风之鱼"],["ie_0432_06","地图实例","米尼通卡海滩","风之鱼"],["ie_0432_07","地图实例","米尼通卡海滩","风之鱼"],["ie_0432_08","地图实例","菲律宾海","风之鱼"],["ie_0432_09","地图实例","太平洋","风之鱼"],["ie_0432_10","地图实例","亚马逊三角洲","风之鱼"],["ie_0432_11","地图实例","亚马逊河干流","风之鱼"],["ie_0432_12","地图实例","尼格罗河","风之鱼"],["ie_0432_13","地图实例","那不勒斯","风之鱼"],["ie_0432_14","地图实例","马温港口","风之鱼"],["ie_0432_15","地图实例","贝贾亚","风之鱼"],["ie_0432_16","地图实例","漓江","风之鱼"],["ie_0432_17","地图实例","洞庭湖","风之鱼"],["ie_0432_18","地图实例","张家界","风之鱼"],["ie_0432_19","地图实例","悉尼","风之鱼"],["ie_0432_20","地图实例","瓦塔莫里海滩","风之鱼"],["ie_0432_21","地图实例","黄金海岸","风之鱼"],["ie_0432_22","地图实例","纳赛尔湖","风之鱼"],["ie_0432_23","地图实例","山岳河流区","风之鱼"],["ie_0432_24","地图实例","维多利亚湖","风之鱼"],["ie_0432_25","地图实例","伊萨菲厄泽","风之鱼"],["ie_0432_26","地图实例","雷克雅未克","风之鱼"],["ie_0432_27","地图实例","维克","风之鱼"],["ie_0432_28","地图实例","波多黎各岛","风之鱼"],["ie_0432_29","地图实例","迈阿密海滩","风之鱼"],["ie_0432_30","地图实例","百慕大群岛","风之鱼"],["ie_0432_31","地图实例","米诺安","风之鱼"],["ie_0432_32","地图实例","","风之鱼"],["ie_0432_33","地图实例","奥利哈康","风之鱼"],["ie_0432_34","地图实例","玛雅森林","风之鱼"],["ie_0432_35","地图实例","利莫里亚","风之鱼"],["ie_0432_36","地图实例","因帕伊斯","风之鱼"],["ie_0432_37","地图实例","罗德姆斯","风之鱼"],["ie_0432_38","地图实例","卡罗莱恩斯","风之鱼"],["ie_0432_39","地图实例","阿尔芬西亚","风之鱼"],["ie_0432_40","地图实例","阿尔加达文","风之鱼"],["ie_0432_41","地图实例","阿姆蒂汉","风之鱼"],["ie_0432_42","地图实例","玛格菲利亚","风之鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.22}},{"name":"feb_fi_0757_01","cn":"亡灵万圣节鮟鱇","ko":"","kind":"地图实例","mesh":"Halloween Ghost","verts":2771,"tris":3888,"bones":20,"clips":3,"tex":"Tex_0757","bundle":"tex_0757","src":"tex_0757.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0433_01","地图实例","怀基基海滩","亡灵万圣节鮟鱇"],["ie_0433_02","地图实例","恐龙湾","亡灵万圣节鮟鱇"],["ie_0433_03","地图实例","捕鲸镇海滩","亡灵万圣节鮟鱇"],["ie_0433_04","地图实例","苏必利尔湖","亡灵万圣节鮟鱇"],["ie_0433_05","地图实例","夏威夷大岛","亡灵万圣节鮟鱇"],["ie_0433_06","地图实例","米尼通卡海滩","亡灵万圣节鮟鱇"],["ie_0433_07","地图实例","米尼通卡海滩","亡灵万圣节鮟鱇"],["ie_0433_08","地图实例","菲律宾海","亡灵万圣节鮟鱇"],["ie_0433_09","地图实例","太平洋","亡灵万圣节鮟鱇"],["ie_0433_10","地图实例","亚马逊三角洲","亡灵万圣节鮟鱇"],["ie_0433_11","地图实例","亚马逊河干流","亡灵万圣节鮟鱇"],["ie_0433_12","地图实例","尼格罗河","亡灵万圣节鮟鱇"],["ie_0433_13","地图实例","那不勒斯","亡灵万圣节鮟鱇"],["ie_0433_14","地图实例","马温港口","亡灵万圣节鮟鱇"],["ie_0433_15","地图实例","贝贾亚","亡灵万圣节鮟鱇"],["ie_0433_16","地图实例","漓江","亡灵万圣节鮟鱇"],["ie_0433_17","地图实例","洞庭湖","亡灵万圣节鮟鱇"],["ie_0433_18","地图实例","张家界","亡灵万圣节鮟鱇"],["ie_0433_19","地图实例","悉尼","亡灵万圣节鮟鱇"],["ie_0433_20","地图实例","瓦塔莫里海滩","亡灵万圣节鮟鱇"],["ie_0433_21","地图实例","黄金海岸","亡灵万圣节鮟鱇"],["ie_0433_22","地图实例","纳赛尔湖","亡灵万圣节鮟鱇"],["ie_0433_23","地图实例","山岳河流区","亡灵万圣节鮟鱇"],["ie_0433_24","地图实例","维多利亚湖","亡灵万圣节鮟鱇"],["ie_0433_25","地图实例","伊萨菲厄泽","亡灵万圣节鮟鱇"],["ie_0433_26","地图实例","雷克雅未克","亡灵万圣节鮟鱇"],["ie_0433_27","地图实例","维克","亡灵万圣节鮟鱇"],["ie_0433_28","地图实例","波多黎各岛","亡灵万圣节鮟鱇"],["ie_0433_29","地图实例","迈阿密海滩","亡灵万圣节鮟鱇"],["ie_0433_30","地图实例","百慕大群岛","亡灵万圣节鮟鱇"],["ie_0433_31","地图实例","米诺安","亡灵万圣节鮟鱇"],["ie_0433_32","地图实例","","亡灵万圣节鮟鱇"],["ie_0433_33","地图实例","奥利哈康","亡灵万圣节鮟鱇"],["ie_0433_34","地图实例","玛雅森林","亡灵万圣节鮟鱇"],["ie_0433_35","地图实例","利莫里亚","亡灵万圣节鮟鱇"],["ie_0433_36","地图实例","因帕伊斯","亡灵万圣节鮟鱇"],["ie_0433_37","地图实例","罗德姆斯","亡灵万圣节鮟鱇"],["ie_0433_38","地图实例","卡罗莱恩斯","亡灵万圣节鮟鱇"],["ie_0433_39","地图实例","阿尔芬西亚","亡灵万圣节鮟鱇"],["ie_0433_40","地图实例","阿尔加达文","亡灵万圣节鮟鱇"],["ie_0433_41","地图实例","阿姆蒂汉","亡灵万圣节鮟鱇"],["ie_0433_42","地图实例","玛格菲利亚","亡灵万圣节鮟鱇"]],"sib":[],"areas":[],"cam":{"ani_jump":2.12}},{"name":"feb_fi_0775_01","cn":"海盗团礼物大马哈鱼","ko":"","kind":"地图实例","mesh":"The Pirates Gift Salmon","verts":1567,"tris":2269,"bones":6,"clips":3,"tex":"Tex_0775","bundle":"tex_0775","src":"tex_0775.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0434_01","地图实例","怀基基海滩","海盗团礼物大马哈鱼"],["ie_0434_02","地图实例","恐龙湾","海盗团礼物大马哈鱼"],["ie_0434_03","地图实例","捕鲸镇海滩","海盗团礼物大马哈鱼"],["ie_0434_04","地图实例","苏必利尔湖","海盗团礼物大马哈鱼"],["ie_0434_05","地图实例","夏威夷大岛","海盗团礼物大马哈鱼"],["ie_0434_06","地图实例","米尼通卡海滩","海盗团礼物大马哈鱼"],["ie_0434_07","地图实例","米尼通卡海滩","海盗团礼物大马哈鱼"],["ie_0434_08","地图实例","菲律宾海","海盗团礼物大马哈鱼"],["ie_0434_09","地图实例","太平洋","海盗团礼物大马哈鱼"],["ie_0434_10","地图实例","亚马逊三角洲","海盗团礼物大马哈鱼"],["ie_0434_11","地图实例","亚马逊河干流","海盗团礼物大马哈鱼"],["ie_0434_12","地图实例","尼格罗河","海盗团礼物大马哈鱼"],["ie_0434_13","地图实例","那不勒斯","海盗团礼物大马哈鱼"],["ie_0434_14","地图实例","马温港口","海盗团礼物大马哈鱼"],["ie_0434_15","地图实例","贝贾亚","海盗团礼物大马哈鱼"],["ie_0434_16","地图实例","漓江","海盗团礼物大马哈鱼"],["ie_0434_17","地图实例","洞庭湖","海盗团礼物大马哈鱼"],["ie_0434_18","地图实例","张家界","海盗团礼物大马哈鱼"],["ie_0434_19","地图实例","悉尼","海盗团礼物大马哈鱼"],["ie_0434_20","地图实例","瓦塔莫里海滩","海盗团礼物大马哈鱼"],["ie_0434_21","地图实例","黄金海岸","海盗团礼物大马哈鱼"],["ie_0434_22","地图实例","纳赛尔湖","海盗团礼物大马哈鱼"],["ie_0434_23","地图实例","山岳河流区","海盗团礼物大马哈鱼"],["ie_0434_24","地图实例","维多利亚湖","海盗团礼物大马哈鱼"],["ie_0434_25","地图实例","伊萨菲厄泽","海盗团礼物大马哈鱼"],["ie_0434_26","地图实例","雷克雅未克","海盗团礼物大马哈鱼"],["ie_0434_27","地图实例","维克","海盗团礼物大马哈鱼"],["ie_0434_28","地图实例","波多黎各岛","海盗团礼物大马哈鱼"],["ie_0434_29","地图实例","迈阿密海滩","海盗团礼物大马哈鱼"],["ie_0434_30","地图实例","百慕大群岛","海盗团礼物大马哈鱼"],["ie_0434_31","地图实例","米诺安","海盗团礼物大马哈鱼"],["ie_0434_32","地图实例","","海盗团礼物大马哈鱼"],["ie_0434_33","地图实例","奥利哈康","海盗团礼物大马哈鱼"],["ie_0434_34","地图实例","玛雅森林","海盗团礼物大马哈鱼"],["ie_0434_35","地图实例","利莫里亚","海盗团礼物大马哈鱼"],["ie_0434_36","地图实例","因帕伊斯","海盗团礼物大马哈鱼"],["ie_0434_37","地图实例","罗德姆斯","海盗团礼物大马哈鱼"],["ie_0434_38","地图实例","卡罗莱恩斯","海盗团礼物大马哈鱼"],["ie_0434_39","地图实例","阿尔芬西亚","海盗团礼物大马哈鱼"],["ie_0434_40","地图实例","阿尔加达文","海盗团礼物大马哈鱼"],["ie_0434_41","地图实例","阿姆蒂汉","海盗团礼物大马哈鱼"],["ie_0434_42","地图实例","玛格菲利亚","海盗团礼物大马哈鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":3.2}},{"name":"feb_fi_0776_01","cn":"海盗团礼物条石鲷","ko":"","kind":"地图实例","mesh":"The Pirates Gift Sheepshead","verts":2120,"tris":2753,"bones":7,"clips":3,"tex":"Tex_0776","bundle":"tex_0776","src":"tex_0776.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0435_01","地图实例","怀基基海滩","海盗团礼物条石鲷"],["ie_0435_02","地图实例","恐龙湾","海盗团礼物条石鲷"],["ie_0435_03","地图实例","捕鲸镇海滩","海盗团礼物条石鲷"],["ie_0435_04","地图实例","苏必利尔湖","海盗团礼物条石鲷"],["ie_0435_05","地图实例","夏威夷大岛","海盗团礼物条石鲷"],["ie_0435_06","地图实例","米尼通卡海滩","海盗团礼物条石鲷"],["ie_0435_07","地图实例","米尼通卡海滩","海盗团礼物条石鲷"],["ie_0435_08","地图实例","菲律宾海","海盗团礼物条石鲷"],["ie_0435_09","地图实例","太平洋","海盗团礼物条石鲷"],["ie_0435_10","地图实例","亚马逊三角洲","海盗团礼物条石鲷"],["ie_0435_11","地图实例","亚马逊河干流","海盗团礼物条石鲷"],["ie_0435_12","地图实例","尼格罗河","海盗团礼物条石鲷"],["ie_0435_13","地图实例","那不勒斯","海盗团礼物条石鲷"],["ie_0435_14","地图实例","马温港口","海盗团礼物条石鲷"],["ie_0435_15","地图实例","贝贾亚","海盗团礼物条石鲷"],["ie_0435_16","地图实例","漓江","海盗团礼物条石鲷"],["ie_0435_17","地图实例","洞庭湖","海盗团礼物条石鲷"],["ie_0435_18","地图实例","张家界","海盗团礼物条石鲷"],["ie_0435_19","地图实例","悉尼","海盗团礼物条石鲷"],["ie_0435_20","地图实例","瓦塔莫里海滩","海盗团礼物条石鲷"],["ie_0435_21","地图实例","黄金海岸","海盗团礼物条石鲷"],["ie_0435_22","地图实例","纳赛尔湖","海盗团礼物条石鲷"],["ie_0435_23","地图实例","山岳河流区","海盗团礼物条石鲷"],["ie_0435_24","地图实例","维多利亚湖","海盗团礼物条石鲷"],["ie_0435_25","地图实例","伊萨菲厄泽","海盗团礼物条石鲷"],["ie_0435_26","地图实例","雷克雅未克","海盗团礼物条石鲷"],["ie_0435_27","地图实例","维克","海盗团礼物条石鲷"],["ie_0435_28","地图实例","波多黎各岛","海盗团礼物条石鲷"],["ie_0435_29","地图实例","迈阿密海滩","海盗团礼物条石鲷"],["ie_0435_30","地图实例","百慕大群岛","海盗团礼物条石鲷"],["ie_0435_31","地图实例","米诺安","海盗团礼物条石鲷"],["ie_0435_32","地图实例","","海盗团礼物条石鲷"],["ie_0435_33","地图实例","奥利哈康","海盗团礼物条石鲷"],["ie_0435_34","地图实例","玛雅森林","海盗团礼物条石鲷"],["ie_0435_35","地图实例","利莫里亚","海盗团礼物条石鲷"],["ie_0435_36","地图实例","因帕伊斯","海盗团礼物条石鲷"],["ie_0435_37","地图实例","罗德姆斯","海盗团礼物条石鲷"],["ie_0435_38","地图实例","卡罗莱恩斯","海盗团礼物条石鲷"],["ie_0435_39","地图实例","阿尔芬西亚","海盗团礼物条石鲷"],["ie_0435_40","地图实例","阿尔加达文","海盗团礼物条石鲷"],["ie_0435_41","地图实例","阿姆蒂汉","海盗团礼物条石鲷"],["ie_0435_42","地图实例","玛格菲利亚","海盗团礼物条石鲷"]],"sib":[],"areas":[],"cam":{"ani_jump":1.72}},{"name":"feb_fi_0777_01","cn":"单尾鱼","ko":"","kind":"地图实例","mesh":"One-tailed Fish","verts":1966,"tris":2928,"bones":13,"clips":3,"tex":"Tex_0777","bundle":"tex_0777","src":"tex_0777.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0436_01","地图实例","怀基基海滩","单尾鱼"],["ie_0436_02","地图实例","恐龙湾","单尾鱼"],["ie_0436_03","地图实例","捕鲸镇海滩","单尾鱼"],["ie_0436_04","地图实例","苏必利尔湖","单尾鱼"],["ie_0436_05","地图实例","夏威夷大岛","单尾鱼"],["ie_0436_06","地图实例","米尼通卡海滩","单尾鱼"],["ie_0436_07","地图实例","米尼通卡海滩","单尾鱼"],["ie_0436_08","地图实例","菲律宾海","单尾鱼"],["ie_0436_09","地图实例","太平洋","单尾鱼"],["ie_0436_10","地图实例","亚马逊三角洲","单尾鱼"],["ie_0436_11","地图实例","亚马逊河干流","单尾鱼"],["ie_0436_12","地图实例","尼格罗河","单尾鱼"],["ie_0436_13","地图实例","那不勒斯","单尾鱼"],["ie_0436_14","地图实例","马温港口","单尾鱼"],["ie_0436_15","地图实例","贝贾亚","单尾鱼"],["ie_0436_16","地图实例","漓江","单尾鱼"],["ie_0436_17","地图实例","洞庭湖","单尾鱼"],["ie_0436_18","地图实例","张家界","单尾鱼"],["ie_0436_19","地图实例","悉尼","单尾鱼"],["ie_0436_20","地图实例","瓦塔莫里海滩","单尾鱼"],["ie_0436_21","地图实例","黄金海岸","单尾鱼"],["ie_0436_22","地图实例","纳赛尔湖","单尾鱼"],["ie_0436_23","地图实例","山岳河流区","单尾鱼"],["ie_0436_24","地图实例","维多利亚湖","单尾鱼"],["ie_0436_25","地图实例","伊萨菲厄泽","单尾鱼"],["ie_0436_26","地图实例","雷克雅未克","单尾鱼"],["ie_0436_27","地图实例","维克","单尾鱼"],["ie_0436_28","地图实例","波多黎各岛","单尾鱼"],["ie_0436_29","地图实例","迈阿密海滩","单尾鱼"],["ie_0436_30","地图实例","百慕大群岛","单尾鱼"],["ie_0436_31","地图实例","米诺安","单尾鱼"],["ie_0436_32","地图实例","","单尾鱼"],["ie_0436_33","地图实例","奥利哈康","单尾鱼"],["ie_0436_34","地图实例","玛雅森林","单尾鱼"],["ie_0436_35","地图实例","利莫里亚","单尾鱼"],["ie_0436_36","地图实例","因帕伊斯","单尾鱼"],["ie_0436_37","地图实例","罗德姆斯","单尾鱼"],["ie_0436_38","地图实例","卡罗莱恩斯","单尾鱼"],["ie_0436_39","地图实例","阿尔芬西亚","单尾鱼"],["ie_0436_40","地图实例","阿尔加达文","单尾鱼"],["ie_0436_41","地图实例","阿姆蒂汉","单尾鱼"],["ie_0436_42","地图实例","玛格菲利亚","单尾鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.15}},{"name":"feb_fi_0778_01","cn":"九尾鱼","ko":"","kind":"地图实例","mesh":"Nine-tailed Fish","verts":2682,"tris":3896,"bones":27,"clips":3,"tex":"Tex_0778","bundle":"tex_0778","src":"tex_0778.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0437_01","地图实例","怀基基海滩","九尾鱼"],["ie_0437_02","地图实例","恐龙湾","九尾鱼"],["ie_0437_03","地图实例","捕鲸镇海滩","九尾鱼"],["ie_0437_04","地图实例","苏必利尔湖","九尾鱼"],["ie_0437_05","地图实例","夏威夷大岛","九尾鱼"],["ie_0437_06","地图实例","米尼通卡海滩","九尾鱼"],["ie_0437_07","地图实例","米尼通卡海滩","九尾鱼"],["ie_0437_08","地图实例","菲律宾海","九尾鱼"],["ie_0437_09","地图实例","太平洋","九尾鱼"],["ie_0437_10","地图实例","亚马逊三角洲","九尾鱼"],["ie_0437_11","地图实例","亚马逊河干流","九尾鱼"],["ie_0437_12","地图实例","尼格罗河","九尾鱼"],["ie_0437_13","地图实例","那不勒斯","九尾鱼"],["ie_0437_14","地图实例","马温港口","九尾鱼"],["ie_0437_15","地图实例","贝贾亚","九尾鱼"],["ie_0437_16","地图实例","漓江","九尾鱼"],["ie_0437_17","地图实例","洞庭湖","九尾鱼"],["ie_0437_18","地图实例","张家界","九尾鱼"],["ie_0437_19","地图实例","悉尼","九尾鱼"],["ie_0437_20","地图实例","瓦塔莫里海滩","九尾鱼"],["ie_0437_21","地图实例","黄金海岸","九尾鱼"],["ie_0437_22","地图实例","纳赛尔湖","九尾鱼"],["ie_0437_23","地图实例","山岳河流区","九尾鱼"],["ie_0437_24","地图实例","维多利亚湖","九尾鱼"],["ie_0437_25","地图实例","伊萨菲厄泽","九尾鱼"],["ie_0437_26","地图实例","雷克雅未克","九尾鱼"],["ie_0437_27","地图实例","维克","九尾鱼"],["ie_0437_28","地图实例","波多黎各岛","九尾鱼"],["ie_0437_29","地图实例","迈阿密海滩","九尾鱼"],["ie_0437_30","地图实例","百慕大群岛","九尾鱼"],["ie_0437_31","地图实例","米诺安","九尾鱼"],["ie_0437_32","地图实例","","九尾鱼"],["ie_0437_33","地图实例","奥利哈康","九尾鱼"],["ie_0437_34","地图实例","玛雅森林","九尾鱼"],["ie_0437_35","地图实例","利莫里亚","九尾鱼"],["ie_0437_36","地图实例","因帕伊斯","九尾鱼"],["ie_0437_37","地图实例","罗德姆斯","九尾鱼"],["ie_0437_38","地图实例","卡罗莱恩斯","九尾鱼"],["ie_0437_39","地图实例","阿尔芬西亚","九尾鱼"],["ie_0437_40","地图实例","阿尔加达文","九尾鱼"],["ie_0437_41","地图实例","阿姆蒂汉","九尾鱼"],["ie_0437_42","地图实例","玛格菲利亚","九尾鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.12}},{"name":"feb_fi_0562_01","cn":"黄金旗鱼","ko":"","kind":"地图实例","mesh":"SailFish","verts":650,"tris":962,"bones":9,"clips":3,"tex":"Tex_0562","bundle":"tex_0562","src":"tex_0562.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0562_01","地图实例","怀基基海滩","黄金旗鱼"],["ie_0562_02","地图实例","恐龙湾","黄金旗鱼"],["ie_0562_03","地图实例","捕鲸镇海滩","黄金旗鱼"],["ie_0562_04","地图实例","苏必利尔湖","黄金旗鱼"],["ie_0562_05","地图实例","夏威夷大岛","黄金旗鱼"],["ie_0562_06","地图实例","米尼通卡海滩","黄金旗鱼"],["ie_0562_07","地图实例","挑战者深渊","黄金旗鱼"],["ie_0562_08","地图实例","菲律宾海","黄金旗鱼"],["ie_0562_09","地图实例","太平洋","黄金旗鱼"],["ie_0562_10","地图实例","亚马逊三角洲","黄金旗鱼"],["ie_0562_11","地图实例","亚马逊河干流","黄金旗鱼"],["ie_0562_12","地图实例","尼格罗河","黄金旗鱼"],["ie_0562_13","地图实例","那不勒斯","黄金旗鱼"],["ie_0562_14","地图实例","马温港口","黄金旗鱼"],["ie_0562_15","地图实例","贝贾亚","黄金旗鱼"],["ie_0562_16","地图实例","漓江","黄金旗鱼"],["ie_0562_17","地图实例","洞庭湖","黄金旗鱼"],["ie_0562_18","地图实例","张家界","黄金旗鱼"],["ie_0562_19","地图实例","悉尼","黄金旗鱼"],["ie_0562_20","地图实例","瓦塔莫里海滩","黄金旗鱼"],["ie_0562_21","地图实例","黄金海岸","黄金旗鱼"],["ie_0562_22","地图实例","纳赛尔湖","黄金旗鱼"],["ie_0562_23","地图实例","山岳河流区","黄金旗鱼"],["ie_0562_24","地图实例","维多利亚湖","黄金旗鱼"],["ie_0562_25","地图实例","伊萨菲厄泽","黄金旗鱼"],["ie_0562_26","地图实例","雷克雅未克","黄金旗鱼"],["ie_0562_27","地图实例","维克","黄金旗鱼"],["ie_0562_28","地图实例","波多黎各岛","黄金旗鱼"],["ie_0562_29","地图实例","迈阿密海滩","黄金旗鱼"],["ie_0562_30","地图实例","百慕大群岛","黄金旗鱼"],["ie_0562_31","地图实例","米诺安","黄金旗鱼"],["ie_0562_32","地图实例","","黄金旗鱼"],["ie_0562_33","地图实例","奥利哈康","黄金旗鱼"],["ie_0562_34","地图实例","玛雅森林","黄金旗鱼"],["ie_0562_35","地图实例","利莫里亚","黄金旗鱼"],["ie_0562_36","地图实例","因帕伊斯","黄金旗鱼"],["ie_0562_37","地图实例","罗德姆斯","黄金旗鱼"],["ie_0562_38","地图实例","卡罗莱恩斯","黄金旗鱼"],["ie_0562_39","地图实例","阿尔芬西亚","黄金旗鱼"],["ie_0562_40","地图实例","阿尔加达文","黄金旗鱼"],["ie_0562_41","地图实例","阿姆蒂汉","黄金旗鱼"],["ie_0562_42","地图实例","玛格菲利亚","黄金旗鱼"]],"sib":[["feb_fi_0091_01","大西洋旗鱼",5,"m0003"],["feb_fi_0193_01","旗鱼",4,"m0005"]],"areas":[],"cam":{"ani_jump":2.23}},{"name":"feb_fi_0633_01","cn":"树叶鱼","ko":"","kind":"地图实例","mesh":"Leaf_Fiish","verts":1208,"tris":1730,"bones":7,"clips":3,"tex":"Tex_0633","bundle":"tex_0633","src":"tex_0633.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0633_01","地图实例","怀基基海滩","树叶鱼"],["ie_0633_02","地图实例","恐龙湾","树叶鱼"],["ie_0633_03","地图实例","捕鲸镇海滩","树叶鱼"],["ie_0633_04","地图实例","苏必利尔湖","树叶鱼"],["ie_0633_05","地图实例","夏威夷大岛","树叶鱼"],["ie_0633_06","地图实例","米尼通卡海滩","树叶鱼"],["ie_0633_07","地图实例","米尼通卡海滩","树叶鱼"],["ie_0633_08","地图实例","菲律宾海","树叶鱼"],["ie_0633_09","地图实例","太平洋","树叶鱼"],["ie_0633_10","地图实例","亚马逊三角洲","树叶鱼"],["ie_0633_11","地图实例","亚马逊河干流","树叶鱼"],["ie_0633_12","地图实例","尼格罗河","树叶鱼"],["ie_0633_13","地图实例","那不勒斯","树叶鱼"],["ie_0633_14","地图实例","马温港口","树叶鱼"],["ie_0633_15","地图实例","贝贾亚","树叶鱼"],["ie_0633_16","地图实例","漓江","树叶鱼"],["ie_0633_17","地图实例","洞庭湖","树叶鱼"],["ie_0633_18","地图实例","张家界","树叶鱼"],["ie_0633_19","地图实例","悉尼","树叶鱼"],["ie_0633_20","地图实例","瓦塔莫里海滩","树叶鱼"],["ie_0633_21","地图实例","黄金海岸","树叶鱼"],["ie_0633_22","地图实例","纳赛尔湖","树叶鱼"],["ie_0633_23","地图实例","山岳河流区","树叶鱼"],["ie_0633_24","地图实例","维多利亚湖","树叶鱼"],["ie_0633_25","地图实例","伊萨菲厄泽","树叶鱼"],["ie_0633_26","地图实例","雷克雅未克","树叶鱼"],["ie_0633_27","地图实例","维克","树叶鱼"],["ie_0633_28","地图实例","波多黎各岛","树叶鱼"],["ie_0633_29","地图实例","迈阿密海滩","树叶鱼"],["ie_0633_30","地图实例","百慕大群岛","树叶鱼"],["ie_0633_31","地图实例","米诺安","树叶鱼"],["ie_0633_32","地图实例","","树叶鱼"],["ie_0633_33","地图实例","奥利哈康","树叶鱼"],["ie_0633_34","地图实例","玛雅森林","树叶鱼"],["ie_0633_35","地图实例","利莫里亚","树叶鱼"],["ie_0633_36","地图实例","因帕伊斯","树叶鱼"],["ie_0633_37","地图实例","罗德姆斯","树叶鱼"],["ie_0633_38","地图实例","卡罗莱恩斯","树叶鱼"],["ie_0633_39","地图实例","阿尔芬西亚","树叶鱼"],["ie_0633_40","地图实例","阿尔加达文","树叶鱼"],["ie_0633_41","地图实例","阿姆蒂汉","树叶鱼"],["ie_0633_42","地图实例","玛格菲利亚","树叶鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":1.7}},{"name":"feb_fi_0780_01","cn":"罐头","ko":"","kind":"地图实例","mesh":"Canned Food","verts":375,"tris":250,"bones":1,"clips":3,"tex":"Tex_0780","bundle":"tex_0780","src":"tex_0780.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0780_01","地图实例","怀基基海滩","罐头"],["ie_0780_02","地图实例","苏必利尔湖","罐头"],["ie_0780_03","地图实例","米尼通卡海滩","罐头"],["ie_0780_04","地图实例","亚马逊三角洲","罐头"],["ie_0780_05","地图实例","那不勒斯","罐头"],["ie_0780_06","地图实例","漓江","罐头"],["ie_0780_07","地图实例","悉尼","罐头"],["ie_0780_08","地图实例","纳赛尔湖","罐头"],["ie_0780_09","地图实例","伊萨菲厄泽","罐头"],["ie_0780_10","地图实例","波多黎各岛","罐头"],["ie_0780_11","地图实例","米诺安","罐头"],["ie_0780_12","地图实例","玛雅森林","罐头"],["ie_0780_13","地图实例","罗德姆斯","罐头"],["ie_0780_14","地图实例","玛格菲利亚","罐头"]],"sib":[],"areas":[],"cam":{"ani_jump":1.11}},{"name":"feb_fi_0781_01","cn":"洋酒瓶","ko":"","kind":"地图实例","mesh":"A Bottle of Liquor","verts":632,"tris":684,"bones":1,"clips":3,"tex":"Tex_0781","bundle":"tex_0781","src":"tex_0781.unity3d","cliptags":["ani_jump","ani_scamper","ani_swim"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0781_01","地图实例","怀基基海滩","洋酒瓶"],["ie_0781_02","地图实例","苏必利尔湖","洋酒瓶"],["ie_0781_03","地图实例","米尼通卡海滩","洋酒瓶"],["ie_0781_04","地图实例","亚马逊三角洲","洋酒瓶"],["ie_0781_05","地图实例","那不勒斯","洋酒瓶"],["ie_0781_06","地图实例","漓江","洋酒瓶"],["ie_0781_07","地图实例","悉尼","洋酒瓶"],["ie_0781_08","地图实例","纳赛尔湖","洋酒瓶"],["ie_0781_09","地图实例","伊萨菲厄泽","洋酒瓶"],["ie_0781_10","地图实例","波多黎各岛","洋酒瓶"],["ie_0781_11","地图实例","米诺安","洋酒瓶"],["ie_0781_12","地图实例","玛雅森林","洋酒瓶"],["ie_0781_13","地图实例","罗德姆斯","洋酒瓶"],["ie_0781_14","地图实例","玛格菲利亚","洋酒瓶"]],"sib":[],"areas":[],"cam":{"ani_jump":1.26}},{"name":"feb_fi_0782_01","cn":"玩具熊","ko":"","kind":"地图实例","mesh":"Teddy Bear","verts":1008,"tris":1493,"bones":1,"clips":3,"tex":"Tex_0782","bundle":"tex_0782","src":"tex_0782.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0782_01","地图实例","怀基基海滩","玩具熊"],["ie_0782_02","地图实例","苏必利尔湖","玩具熊"],["ie_0782_03","地图实例","米尼通卡海滩","玩具熊"],["ie_0782_04","地图实例","亚马逊三角洲","玩具熊"],["ie_0782_05","地图实例","那不勒斯","玩具熊"],["ie_0782_06","地图实例","漓江","玩具熊"],["ie_0782_07","地图实例","悉尼","玩具熊"],["ie_0782_08","地图实例","纳赛尔湖","玩具熊"],["ie_0782_09","地图实例","伊萨菲厄泽","玩具熊"],["ie_0782_10","地图实例","波多黎各岛","玩具熊"],["ie_0782_11","地图实例","米诺安","玩具熊"],["ie_0782_12","地图实例","玛雅森林","玩具熊"],["ie_0782_13","地图实例","罗德姆斯","玩具熊"],["ie_0782_14","地图实例","玛格菲利亚","玩具熊"]],"sib":[],"areas":[],"cam":{"ani_jump":1.38}},{"name":"feb_fi_0783_01","cn":"旅行箱","ko":"","kind":"地图实例","mesh":"Luggage","verts":1014,"tris":1028,"bones":1,"clips":3,"tex":"Tex_0783","bundle":"tex_0783","src":"tex_0783.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0783_01","地图实例","怀基基海滩","旅行箱"],["ie_0783_02","地图实例","苏必利尔湖","旅行箱"],["ie_0783_03","地图实例","米尼通卡海滩","旅行箱"],["ie_0783_04","地图实例","亚马逊三角洲","旅行箱"],["ie_0783_05","地图实例","那不勒斯","旅行箱"],["ie_0783_06","地图实例","漓江","旅行箱"],["ie_0783_07","地图实例","悉尼","旅行箱"],["ie_0783_08","地图实例","纳赛尔湖","旅行箱"],["ie_0783_09","地图实例","伊萨菲厄泽","旅行箱"],["ie_0783_10","地图实例","波多黎各岛","旅行箱"],["ie_0783_11","地图实例","米诺安","旅行箱"],["ie_0783_12","地图实例","玛雅森林","旅行箱"],["ie_0783_13","地图实例","罗德姆斯","旅行箱"],["ie_0783_14","地图实例","玛格菲利亚","旅行箱"]],"sib":[],"areas":[],"cam":{"ani_jump":1.09}},{"name":"feb_fi_0784_01","cn":"水壶","ko":"","kind":"地图实例","mesh":"Kettle","verts":1395,"tris":1270,"bones":1,"clips":3,"tex":"Tex_0784","bundle":"tex_0784","src":"tex_0784.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0784_01","地图实例","怀基基海滩","水壶"],["ie_0784_02","地图实例","苏必利尔湖","水壶"],["ie_0784_03","地图实例","米尼通卡海滩","水壶"],["ie_0784_04","地图实例","亚马逊三角洲","水壶"],["ie_0784_05","地图实例","那不勒斯","水壶"],["ie_0784_06","地图实例","漓江","水壶"],["ie_0784_07","地图实例","悉尼","水壶"],["ie_0784_08","地图实例","纳赛尔湖","水壶"],["ie_0784_09","地图实例","伊萨菲厄泽","水壶"],["ie_0784_10","地图实例","波多黎各岛","水壶"],["ie_0784_11","地图实例","米诺安","水壶"],["ie_0784_12","地图实例","玛雅森林","水壶"],["ie_0784_13","地图实例","罗德姆斯","水壶"],["ie_0784_14","地图实例","玛格菲利亚","水壶"]],"sib":[],"areas":[],"cam":{"ani_jump":1.12}},{"name":"feb_fi_0785_01","cn":"球","ko":"","kind":"地图实例","mesh":"Ball","verts":114,"tris":192,"bones":1,"clips":3,"tex":"Tex_0785","bundle":"tex_0785","src":"tex_0785.unity3d","cliptags":["ani_scamper","ani_jump","ani_swim"],"r":1.0,"star":5,"n":14,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0785_01","地图实例","怀基基海滩","球"],["ie_0785_02","地图实例","苏必利尔湖","球"],["ie_0785_03","地图实例","米尼通卡海滩","球"],["ie_0785_04","地图实例","亚马逊三角洲","球"],["ie_0785_05","地图实例","那不勒斯","球"],["ie_0785_06","地图实例","漓江","球"],["ie_0785_07","地图实例","悉尼","球"],["ie_0785_08","地图实例","纳赛尔湖","球"],["ie_0785_09","地图实例","伊萨菲厄泽","球"],["ie_0785_10","地图实例","波多黎各岛","球"],["ie_0785_11","地图实例","米诺安","球"],["ie_0785_12","地图实例","玛雅森林","球"],["ie_0785_13","地图实例","罗德姆斯","球"],["ie_0785_14","地图实例","玛格菲利亚","球"]],"sib":[],"areas":[],"cam":{"ani_jump":1.06}},{"name":"feb_fi_0791_01","cn":"黑身唇齿鲿","ko":"","kind":"地图实例","mesh":"BF_BlackLancerCatfish","verts":902,"tris":1398,"bones":11,"clips":3,"tex":"Tex_0791_0792","bundle":"tex_0791_0792","src":"tex_0791_0792.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0791_01","地图实例","怀基基海滩","黑身唇齿鲿"],["ie_0791_02","地图实例","恐龙湾","黑身唇齿鲿"],["ie_0791_03","地图实例","捕鲸镇海滩","黑身唇齿鲿"],["ie_0791_04","地图实例","苏必利尔湖","黑身唇齿鲿"],["ie_0791_05","地图实例","夏威夷大岛","黑身唇齿鲿"],["ie_0791_06","地图实例","米尼通卡海滩","黑身唇齿鲿"],["ie_0791_07","地图实例","米尼通卡海滩","黑身唇齿鲿"],["ie_0791_08","地图实例","菲律宾海","黑身唇齿鲿"],["ie_0791_09","地图实例","太平洋","黑身唇齿鲿"],["ie_0791_10","地图实例","亚马逊三角洲","黑身唇齿鲿"],["ie_0791_11","地图实例","亚马逊河干流","黑身唇齿鲿"],["ie_0791_12","地图实例","尼格罗河","黑身唇齿鲿"],["ie_0791_13","地图实例","那不勒斯","黑身唇齿鲿"],["ie_0791_14","地图实例","马温港口","黑身唇齿鲿"],["ie_0791_15","地图实例","贝贾亚","黑身唇齿鲿"],["ie_0791_16","地图实例","漓江","黑身唇齿鲿"],["ie_0791_17","地图实例","洞庭湖","黑身唇齿鲿"],["ie_0791_18","地图实例","张家界","黑身唇齿鲿"],["ie_0791_19","地图实例","悉尼","黑身唇齿鲿"],["ie_0791_20","地图实例","瓦塔莫里海滩","黑身唇齿鲿"],["ie_0791_21","地图实例","黄金海岸","黑身唇齿鲿"],["ie_0791_22","地图实例","纳赛尔湖","黑身唇齿鲿"],["ie_0791_23","地图实例","山岳河流区","黑身唇齿鲿"],["ie_0791_24","地图实例","维多利亚湖","黑身唇齿鲿"],["ie_0791_25","地图实例","伊萨菲厄泽","黑身唇齿鲿"],["ie_0791_26","地图实例","雷克雅未克","黑身唇齿鲿"],["ie_0791_27","地图实例","维克","黑身唇齿鲿"],["ie_0791_28","地图实例","波多黎各岛","黑身唇齿鲿"],["ie_0791_29","地图实例","迈阿密海滩","黑身唇齿鲿"],["ie_0791_30","地图实例","百慕大群岛","黑身唇齿鲿"],["ie_0791_31","地图实例","米诺安","黑身唇齿鲿"],["ie_0791_32","地图实例","","黑身唇齿鲿"],["ie_0791_33","地图实例","奥利哈康","黑身唇齿鲿"],["ie_0791_34","地图实例","玛雅森林","黑身唇齿鲿"],["ie_0791_35","地图实例","利莫里亚","黑身唇齿鲿"],["ie_0791_36","地图实例","因帕伊斯","黑身唇齿鲿"],["ie_0791_37","地图实例","罗德姆斯","黑身唇齿鲿"],["ie_0791_38","地图实例","卡罗莱恩斯","黑身唇齿鲿"],["ie_0791_39","地图实例","阿尔芬西亚","黑身唇齿鲿"],["ie_0791_40","地图实例","阿尔加达文","黑身唇齿鲿"],["ie_0791_41","地图实例","阿姆蒂汉","黑身唇齿鲿"],["ie_0791_42","地图实例","玛格菲利亚","黑身唇齿鲿"]],"sib":[],"areas":[],"cam":{"ani_jump":2.29}},{"name":"feb_fi_0792_01","cn":"黑短吻鳄","ko":"","kind":"地图实例","mesh":"BF_DarkAlligatorgar","verts":1100,"tris":1534,"bones":10,"clips":3,"tex":"Tex_0791_0792","bundle":"tex_0791_0792","src":"tex_0791_0792.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0792_01","地图实例","怀基基海滩","黑短吻鳄"],["ie_0792_02","地图实例","恐龙湾","黑短吻鳄"],["ie_0792_03","地图实例","捕鲸镇海滩","黑短吻鳄"],["ie_0792_04","地图实例","苏必利尔湖","黑短吻鳄"],["ie_0792_05","地图实例","夏威夷大岛","黑短吻鳄"],["ie_0792_06","地图实例","米尼通卡海滩","黑短吻鳄"],["ie_0792_07","地图实例","米尼通卡海滩","黑短吻鳄"],["ie_0792_08","地图实例","菲律宾海","黑短吻鳄"],["ie_0792_09","地图实例","太平洋","黑短吻鳄"],["ie_0792_10","地图实例","亚马逊三角洲","黑短吻鳄"],["ie_0792_11","地图实例","亚马逊河干流","黑短吻鳄"],["ie_0792_12","地图实例","尼格罗河","黑短吻鳄"],["ie_0792_13","地图实例","那不勒斯","黑短吻鳄"],["ie_0792_14","地图实例","马温港口","黑短吻鳄"],["ie_0792_15","地图实例","贝贾亚","黑短吻鳄"],["ie_0792_16","地图实例","漓江","黑短吻鳄"],["ie_0792_17","地图实例","洞庭湖","黑短吻鳄"],["ie_0792_18","地图实例","张家界","黑短吻鳄"],["ie_0792_19","地图实例","悉尼","黑短吻鳄"],["ie_0792_20","地图实例","瓦塔莫里海滩","黑短吻鳄"],["ie_0792_21","地图实例","黄金海岸","黑短吻鳄"],["ie_0792_22","地图实例","纳赛尔湖","黑短吻鳄"],["ie_0792_23","地图实例","山岳河流区","黑短吻鳄"],["ie_0792_24","地图实例","维多利亚湖","黑短吻鳄"],["ie_0792_25","地图实例","伊萨菲厄泽","黑短吻鳄"],["ie_0792_26","地图实例","雷克雅未克","黑短吻鳄"],["ie_0792_27","地图实例","维克","黑短吻鳄"],["ie_0792_28","地图实例","波多黎各岛","黑短吻鳄"],["ie_0792_29","地图实例","迈阿密海滩","黑短吻鳄"],["ie_0792_30","地图实例","百慕大群岛","黑短吻鳄"],["ie_0792_31","地图实例","米诺安","黑短吻鳄"],["ie_0792_32","地图实例","","黑短吻鳄"],["ie_0792_33","地图实例","奥利哈康","黑短吻鳄"],["ie_0792_34","地图实例","玛雅森林","黑短吻鳄"],["ie_0792_35","地图实例","利莫里亚","黑短吻鳄"],["ie_0792_36","地图实例","因帕伊斯","黑短吻鳄"],["ie_0792_37","地图实例","罗德姆斯","黑短吻鳄"],["ie_0792_38","地图实例","卡罗莱恩斯","黑短吻鳄"],["ie_0792_39","地图实例","阿尔芬西亚","黑短吻鳄"],["ie_0792_40","地图实例","阿尔加达文","黑短吻鳄"],["ie_0792_41","地图实例","阿姆蒂汉","黑短吻鳄"],["ie_0792_42","地图实例","玛格菲利亚","黑短吻鳄"]],"sib":[],"areas":[],"cam":{"ani_jump":2.2}},{"name":"feb_fi_0856_01","cn":"幼蓝阿罗邦","ko":"","kind":"地图实例","mesh":"Baby Blue Arobone","verts":1884,"tris":2836,"bones":11,"clips":3,"tex":"Tex_0856","bundle":"tex_0856","src":"tex_0856.unity3d","cliptags":["ani_scamper","ani_swim","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0856_01","地图实例","怀基基海滩","幼蓝阿罗邦"],["ie_0856_02","地图实例","恐龙湾","幼蓝阿罗邦"],["ie_0856_03","地图实例","捕鲸镇海滩","幼蓝阿罗邦"],["ie_0856_04","地图实例","苏必利尔湖","幼蓝阿罗邦"],["ie_0856_05","地图实例","夏威夷大岛","幼蓝阿罗邦"],["ie_0856_06","地图实例","米尼通卡海滩","幼蓝阿罗邦"],["ie_0856_07","地图实例","挑战者深渊","幼蓝阿罗邦"],["ie_0856_08","地图实例","菲律宾海","幼蓝阿罗邦"],["ie_0856_09","地图实例","太平洋","幼蓝阿罗邦"],["ie_0856_10","地图实例","亚马逊三角洲","幼蓝阿罗邦"],["ie_0856_11","地图实例","亚马逊河干流","幼蓝阿罗邦"],["ie_0856_12","地图实例","尼格罗河","幼蓝阿罗邦"],["ie_0856_13","地图实例","那不勒斯","幼蓝阿罗邦"],["ie_0856_14","地图实例","马温港口","幼蓝阿罗邦"],["ie_0856_15","地图实例","贝贾亚","幼蓝阿罗邦"],["ie_0856_16","地图实例","漓江","幼蓝阿罗邦"],["ie_0856_17","地图实例","洞庭湖","幼蓝阿罗邦"],["ie_0856_18","地图实例","张家界","幼蓝阿罗邦"],["ie_0856_19","地图实例","悉尼","幼蓝阿罗邦"],["ie_0856_20","地图实例","瓦塔莫里海滩","幼蓝阿罗邦"],["ie_0856_21","地图实例","黄金海岸","幼蓝阿罗邦"],["ie_0856_22","地图实例","纳赛尔湖","幼蓝阿罗邦"],["ie_0856_23","地图实例","山岳河流区","幼蓝阿罗邦"],["ie_0856_24","地图实例","维多利亚湖","幼蓝阿罗邦"],["ie_0856_25","地图实例","伊萨菲厄泽","幼蓝阿罗邦"],["ie_0856_26","地图实例","雷克雅未克","幼蓝阿罗邦"],["ie_0856_27","地图实例","维克","幼蓝阿罗邦"],["ie_0856_28","地图实例","波多黎各岛","幼蓝阿罗邦"],["ie_0856_29","地图实例","迈阿密海滩","幼蓝阿罗邦"],["ie_0856_30","地图实例","百慕大群岛","幼蓝阿罗邦"],["ie_0856_31","地图实例","米诺安","幼蓝阿罗邦"],["ie_0856_32","地图实例","","幼蓝阿罗邦"],["ie_0856_33","地图实例","奥利哈康","幼蓝阿罗邦"],["ie_0856_34","地图实例","玛雅森林","幼蓝阿罗邦"],["ie_0856_35","地图实例","利莫里亚","幼蓝阿罗邦"],["ie_0856_36","地图实例","因帕伊斯","幼蓝阿罗邦"],["ie_0856_37","地图实例","罗德姆斯","幼蓝阿罗邦"],["ie_0856_38","地图实例","卡罗莱恩斯","幼蓝阿罗邦"],["ie_0856_39","地图实例","阿尔芬西亚","幼蓝阿罗邦"],["ie_0856_40","地图实例","阿尔加达文","幼蓝阿罗邦"],["ie_0856_41","地图实例","阿姆蒂汉","幼蓝阿罗邦"],["ie_0856_42","地图实例","玛格菲利亚","幼蓝阿罗邦"]],"sib":[],"areas":[],"cam":{"ani_jump":2.14}},{"name":"feb_fi_0857_01","cn":"巨蓝阿罗邦","ko":"","kind":"地图实例","mesh":"Giant Blue Arobone","verts":2854,"tris":3716,"bones":13,"clips":3,"tex":"Tex_0857","bundle":"tex_0857","src":"tex_0857.unity3d","cliptags":["ani_swim","ani_scamper","ani_jump"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0857_01","地图实例","怀基基海滩","巨蓝阿罗邦"],["ie_0857_02","地图实例","恐龙湾","巨蓝阿罗邦"],["ie_0857_03","地图实例","捕鲸镇海滩","巨蓝阿罗邦"],["ie_0857_04","地图实例","苏必利尔湖","巨蓝阿罗邦"],["ie_0857_05","地图实例","夏威夷大岛","巨蓝阿罗邦"],["ie_0857_06","地图实例","米尼通卡海滩","巨蓝阿罗邦"],["ie_0857_07","地图实例","挑战者深渊","巨蓝阿罗邦"],["ie_0857_08","地图实例","菲律宾海","巨蓝阿罗邦"],["ie_0857_09","地图实例","太平洋","巨蓝阿罗邦"],["ie_0857_10","地图实例","亚马逊三角洲","巨蓝阿罗邦"],["ie_0857_11","地图实例","亚马逊河干流","巨蓝阿罗邦"],["ie_0857_12","地图实例","尼格罗河","巨蓝阿罗邦"],["ie_0857_13","地图实例","那不勒斯","巨蓝阿罗邦"],["ie_0857_14","地图实例","马温港口","巨蓝阿罗邦"],["ie_0857_15","地图实例","贝贾亚","巨蓝阿罗邦"],["ie_0857_16","地图实例","漓江","巨蓝阿罗邦"],["ie_0857_17","地图实例","洞庭湖","巨蓝阿罗邦"],["ie_0857_18","地图实例","张家界","巨蓝阿罗邦"],["ie_0857_19","地图实例","悉尼","巨蓝阿罗邦"],["ie_0857_20","地图实例","瓦塔莫里海滩","巨蓝阿罗邦"],["ie_0857_21","地图实例","黄金海岸","巨蓝阿罗邦"],["ie_0857_22","地图实例","纳赛尔湖","巨蓝阿罗邦"],["ie_0857_23","地图实例","山岳河流区","巨蓝阿罗邦"],["ie_0857_24","地图实例","维多利亚湖","巨蓝阿罗邦"],["ie_0857_25","地图实例","伊萨菲厄泽","巨蓝阿罗邦"],["ie_0857_26","地图实例","雷克雅未克","巨蓝阿罗邦"],["ie_0857_27","地图实例","维克","巨蓝阿罗邦"],["ie_0857_28","地图实例","波多黎各岛","巨蓝阿罗邦"],["ie_0857_29","地图实例","迈阿密海滩","巨蓝阿罗邦"],["ie_0857_30","地图实例","百慕大群岛","巨蓝阿罗邦"],["ie_0857_31","地图实例","米诺安","巨蓝阿罗邦"],["ie_0857_32","地图实例","","巨蓝阿罗邦"],["ie_0857_33","地图实例","奥利哈康","巨蓝阿罗邦"],["ie_0857_34","地图实例","玛雅森林","巨蓝阿罗邦"],["ie_0857_35","地图实例","利莫里亚","巨蓝阿罗邦"],["ie_0857_36","地图实例","因帕伊斯","巨蓝阿罗邦"],["ie_0857_37","地图实例","罗德姆斯","巨蓝阿罗邦"],["ie_0857_38","地图实例","卡罗莱恩斯","巨蓝阿罗邦"],["ie_0857_39","地图实例","阿尔芬西亚","巨蓝阿罗邦"],["ie_0857_40","地图实例","阿尔加达文","巨蓝阿罗邦"],["ie_0857_41","地图实例","阿姆蒂汉","巨蓝阿罗邦"],["ie_0857_42","地图实例","玛格菲利亚","巨蓝阿罗邦"]],"sib":[],"areas":[],"cam":{"ani_jump":2.28}},{"name":"feb_fi_0860_01","cn":"美食匠人鱿鱼","ko":"","kind":"地图实例","mesh":"Squid","verts":1195,"tris":1674,"bones":22,"clips":3,"tex":"Tex_0860","bundle":"tex_0860","src":"tex_0860.unity3d","cliptags":["ani_jump","ani_swim","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0860_01","地图实例","怀基基海滩","美食匠人鱿鱼"],["ie_0860_02","地图实例","恐龙湾","美食匠人鱿鱼"],["ie_0860_03","地图实例","捕鲸镇海滩","美食匠人鱿鱼"],["ie_0860_04","地图实例","苏必利尔湖","美食匠人鱿鱼"],["ie_0860_05","地图实例","夏威夷大岛","美食匠人鱿鱼"],["ie_0860_06","地图实例","米尼通卡海滩","美食匠人鱿鱼"],["ie_0860_07","地图实例","挑战者深渊","美食匠人鱿鱼"],["ie_0860_08","地图实例","菲律宾海","美食匠人鱿鱼"],["ie_0860_09","地图实例","太平洋","美食匠人鱿鱼"],["ie_0860_10","地图实例","亚马逊三角洲","美食匠人鱿鱼"],["ie_0860_11","地图实例","亚马逊河干流","美食匠人鱿鱼"],["ie_0860_12","地图实例","尼格罗河","美食匠人鱿鱼"],["ie_0860_13","地图实例","那不勒斯","美食匠人鱿鱼"],["ie_0860_14","地图实例","马温港口","美食匠人鱿鱼"],["ie_0860_15","地图实例","贝贾亚","美食匠人鱿鱼"],["ie_0860_16","地图实例","漓江","美食匠人鱿鱼"],["ie_0860_17","地图实例","洞庭湖","美食匠人鱿鱼"],["ie_0860_18","地图实例","张家界","美食匠人鱿鱼"],["ie_0860_19","地图实例","悉尼","美食匠人鱿鱼"],["ie_0860_20","地图实例","瓦塔莫里海滩","美食匠人鱿鱼"],["ie_0860_21","地图实例","黄金海岸","美食匠人鱿鱼"],["ie_0860_22","地图实例","纳赛尔湖","美食匠人鱿鱼"],["ie_0860_23","地图实例","山岳河流区","美食匠人鱿鱼"],["ie_0860_24","地图实例","维多利亚湖","美食匠人鱿鱼"],["ie_0860_25","地图实例","伊萨菲厄泽","美食匠人鱿鱼"],["ie_0860_26","地图实例","雷克雅未克","美食匠人鱿鱼"],["ie_0860_27","地图实例","维克","美食匠人鱿鱼"],["ie_0860_28","地图实例","波多黎各岛","美食匠人鱿鱼"],["ie_0860_29","地图实例","迈阿密海滩","美食匠人鱿鱼"],["ie_0860_30","地图实例","百慕大群岛","美食匠人鱿鱼"],["ie_0860_31","地图实例","米诺安","美食匠人鱿鱼"],["ie_0860_32","地图实例","","美食匠人鱿鱼"],["ie_0860_33","地图实例","奥利哈康","美食匠人鱿鱼"],["ie_0860_34","地图实例","玛雅森林","美食匠人鱿鱼"],["ie_0860_35","地图实例","利莫里亚","美食匠人鱿鱼"],["ie_0860_36","地图实例","因帕伊斯","美食匠人鱿鱼"],["ie_0860_37","地图实例","罗德姆斯","美食匠人鱿鱼"],["ie_0860_38","地图实例","卡罗莱恩斯","美食匠人鱿鱼"],["ie_0860_39","地图实例","阿尔芬西亚","美食匠人鱿鱼"],["ie_0860_40","地图实例","阿尔加达文","美食匠人鱿鱼"],["ie_0860_41","地图实例","阿姆蒂汉","美食匠人鱿鱼"],["ie_0860_42","地图实例","玛格菲利亚","美食匠人鱿鱼"]],"sib":[],"areas":[],"cam":{"ani_jump":2.18}},{"name":"feb_fi_1001_01","cn":"珍珠贝壳","ko":"","kind":"地图实例","mesh":"MSH_BOX_Scallop","verts":1113,"tris":1588,"bones":1,"clips":4,"tex":"tex_IE1001_MeoguriClam","bundle":"tex_IE1001_MeoguriClam","src":"tex_IE1001_MeoguriClam.unity3d","cliptags":["ani_swim","ani_jump","ani_scamper","ani_splash"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_2002_01","地图实例","怀基基海滩","珍珠贝壳"],["ie_2002_02","地图实例","恐龙湾","珍珠贝壳"],["ie_2002_03","地图实例","捕鲸镇海滩","珍珠贝壳"],["ie_2002_04","地图实例","苏必利尔湖","珍珠贝壳"],["ie_2002_05","地图实例","夏威夷大岛","珍珠贝壳"],["ie_2002_06","地图实例","米尼通卡海滩","珍珠贝壳"],["ie_2002_07","地图实例","挑战者深渊","珍珠贝壳"],["ie_2002_08","地图实例","菲律宾海","珍珠贝壳"],["ie_2002_09","地图实例","太平洋","珍珠贝壳"],["ie_2002_10","地图实例","亚马逊三角洲","珍珠贝壳"],["ie_2002_11","地图实例","亚马逊河干流","珍珠贝壳"],["ie_2002_12","地图实例","尼格罗河","珍珠贝壳"],["ie_2002_13","地图实例","那不勒斯","珍珠贝壳"],["ie_2002_14","地图实例","马温港口","珍珠贝壳"],["ie_2002_15","地图实例","贝贾亚","珍珠贝壳"],["ie_2002_16","地图实例","漓江","珍珠贝壳"],["ie_2002_17","地图实例","洞庭湖","珍珠贝壳"],["ie_2002_18","地图实例","张家界","珍珠贝壳"],["ie_2002_19","地图实例","悉尼","珍珠贝壳"],["ie_2002_20","地图实例","瓦塔莫里海滩","珍珠贝壳"],["ie_2002_21","地图实例","黄金海岸","珍珠贝壳"],["ie_2002_22","地图实例","纳赛尔湖","珍珠贝壳"],["ie_2002_23","地图实例","山岳河流区","珍珠贝壳"],["ie_2002_24","地图实例","维多利亚湖","珍珠贝壳"],["ie_2002_25","地图实例","伊萨菲厄泽","珍珠贝壳"],["ie_2002_26","地图实例","雷克雅未克","珍珠贝壳"],["ie_2002_27","地图实例","维克","珍珠贝壳"],["ie_2002_28","地图实例","波多黎各岛","珍珠贝壳"],["ie_2002_29","地图实例","迈阿密海滩","珍珠贝壳"],["ie_2002_30","地图实例","百慕大群岛","珍珠贝壳"],["ie_2002_31","地图实例","米诺安","珍珠贝壳"],["ie_2002_32","地图实例","","珍珠贝壳"],["ie_2002_33","地图实例","奥利哈康","珍珠贝壳"],["ie_2002_34","地图实例","玛雅森林","珍珠贝壳"],["ie_2002_35","地图实例","利莫里亚","珍珠贝壳"],["ie_2002_36","地图实例","因帕伊斯","珍珠贝壳"],["ie_2002_37","地图实例","罗德姆斯","珍珠贝壳"],["ie_2002_38","地图实例","卡罗莱恩斯","珍珠贝壳"],["ie_2002_39","地图实例","阿尔芬西亚","珍珠贝壳"],["ie_2002_40","地图实例","阿尔加达文","珍珠贝壳"],["ie_2002_41","地图实例","阿姆蒂汉","珍珠贝壳"],["ie_2002_42","地图实例","玛格菲利亚","珍珠贝壳"]],"sib":[],"areas":[],"cam":{}},{"name":"feb_fi_0702_01","cn":"活泼的樱花鱼","ko":"","kind":"地图实例","mesh":"MSH_02_BossCherryBlossomFish","verts":807,"tris":1126,"bones":15,"clips":4,"tex":"Tex_0702","bundle":"tex_0702","src":"tex_0702.unity3d","cliptags":["ani_splash","ani_swim","ani_jump","ani_scamper"],"r":1.0,"star":5,"n":42,"maps":[],"home":"","homeMap":"","kinds":["地图实例"],"boss":false,"stamp":"special","app":[["ie_0088_01","地图实例","怀基基海滩","活泼的樱花鱼"],["ie_0088_02","地图实例","恐龙湾","活泼的樱花鱼"],["ie_0088_03","地图实例","捕鲸镇海滩","活泼的樱花鱼"],["ie_0088_04","地图实例","苏必利尔湖","活泼的樱花鱼"],["ie_0088_05","地图实例","夏威夷大岛","活泼的樱花鱼"],["ie_0088_06","地图实例","米尼通卡海滩","活泼的樱花鱼"],["ie_0088_07","地图实例","米尼通卡海滩","活泼的樱花鱼"],["ie_0088_08","地图实例","菲律宾海","活泼的樱花鱼"],["ie_0088_09","地图实例","太平洋","活泼的樱花鱼"],["ie_0088_10","地图实例","亚马逊三角洲","活泼的樱花鱼"],["ie_0088_11","地图实例","亚马逊河干流","活泼的樱花鱼"],["ie_0088_12","地图实例","尼格罗河","活泼的樱花鱼"],["ie_0088_13","地图实例","那不勒斯","活泼的樱花鱼"],["ie_0088_14","地图实例","马温港口","活泼的樱花鱼"],["ie_0088_15","地图实例","贝贾亚","活泼的樱花鱼"],["ie_0088_16","地图实例","漓江","活泼的樱花鱼"],["ie_0088_17","地图实例","洞庭湖","活泼的樱花鱼"],["ie_0088_18","地图实例","张家界","活泼的樱花鱼"],["ie_0088_19","地图实例","悉尼","活泼的樱花鱼"],["ie_0088_20","地图实例","瓦塔莫里海滩","活泼的樱花鱼"],["ie_0088_21","地图实例","黄金海岸","活泼的樱花鱼"],["ie_0088_22","地图实例","纳赛尔湖","活泼的樱花鱼"],["ie_0088_23","地图实例","山岳河流区","活泼的樱花鱼"],["ie_0088_24","地图实例","维多利亚湖","活泼的樱花鱼"],["ie_0088_25","地图实例","伊萨菲厄泽","活泼的樱花鱼"],["ie_0088_26","地图实例","雷克雅未克","活泼的樱花鱼"],["ie_0088_27","地图实例","维克","活泼的樱花鱼"],["ie_0088_28","地图实例","波多黎各岛","活泼的樱花鱼"],["ie_0088_29","地图实例","迈阿密海滩","活泼的樱花鱼"],["ie_0088_30","地图实例","百慕大群岛","活泼的樱花鱼"],["ie_0088_31","地图实例","米诺安","活泼的樱花鱼"],["ie_0088_32","地图实例","","活泼的樱花鱼"],["ie_0088_33","地图实例","奥利哈康","活泼的樱花鱼"],["ie_0088_34","地图实例","玛雅森林","活泼的樱花鱼"],["ie_0088_35","地图实例","利莫里亚","活泼的樱花鱼"],["ie_0088_36","地图实例","因帕伊斯","活泼的樱花鱼"],["ie_0088_37","地图实例","罗德姆斯","活泼的樱花鱼"],["ie_0088_38","地图实例","卡罗莱恩斯","活泼的樱花鱼"],["ie_0088_39","地图实例","阿尔芬西亚","活泼的樱花鱼"],["ie_0088_40","地图实例","阿尔加达文","活泼的樱花鱼"],["ie_0088_41","地图实例","阿姆蒂汉","活泼的樱花鱼"],["ie_0088_42","地图实例","玛格菲利亚","活泼的樱花鱼"]],"sib":[["feb_fi_0264_01","樱桃鱼",5,"special"]],"areas":[],"cam":{"ani_jump":2.08,"ani_splash":2.16}}]</script>
+<script>const SLUG = "special";
+const GLBVER = "1793176805";
+
+const SECRET_BOSSES = new Set(["feb_Fi_0622_01", "feb_Fi_0686_01", "feb_fi_0392_01", "feb_fi_0394_01", "feb_fi_0406_01", "feb_fi_0408_01", "feb_fi_0412_01", "feb_fi_0430_01", "feb_fi_0446_01", "feb_fi_0499_01", "feb_fi_0561_01", "feb_fi_0764_01"]);
+const ROWS = JSON.parse(document.getElementById('rows').textContent);
+const mv = document.getElementById('mv');
+const listEl = document.getElementById('list');
+const gridEl = document.getElementById('grid');
+const clipsEl = document.getElementById('clips');
+
+let kind = '', view = 'single', cur = null, curClip = null;
+let star = 0;                  // 星级筛选，0 = 不限
+let shown = 0;                 // 已渲染到第几条
+const STEP = 60;               // 每批渲染条数
+
+// 搜索索引一次性建好：一条鱼的所有编号/别名/产地都并进去，
+// 免得每次敲键都重拼 5~14 段字符串
+ROWS.forEach(r => {
+  let h = r.name + ' ' + (r.cn || '') + ' ' + (r.mesh || '') + ' ' + r.bones
+          + ' ' + r.kinds.join(' ');
+  for (let i = 0; i < r.app.length; i++){
+    const a = r.app[i];
+    h += ' ' + a[0] + ' ' + a[3] + ' ' + a[2];
+  }
+  r._h = h.toLowerCase();
+});
+
+const fmt = n => n.toLocaleString('en-US');
+const esc = s => String(s == null ? '' : s);
+// m8 星级：1~5，0 表示该行没填（极少）
+const starHtml = n => n ? '<span class="st" title="游戏内星级 ' + n + '">'
+                              + '★'.repeat(n) + '</span>' : '';
+function setTxt(id, v){
+  const e = document.getElementById(id);
+  e.textContent = v || '—';
+  e.title = v || '';
+}
+
+function filtered(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const out = [];
+  for (let i = 0; i < ROWS.length; i++){
+    const r = ROWS[i];
+    // 一条鱼可能同时属于多个玩法（常规 + 深海裂缝 + 黄金鱼），按「包含」筛而不是相等
+    if (kind && r.kinds.indexOf(kind) === -1) continue;
+    if (star && r.star !== star) continue;
+    if (q && r._h.indexOf(q) === -1) continue;
+    out.push(r);
+  }
+  return out;
+}
+
+function makeItem(r){
+  const d = document.createElement('div');
+  d.className = 'item';
+  d.dataset.name = r.name;
+  const nm = r.cn ? r.cn : r.name;
+  // 第二行：主渔场 + 游戏内编号。有明确渔场的鱼种，玩家最想先看到「在哪钓」；
+  // 活动期满图刷的那 60 条没有唯一渔场（catalog 里 home 为空），就回落到模型名。
+  const id2 = [r.home || r.name, r.app[0][0]].filter(Boolean).join('  ·  ');
+  // 右侧副标：被多次引用时优先显示次数（骨骼数在底部参数栏也有）
+  const rt2 = r.n > 1 ? ('×' + r.n) : (r.bones + '骨');
+  // 正在按某个玩法筛时，标签跟着显示那个玩法，否则显示主分类
+  const tagk = kind || r.kind;
+  d.title = nm + ' —— 出现 ' + r.n + ' 次，涉及 ' + r.kinds.length + ' 种玩法：' + r.kinds.join('、');
+  // 印章（钓到鱼时盖的章）：有就放在最左边
+  const stamp = '<span class="stamp-group">' + stampImages(r, true) + '</span>';
+  d.innerHTML = stamp
+    + '<div class="txt"><div class="nm">' + esc(nm) + starHtml(r.star) + '</div>'
+    + (id2 ? '<div class="id2">' + esc(id2) + '</div>' : '') + '</div>'
+    + '<div class="rt"><span class="tag ' + esc(tagk) + '">' + esc(tagk) + '</span>'
+    + '<span class="sub">' + esc(rt2) + '</span></div>';
+  d.onclick = () => select(r);
+  return d;
+}
+
+/* 分批渲染：首屏 60 条，滚到底再补 60 条 */
+function resetList(){
+  const rows = filtered();
+  listEl.innerHTML = '';
+  if (!rows.length){
+    listEl.innerHTML = '<div class="empty">没有匹配的条目<br>换个关键词，或清空筛选</div>';
+    document.getElementById('lc').textContent = '0 / ' + ROWS.length;
+    return;
+  }
+  const n = Math.min(STEP, rows.length);
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) frag.appendChild(makeItem(rows[i]));
+  listEl.appendChild(frag);
+  shown = n;
+  if (rows.length > n){
+    const m = document.createElement('div');
+    m.className = 'more'; m.id = 'more';
+    m.textContent = '滚动加载更多（' + n + ' / ' + rows.length + '）';
+    listEl.appendChild(m);
+  }
+  document.getElementById('lc').textContent = n + ' / ' + rows.length;
+  markCur();
+}
+
+listEl.addEventListener('scroll', () => {
+  if (listEl.scrollTop + listEl.clientHeight < listEl.scrollHeight - 160) return;
+  const rows = filtered();
+  if (shown >= rows.length) return;
+  const n = Math.min(STEP, rows.length - shown);
+  const more = document.getElementById('more');
+  const frag = document.createDocumentFragment();
+  for (let i = shown; i < shown + n; i++) frag.appendChild(makeItem(rows[i]));
+  if (more) more.remove();
+  listEl.appendChild(frag);
+  shown += n;
+  if (shown < rows.length){
+    const m = document.createElement('div');
+    m.className = 'more'; m.id = 'more';
+    m.textContent = '滚动加载更多（' + shown + ' / ' + rows.length + '）';
+    listEl.appendChild(m);
+  }
+  document.getElementById('lc').textContent = shown + ' / ' + rows.length;
+  markCur();
+});
+
+/* 只切 class，不重建 DOM —— 这是原来最卡的地方 */
+function markCur(){
+  const ns = listEl.children;
+  for (let i = 0; i < ns.length; i++){
+    const e = ns[i];
+    if (e.classList.contains('item'))
+      e.classList.toggle('on', !!cur && e.dataset.name === cur.name);
+  }
+}
+
+/* 同型跳转：目标不在当前列表里时，先把搜索框设成它的名字 */
+function jumpTo(r){
+  select(r);
+  let el = listEl.querySelector('.item[data-name="' + r.name + '"]');
+  if (!el){
+    document.getElementById('q').value = r.name;
+    resetList();
+    el = listEl.querySelector('.item[data-name="' + r.name + '"]');
+  }
+  if (el) el.scrollIntoView({block: 'nearest'});
+}
+
+/* 镜头倍数：catalog 里存了每段动画需要的放大系数（cam），默认 1。
+   模型自带的根位移有多大就拉多远，免得一播鱼就飞出画面。
+   半径用百分比，100% = model-viewer 自动取景，跟模型的绝对尺寸无关。 */
+function clipRadius(r, clip){
+  const base = (r && r.r) ? r.r : 1;
+  // 跳跃类动画现在带垂直弧线（见 _restore_jump_arc.py），会顶到画框上沿，
+  // 播放时把镜头拉远一点；catalog 里有精确值就用精确值。
+  let m = (r && r.cam && r.cam[clip]) ? r.cam[clip] : (/jump|splash/i.test(clip) ? 1.35 : 1);
+  return base * m;
+}
+function setCamRadius(mult){
+  const cur = (mv.getAttribute('camera-orbit') || '90deg 78deg auto').trim().split(/\s+/);
+  const theta = cur[0] || '90deg';
+  const phi = cur[1] || '78deg';
+  mv.setAttribute('camera-orbit', theta + ' ' + phi + ' ' + Math.round(mult * 100) + '%');
+}
+
+function stampImages(r, directory = false){
+  // Directory/viewer policy requested by the user; original landing flags remain independent.
+  const keys = r.stamp ? [r.stamp] : (r.star >= 4 ? ['special'] : []);
+  if (r.stamp === 'secret' && SECRET_BOSSES.has(r.name)) keys.push('boss');
+  const labels = {boss:'BOSS', hidden:'HIDDEN', wild:'WILD', worldfish:'WORLD FISH', secret:'SECRET', special:'SPECIAL FISH · 四星及以上'};
+  return keys.map(key => '<img class="stamp" src="../_lib/stamp/' + key + '.png" alt="' + labels[key] + '" title="' + labels[key] + '">').join('');
+}
+
+function syncMotionUI(){
+  const ready = mv.dataset.motionReady === 'true' && cur && mv.dataset.motionFish === cur.name;
+  for (const b of clipsEl.children){
+    b.disabled = !ready || !mv.availableAnimations.includes(b.dataset.clip);
+    b.classList.toggle('on', !!ready && b.dataset.clip === mv.dataset.motionClip);
+  }
+  document.getElementById('bReset').disabled = !ready;
+  const notice = document.getElementById('motionStatus');
+  if (notice){
+    const error = mv.dataset.motionStatus === 'error';
+    notice.hidden = !!ready && !error;
+    notice.textContent = error ? '模型加载失败，请重新选择' : '模型加载中…';
+  }
+}
+mv.addEventListener('ac-motion-change', syncMotionUI);
+
+function select(r){
+  if (window.__ACSizeRanks) window.__ACSizeRanks.select(r);
+  cur = r; curClip = null;
+  document.getElementById('hName').textContent = r.cn || r.name;
+  // 韩文原名（来自 FishCardData 卡片表，字表只有简中，这是唯一的原文来源）
+  const hko = document.getElementById('hKo');
+  if (hko) hko.textContent = r.ko || '';
+  // 印章：BOSS / HIDDEN / WILD / WORLD FISH / SECRET / SPECIAL FISH
+  const hs = document.getElementById('hStamp');
+  if (hs){
+    hs.innerHTML = stampImages(r);
+    hs.hidden = !hs.childElementCount;
+  }
+  document.getElementById('hMesh').textContent = [r.name, r.mesh].filter(Boolean).join('  ·  ');
+  // 主渔场（单条）。活动期满图刷的鱼没有唯一渔场，这里留空，CSS 会整行隐藏。
+  const ha = document.getElementById('hArea');
+  if (ha) ha.textContent = r.home || '';
+  // 一条鱼可能挂多种玩法，全列出来
+  const kk = document.getElementById('hKinds');
+  kk.innerHTML = r.kinds.map(k => '<span>' + esc(k) + '</span>').join('');
+  document.getElementById('hStars').innerHTML = starHtml(r.star);
+  const assetStatus = document.getElementById('assetStatus');
+  assetStatus.hidden = r.name.toLowerCase() !== 'feb_fi_0428_01';
+  assetStatus.textContent = assetStatus.hidden ? '' : '源包将黑色蝾螈指向了鲨鱼贴图；网页与源图一致，正确皮肤尚未取得。';
+  document.getElementById('sVert').textContent = fmt(r.verts);
+  document.getElementById('sTri').textContent = fmt(r.tris);
+  document.getElementById('sBone').textContent = r.bones;
+  document.getElementById('sClip').textContent = r.clips;
+  // 出现次数：点开可以看它到底散在哪些编号/地图/玩法里
+  const sf = document.getElementById('sFreq');
+  // 产地可能跨好几个渔场，只显示前两个 + 总数，全量在「出现」浮层里。
+  // 2026-10-27 修：以前直接摊平 app 里的地区，把「蜃景」「地图实例」的场地也算成产地，
+  // 于是鸢鲼（悉尼的海鲼）会挂上张家界。只用 catalog 里算好的 areas（只收五个真产地池）。
+  const areas = (r.areas && r.areas.length)
+    ? r.areas
+    : Array.from(new Set(r.app.filter(a => a[1] === '常规' || a[1] === '隐藏鱼' ||
+        a[1] === '狂暴' || a[1] === '野生鱼' || a[1] === '月长石').map(a => a[2]).filter(Boolean)));
+  sf.textContent = r.n > 1 ? (r.n + ' 次') : '1 次';
+  sf.className = r.n > 1 ? 'lnk' : '';
+  sf.title = r.n > 1 ? '点击查看 ' + r.n + ' 次出现的明细' : '';
+  setTxt('sArea', areas.length > 2
+    ? areas.slice(0, 2).join(' / ') + ' 等 ' + areas.length + ' 处'
+    : areas.join(' / '));
+  // 贴图名/包名很长，加 title 让人能悬停看到全称
+  setTxt('sTex', r.tex); setTxt('sSrc', r.src);
+  // 同型：共用同一个网格的鱼，点击看这一组
+  const ss = document.getElementById('sSib');
+  const ns = r.sib ? r.sib.length : 0;
+  ss.textContent = ns ? (ns + 1) + ' 条' : '—';
+  ss.className = ns ? 'lnk' : '';
+  ss.title = ns ? '和它共用一个网格的还有 ' + ns + ' 条' : '';
+
+  const source = '../fish/' + encodeURIComponent(r.name) + '.glb?v=' + GLBVER;
+  const orbit = '90deg 78deg ' + (r.r ? Math.round(r.r * 100) + '%' : '100%');
+  if (window.__ACMotion) window.__ACMotion.select(mv, source, {orbit});
+  else { mv.setAttribute('camera-orbit', orbit); mv.setAttribute('src', source); }
+  syncMotionUI();
+
+  clipsEl.innerHTML = '';
+  (r.cliptags || []).forEach((c, i) => {
+    const b = document.createElement('button');
+    b.textContent = c;
+    b.disabled = true; b.dataset.clip = c;
+    b.onclick = () => {
+      if (cur !== r || b.disabled) return;
+      curClip = c;
+      if (window.__ACMotion) window.__ACMotion.play(mv, c);
+      else { mv.setAttribute('animation-name', c); mv.play(); }
+    };
+    clipsEl.appendChild(b);
+  });
+
+  markCur();                                   // 只切 class
+  if (view === 'grid') setView('single');
+}
+
+/* 出现明细浮层：同一条鱼在游戏里被复用了多少次、分别在哪 */
+document.getElementById('sFreq').onclick = () => {
+  if (!cur || cur.n <= 1) return;
+  const pop = document.getElementById('pop');
+  pop.innerHTML = '<div class="ph"><b>' + esc(cur.cn || cur.name) + '</b>'
+    + ' 共出现 ' + cur.n + ' 次<button id="pclose">&times;</button></div>'
+    + '<div class="pl">' + cur.app.map(a =>
+        '<div class="pr"><span class="pf">' + esc(a[0]) + '</span>'
+        + '<span class="pk">' + esc(a[1]) + '</span>'
+        + '<span class="pa">' + esc(a[2] || '—') + '</span>'
+        + (a[3] && a[3] !== cur.cn ? '<span class="pn">' + esc(a[3]) + '</span>' : '')
+        + '</div>').join('') + '</div>';
+  pop.classList.add('on');
+  document.getElementById('pclose').onclick = () => pop.classList.remove('on');
+};
+
+/* 同型浮层：共用同一个网格的其它鱼。美术按「科」建网格、按「种」换贴图，
+   所以这一组通常就是一个科；点一下直接切到那条鱼（不在本册就跳页带上搜索词）。 */
+document.getElementById('sSib').onclick = () => {
+  if (!cur || !cur.sib || !cur.sib.length) return;
+  const pop = document.getElementById('pop');
+  const rows = cur.sib.map(s => '<div class="pr sib" data-n="' + esc(s[0]) + '" data-s="' + esc(s[3]) + '">'
+      + '<span class="pf">' + esc(s[0]) + '</span>'
+      + '<span class="pa">' + esc(s[1] || '—') + '</span>'
+      + '<span class="pn">' + '★'.repeat(s[2] || 0) + (s[3] && s[3] !== SLUG ? '  ' + esc(s[3]) : '') + '</span>'
+      + '</div>').join('');
+  pop.innerHTML = '<div class="ph"><b>' + esc(cur.mesh) + '</b>'
+    + ' 这个网格画了 ' + (cur.sib.length + 1) + ' 条鱼<button id="pclose">&times;</button></div>'
+    + '<div class="pl">' + rows + '</div>';
+  pop.classList.add('on');
+  document.getElementById('pclose').onclick = () => pop.classList.remove('on');
+  [].forEach.call(pop.querySelectorAll('.sib'), el => {
+    el.style.cursor = 'pointer';
+    el.onclick = () => {
+      const nm = el.dataset.n, sl = el.dataset.s;
+      if (sl === SLUG || !sl) {
+        const t = ROWS.filter(x => x.name === nm)[0];
+        if (t) { pop.classList.remove('on'); jumpTo(t); }
+      } else {
+        location.href = sl + '.html?q=' + encodeURIComponent(nm);
+      }
+    };
+  });
+};
+let tid = 0;
+const qEl = document.getElementById('q');
+qEl.oninput = () => {
+  document.getElementById('clr').style.display = qEl.value ? '' : 'none';
+  clearTimeout(tid);
+  tid = setTimeout(resetList, 160);
+};
+document.getElementById('clr').onclick = () => {
+  qEl.value = ''; qEl.dispatchEvent(new Event('input')); qEl.focus();
+};
+
+/* 分类 chips：按「包含该分类」计数，一条鱼可落入多个 chip
+   右半边是星级筛选（游戏内 m8），玩法和星级互斥，选一个就清另一个 */
+(function buildChips(){
+  const box = document.getElementById('chips');
+  const cnt = {};
+  ROWS.forEach(r => r.kinds.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }));
+  const order = Object.keys(cnt).sort((a, b) =>
+    (a === '地图实例') - (b === '地图实例') || cnt[b] - cnt[a]);
+  const all = document.createElement('button');
+  all.className = 'kbtn on'; all.dataset.kind = '';
+  all.textContent = '全部 ' + ROWS.length;
+  all.onclick = () => pickKind(all);
+  box.appendChild(all);
+  order.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'kbtn'; b.dataset.kind = k;
+    b.textContent = k + ' ' + cnt[k];
+    b.title = '含「' + k + '」玩法的模型 ' + cnt[k] + ' 个（一条鱼可能同时属于多种玩法）';
+    b.onclick = () => pickKind(b);
+    box.appendChild(b);
+  });
+
+  const sep = document.createElement('span');
+  sep.className = 'chipsep';
+  box.appendChild(sep);
+
+  const scnt = {};
+  ROWS.forEach(r => { if (r.star) scnt[r.star] = (scnt[r.star] || 0) + 1; });
+  [1, 2, 3, 4, 5].forEach(n => {
+    if (!scnt[n]) return;
+    const b = document.createElement('button');
+    b.className = 'kbtn star'; b.dataset.star = n;
+    b.textContent = '★'.repeat(n) + ' ' + scnt[n];
+    b.title = n + ' 星的模型 ' + scnt[n] + ' 个（Boss 恒 5 星）';
+    b.onclick = () => pickStar(b);
+    box.appendChild(b);
+  });
+
+  function pickKind(btn){ kind = btn.dataset.kind; star = 0; apply(); }
+  function pickStar(btn){ star = Number(btn.dataset.star); kind = ''; apply(); }
+  function apply(){
+    [].forEach.call(box.children, x => {
+      if (x.dataset.star) x.classList.toggle('on', Number(x.dataset.star) === star);
+      else if (x.dataset.kind !== undefined)
+        x.classList.toggle('on', (x.dataset.kind || '') === kind && !star);
+    });
+    resetList();
+    const rows = filtered();
+    if (rows.length) select(rows[0]);
+  }
+})();
+
+document.getElementById('bRotate').onclick = e => {
+  const on = mv.hasAttribute('auto-rotate');
+  if (on) mv.removeAttribute('auto-rotate'); else mv.setAttribute('auto-rotate', '');
+  e.target.classList.toggle('on', !on);
+};
+document.getElementById('bReset').onclick = () => {
+  if (window.__ACMotion) window.__ACMotion.reset(mv);
+};
+
+/* 网格模式：卡片 + 3D 都懒加载
+   root 不能传 gridEl —— 建 io 的时候它还是 display:none，
+   观察器会一直判定所有卡片不可见，缩略图永远建不出来。用视口最稳。 */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const box = en.target.querySelector('.shot');
+    if (box.firstChild) return;
+    const g = document.createElement('model-viewer');
+    g.setAttribute('src', '../fish/' + encodeURIComponent(en.target.dataset.name) + '.glb?v=' + GLBVER);
+    g.setAttribute('disable-zoom', ''); g.setAttribute('interaction-prompt', 'none');
+    g.setAttribute('shadow-intensity', '0.5'); g.setAttribute('exposure', '1.05');
+    g.setAttribute('environment-image', 'neutral');
+    g.setAttribute('camera-orbit', '90deg 78deg ' + en.target.dataset.r);
+    box.appendChild(g);
+  });
+}, { rootMargin: '320px' });
+
+let gShown = 0;
+function buildGrid(more){
+  const rows = filtered();
+  if (!more){ gridEl.innerHTML = ''; gShown = 0; }
+  const n = Math.min(48, rows.length - gShown);
+  const frag = document.createDocumentFragment();
+  const cards = [];              // appendChild(frag) 之后 frag.children 就空了，得先留一份引用
+  for (let i = gShown; i < gShown + n; i++){
+    const r = rows[i];
+    const c = document.createElement('div');
+    c.className = 'card'; c.dataset.name = r.name; c.dataset.r = r.r || 'auto';
+    c.innerHTML = '<div class="shot"></div><div class="cap"><span class="id">'
+      + esc(r.cn || r.name) + '</span><span>' + (r.n > 1 ? '×' + r.n : r.bones + '骨')
+      + '</span></div>';
+    c.onclick = () => select(r);
+    frag.appendChild(c);
+    cards.push(c);
+  }
+  gridEl.appendChild(frag);
+  cards.forEach(c => io.observe(c));
+  gShown += n;
+}
+gridEl.addEventListener('scroll', () => {
+  if (gridEl.scrollTop + gridEl.clientHeight < gridEl.scrollHeight - 300) return;
+  if (gShown < filtered().length) buildGrid(true);
+});
+
+function setView(v){
+  view = v;
+  document.getElementById('stage').style.display = v === 'single' ? '' : 'none';
+  const on = v === 'grid';
+  gridEl.classList.toggle('on', on);
+  document.getElementById('tabGrid').classList.toggle('on', on);
+  if (on) buildGrid(false);
+}
+document.getElementById('tabGrid').onclick = () => setView(view === 'grid' ? 'single' : 'grid');
+
+/* 键盘上下翻 */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const rows = filtered();
+  if (!rows.length) return;
+  let i = 0;
+  if (cur) for (let j = 0; j < rows.length; j++) if (rows[j].name === cur.name){ i = j; break; }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+    e.preventDefault(); select(rows[(i + 1) % rows.length]);
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+    e.preventDefault(); select(rows[(i - 1 + rows.length) % rows.length]);
+  }
+});
+
+resetList();
+
+/* 从别的分册跳过来时带 ?q=名字，直接把搜索结果摆好并选中第一条 */
+const q0 = new URLSearchParams(location.search).get('q');
+if (q0){
+  document.getElementById('q').value = q0;
+  document.getElementById('clr').style.display = '';
+  resetList();
+  const first = filtered()[0];
+  if (first) select(first);
+} else {
+  const f0 = ROWS[0];
+  if (f0) select(f0);
+}
+</script>
+</body>
+</html>

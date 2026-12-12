@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActionProposal — only data, never executable code",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actor", "frame_id", "epoch", "expected_state", "kind", "x", "y", "requires_confirmation"],
+  "properties": {
+    "actor": {"enum": ["combat", "rules", "ai"]},
+    "frame_id": {"type": "string", "minLength": 1},
+    "epoch": {"type": "integer", "minimum": 0},
+    "expected_state": {"enum": ["READY", "CASTING", "FIGHT", "RESULT", "POPUP", "INVENTORY"]},
+    "kind": {"enum": ["tap", "swipe", "long_press"]},
+    "x": {"type": "number", "minimum": 0, "maximum": 1},
+    "y": {"type": "number", "minimum": 0, "maximum": 1},
+    "end_x": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "end_y": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "duration_ms": {"type": "integer", "minimum": 1, "maximum": 2000},
+    "requires_confirmation": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "swipe"}}},
+      "then": {"required": ["end_x", "end_y"], "properties": {"end_x": {"type": "number"}, "end_y": {"type": "number"}}},
+      "else": {"properties": {"end_x": {"type": "null"}, "end_y": {"type": "null"}}}
+    },
+    {"if": {"properties": {"actor": {"const": "ai"}}}, "then": {"properties": {"expected_state": {"enum": ["POPUP", "INVENTORY", "RESULT"]}}}}
+  ]
+}

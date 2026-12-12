@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset=utf-8>
+<script type="module" src="/_lib/model-viewer.min.js"></script>
+<style>body{margin:0;background:#10141a;overflow:hidden}
+model-viewer{width:100vw;height:100vh;background:#10141a}</style></head><body>
+<model-viewer id="mv" camera-orbit="0deg 80deg auto" camera-target="auto auto auto"
+  field-of-view="30deg" autoplay shadow-intensity="0.35" exposure="1.05"
+  environment-image="neutral" interaction-prompt="none"></model-viewer>
+<script>
+const q = new URLSearchParams(location.search);
+const mv = document.getElementById('mv');
+mv.src = '/fish/' + (q.get('f') || 'feb_fi_0091_01.glb');
+if (q.get('orbit')) mv.setAttribute('camera-orbit', q.get('orbit'));
+if (q.get('fov')) mv.setAttribute('field-of-view', q.get('fov'));
+window.__ready = false;
+mv.addEventListener('load', () => { window.__ready = true; });
+mv.addEventListener('error', () => { window.__err = String(mv.error); window.__ready = true; });
+</script>
+</body></html>
