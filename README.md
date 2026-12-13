@@ -6,7 +6,7 @@
 
 ## 批量下载
 
-在新电脑安装 Python 3.10 或更高版本和 GitHub CLI，运行 `gh auth login` 登录有权限的账号。从本仓库下载源码并解压，在包含 [download.py](download.py) 和 SHA256.csv 的目录运行 `python download.py`。按数字选择用途，输入 6 下载全部。中断后重新运行会跳过校验通过的 ZIP。文件保存在 downloads 目录，按需解压。也可以直接点下表手动下载。
+所有附件均可直接免登录下载。使用下方批量脚本时，请先安装 Python 3.10 或更高版本和 GitHub CLI，再运行 `gh auth login`。从本仓库下载源码并解压，在包含 [download.py](download.py) 和 SHA256.csv 的目录运行 `python download.py`。按数字选择用途，输入 6 下载全部。中断后重新运行会跳过校验通过的 ZIP。文件保存在 downloads 目录，按需解压。也可以直接点下表手动下载。
 
 ## 换电脑后怎么打开
 
@@ -20,7 +20,7 @@
 
 同名前缀的编号包需要全部下载，每个 ZIP 均可单独解压。extras 包补充印章下载附件和验收脚本。
 
-登录有权限的 GitHub 账号，点下表包名。将所有 ZIP **解压到同一个目录**，保留内部路径。Windows 需安装 Python 3。启动后保留命令窗口，访问[本地图鉴](http://127.0.0.1:8800/index.html)。如果网页先打开，请等待服务启动后刷新。GitHub 的 Code → Download ZIP 只包含源码、说明和索引。
+直接点下表包名即可免登录下载。将所有 ZIP **解压到同一个目录**，保留内部路径。Windows 需安装 Python 3。启动后保留命令窗口，访问[本地图鉴](http://127.0.0.1:8800/index.html)。如果网页先打开，请等待服务启动后刷新。GitHub 的 Code → Download ZIP 只包含源码、说明和索引。
 
 | 下载 | 用途 | 文件数 | 压缩大小 |
 |---|---|---:|---:|
